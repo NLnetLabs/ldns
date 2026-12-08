@@ -24,8 +24,9 @@
 	* PR #318: signzone not failing on missing/invalid key files.
 	  Thanks Jerry Lundström.
 	* Fix #317: Free a replaced TSIG record in ldns_wire2pkt()
-	  Thanks Naseeb Dangi <naseebdangi100@gmail.com> and 1820893135-pixel
-	  for the report and the fix.
+	  Thanks Naseeb Dangi <naseebdangi100@gmail.com> and Xiang Li
+	  <lixiang@nankai.edu.cn> for the report and the fix. Also thanks to
+	  1820893135-pixel for independently reporting the same issue.
 	* Fix to limit the number of RR types in an NSEC bitmap to prevent an
 	  out of bounds stack write. Thanks to Tristan Madani (@TristanInSec)
 	  from Talence Security for the report.
