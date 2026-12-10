@@ -571,7 +571,7 @@ shutdown_openssl ( ENGINE * const e )
 
 int str2zonemd_signflag(const char *str, const char **reason)
 {
-	char *colon;
+	const char *colon;
 
 	static const char *reasons[] = {
 	      "Unknown <scheme>, should be \"simple\""

@@ -242,7 +242,8 @@ ldns_str2rdf_ipn(ldns_rdf **rd, const char *ipnstr)
 {
 	char *end;
 	uint8_t r[sizeof(uint64_t)];
-	char left[21], *right;
+	char left[21];
+	const char *right;
 
 	if(strlen(ipnstr) > 21)
 		return LDNS_STATUS_SYNTAX_INTEGER_OVERFLOW;
