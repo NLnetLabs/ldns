@@ -741,7 +741,9 @@ ldns_send_buffer(ldns_pkt **result, ldns_resolver *r, ldns_buffer *qb, ldns_rdf 
 	if (reply) {
 		ldns_pkt *query = NULL;
 
-		if(ldns_pkt_qdcount(reply) != 1) {
+		if(ldns_pkt_get_rcode(reply) == LDNS_RCODE_NOERROR
+		&&(   ldns_pkt_qdcount(reply) > 1
+		  || (ldns_pkt_qdcount(reply) == 0 && ldns_pkt_ancount(reply) > 0))) {
 			status = LDNS_STATUS_QDCOUNT_MUST_BE_ONE;
 			ldns_pkt_free(reply);
 			reply = NULL;
@@ -749,9 +751,9 @@ ldns_send_buffer(ldns_pkt **result, ldns_resolver *r, ldns_buffer *qb, ldns_rdf 
 		} else if(ldns_wire2pkt(&query
 		                , ldns_buffer_begin(qb)
 		                , ldns_buffer_position(qb)) != LDNS_STATUS_OK
-		|| ldns_pkt_qdcount(query) != 1
-		|| ldns_rr_compare(ldns_rr_list_rr(ldns_pkt_question(query),0)
-		                  ,ldns_rr_list_rr(ldns_pkt_question(reply),0))){
+		|| (  ldns_pkt_qdcount(query) == 1
+		   && ldns_rr_compare(ldns_rr_list_rr(ldns_pkt_question(query),0)
+		                     ,ldns_rr_list_rr(ldns_pkt_question(reply),0)))){
 			status = LDNS_STATUS_QUERY_DID_NOT_MATCH;
 			ldns_pkt_free(reply);
 			reply = NULL;
