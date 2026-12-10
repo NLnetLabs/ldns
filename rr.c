@@ -266,24 +266,22 @@ ldns_rr_new_frm_str_internal(ldns_rr **newrr, const char *str,
 			status = LDNS_STATUS_SYNTAX_TYPE_ERR;
 			goto error;
 		}
-	}
-
-	/* RFC 1035 section 5.1 also permits CLASS TTL TYPE RDATA. */
-	if (class_first && isdigit((unsigned char)type[0])) {
-		ttl_val = (uint32_t) ldns_str2period(type, &endptr);
-		if (*endptr) {
-			status = LDNS_STATUS_SYNTAX_TTL_ERR;
-			goto error;
+		/* RFC 1035 section 5.1 also permits CLASS TTL TYPE RDATA. */
+		if (class_first && isdigit((unsigned char)type[0])) {
+			ttl_val = (uint32_t) ldns_str2period(type, &endptr);
+			if (*endptr) {
+				status = LDNS_STATUS_SYNTAX_TTL_ERR;
+				goto error;
+			}
+			if (explicit_ttl)
+				*explicit_ttl = true;
+			if (-1 == ldns_bget_token(
+					rr_buf, type, "\t\n ", LDNS_SYNTAX_DATALEN)) {
+				status = LDNS_STATUS_SYNTAX_TYPE_ERR;
+				goto error;
+			}
 		}
-		if (explicit_ttl)
-			*explicit_ttl = true;
-		if (-1 == ldns_bget_token(
-				rr_buf, type, "\t\n ", LDNS_SYNTAX_DATALEN)) {
-			status = LDNS_STATUS_SYNTAX_TYPE_ERR;
-			goto error;
-		}
 	}
-
 	if (ldns_bget_token(rr_buf, rdata, "\0", LDNS_MAX_PACKETLEN) == -1) {
 		/* apparently we are done, and it's only a question RR
 		 * so do not set status and go to ldnserror here
