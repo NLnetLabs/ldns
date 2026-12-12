@@ -325,6 +325,10 @@ ldns_wire2rr(ldns_rr **rr_p, const uint8_t *wire, size_t max,
 	ldns_rr *rr = ldns_rr_new();
 	ldns_status status;
 
+	if (!rr) {
+		return LDNS_STATUS_MEM_ERR;
+	}
+
 	status = ldns_wire2dname(&owner, wire, max, pos);
 	LDNS_STATUS_CHECK_GOTO(status, status_error);
 
