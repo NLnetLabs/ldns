@@ -111,10 +111,10 @@ ldns_key_new_frm_fp(ldns_key **k, FILE *fp)
 	return ldns_key_new_frm_fp_l(k, fp, NULL);
 }
 
-#if defined(HAVE_SSL) && !defined(OPENSSL_NO_ENGINE)
 ldns_status
 ldns_key_new_frm_engine(ldns_key **key, ENGINE *e, char *key_id, ldns_algorithm alg)
 {
+#if defined(HAVE_SSL) && !defined(OPENSSL_NO_ENGINE)
 	ldns_key *k;
 
 	k = ldns_key_new();
@@ -129,8 +129,10 @@ ldns_key_new_frm_engine(ldns_key **key, ENGINE *e, char *key_id, ldns_algorithm 
 #endif /* splint */
 	*key = k;
 	return LDNS_STATUS_OK;
-}
+#else
+	return LDNS_STATUS_ENGINE_KEY_NOT_LOADED;
 #endif
+}
 
 #if defined(USE_GOST) && !defined(OPENSSL_NO_ENGINE)
 /** store GOST engine reference loaded into OpenSSL library */
