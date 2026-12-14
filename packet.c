@@ -878,6 +878,16 @@ ldns_pkt_new(void)
 	packet->_answer = ldns_rr_list_new();
 	packet->_authority = ldns_rr_list_new();
 	packet->_additional = ldns_rr_list_new();
+	if (!packet->_question || !packet->_answer ||
+	    !packet->_authority || !packet->_additional) {
+		ldns_rr_list_free(packet->_question);
+		ldns_rr_list_free(packet->_answer);
+		ldns_rr_list_free(packet->_authority);
+		ldns_rr_list_free(packet->_additional);
+		LDNS_FREE(packet->_header);
+		LDNS_FREE(packet);
+		return NULL;
+	}
 
 	/* default everything to false */
 	ldns_pkt_set_qr(packet, false);
