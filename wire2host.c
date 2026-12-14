@@ -296,11 +296,18 @@ ldns_wire2rdf(ldns_rr *rr, const uint8_t *wire, size_t max, size_t *pos)
 
 			cur_rdf = ldns_rdf_new(cur_rdf_type,
 					cur_rdf_length, data);
+			if (!cur_rdf) {
+				LDNS_FREE(data);
+				return LDNS_STATUS_MEM_ERR;
+			}
 			*pos = *pos + cur_rdf_length;
 		}
 
 		if (cur_rdf) {
-			ldns_rr_push_rdf(rr, cur_rdf);
+			if (!ldns_rr_push_rdf(rr, cur_rdf)) {
+				ldns_rdf_deep_free(cur_rdf);
+				return LDNS_STATUS_MEM_ERR;
+			}
 			cur_rdf = NULL;
 		}
 
@@ -324,6 +331,10 @@ ldns_wire2rr(ldns_rr **rr_p, const uint8_t *wire, size_t max,
 	ldns_rdf *owner = NULL;
 	ldns_rr *rr = ldns_rr_new();
 	ldns_status status;
+
+	if (!rr) {
+		return LDNS_STATUS_MEM_ERR;
+	}
 
 	status = ldns_wire2dname(&owner, wire, max, pos);
 	LDNS_STATUS_CHECK_GOTO(status, status_error);
@@ -429,6 +440,7 @@ ldns_wire2pkt(ldns_pkt **packet_p, const uint8_t *wire, size_t max)
 		}
 		LDNS_STATUS_CHECK_GOTO(status, status_error);
 		if (!ldns_rr_list_push_rr(ldns_pkt_question(packet), rr)) {
+			ldns_rr_free(rr);
 			ldns_pkt_free(packet);
 			return LDNS_STATUS_INTERNAL_ERR;
 		}
@@ -440,6 +452,7 @@ ldns_wire2pkt(ldns_pkt **packet_p, const uint8_t *wire, size_t max)
 		}
 		LDNS_STATUS_CHECK_GOTO(status, status_error);
 		if (!ldns_rr_list_push_rr(ldns_pkt_answer(packet), rr)) {
+			ldns_rr_free(rr);
 			ldns_pkt_free(packet);
 			return LDNS_STATUS_INTERNAL_ERR;
 		}
@@ -451,6 +464,7 @@ ldns_wire2pkt(ldns_pkt **packet_p, const uint8_t *wire, size_t max)
 		}
 		LDNS_STATUS_CHECK_GOTO(status, status_error);
 		if (!ldns_rr_list_push_rr(ldns_pkt_authority(packet), rr)) {
+			ldns_rr_free(rr);
 			ldns_pkt_free(packet);
 			return LDNS_STATUS_INTERNAL_ERR;
 		}
@@ -487,6 +501,7 @@ ldns_wire2pkt(ldns_pkt **packet_p, const uint8_t *wire, size_t max)
 			ldns_pkt_set_tsig(packet, rr);
 			ldns_pkt_set_arcount(packet, ldns_pkt_arcount(packet) - 1);
 		} else if (!ldns_rr_list_push_rr(ldns_pkt_additional(packet), rr)) {
+			ldns_rr_free(rr);
 			ldns_pkt_free(packet);
 			return LDNS_STATUS_INTERNAL_ERR;
 		}
