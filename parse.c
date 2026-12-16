@@ -379,6 +379,10 @@ ldns_bget_token(ldns_buffer *b, char *token, const char *delim, size_t limit)
 
 		if (c == '\n' && p != 0) {
 			/* in parentheses */
+			if (limit > 0 && (size_t)(t-token) >= limit) {
+				*t = '\0';
+				return -1;
+			}
 			*t++ = ' ';
 			lc = c;
 			continue;

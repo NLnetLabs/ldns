@@ -428,6 +428,56 @@ test_sha256(const void *data, const void *expect_result_str)
 	return result;
 }
 
+/* Newlines inside parentheses must not write past the token buffer
+ * (ldns_bget_token used to skip the limit check for them). */
+int test_bget_token_paren_newlines(void)
+{
+	char *str;
+	size_t n;
+	ldns_rr *rr = NULL;
+	ldns_status status;
+	ldns_buffer *buf;
+	char token[16];
+	ssize_t len;
+	int result = 0;
+
+	n = 400;
+	str = malloc(n + 2);
+	str[0] = '(';
+	memset(str + 1, '\n', n);
+	str[n + 1] = '\0';
+	status = ldns_rr_new_frm_str(&rr, str, 0, NULL, NULL);
+	if (status == LDNS_STATUS_OK || rr) {
+		printf("record of only newlines in parentheses was accepted\n");
+		result = 1;
+	}
+	ldns_rr_free(rr);
+	free(str);
+
+	buf = ldns_buffer_new(64);
+	ldns_buffer_printf(buf, "(\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n)");
+	ldns_buffer_flip(buf);
+	len = ldns_bget_token(buf, token, NULL, sizeof(token) - 1);
+	if (len != -1) {
+		printf("ldns_bget_token did not stop at its limit (%d)\n", (int)len);
+		result = 1;
+	}
+	ldns_buffer_free(buf);
+
+	rr = NULL;
+	status = ldns_rr_new_frm_str(&rr,
+	    "example. 3600 IN SOA ns.example. host.example. (\n"
+	    "\t2026121601\n\t3600\n\t900\n\t604800\n\t3600 )",
+	    0, NULL, NULL);
+	if (status != LDNS_STATUS_OK || !rr) {
+		printf("multi-line SOA record failed to parse: %s\n",
+		    ldns_get_errorstr_by_id(status));
+		result = 1;
+	}
+	ldns_rr_free(rr);
+	return result;
+}
+
 int
 main(void)
 {
@@ -876,6 +926,9 @@ main(void)
 	free(data);
 
 	if (test_duration())
+		result = EXIT_FAILURE;
+
+	if (test_bget_token_paren_newlines())
 		result = EXIT_FAILURE;
 
 	printf("unit test is %s\n", result==EXIT_SUCCESS?"ok":"fail");
