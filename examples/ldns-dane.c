@@ -1015,10 +1015,17 @@ dane_X509_any_subject_alt_name_matches_server_name(
 static bool
 dane_X509_subject_name_matches_server_name(X509 *cert, ldns_rdf* server_name)
 {
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L
+	const X509_NAME* subject_name;
+	int i;
+	const X509_NAME_ENTRY* entry;
+	const ASN1_STRING* entry_data;
+#else
 	X509_NAME* subject_name;
 	int i;
 	X509_NAME_ENTRY* entry;
 	ASN1_STRING* entry_data;
+#endif
 	unsigned char* subject_name_str = NULL;
 	bool r;
  

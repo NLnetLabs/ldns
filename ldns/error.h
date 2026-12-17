@@ -151,7 +151,7 @@ enum ldns_enum_status {
 };
 typedef enum ldns_enum_status ldns_status;
 
-extern ldns_lookup_table ldns_error_str[];
+extern LDNS_DATA ldns_lookup_table ldns_error_str[];
 
 /**
  * look up a descriptive text by each error. This function

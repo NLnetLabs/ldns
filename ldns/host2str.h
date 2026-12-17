@@ -110,22 +110,22 @@ typedef struct ldns_struct_output_format_storage ldns_output_format_storage;
  * Standard output format record that disables commenting in the textual 
  * representation of Resource Records completely.
  */
-extern const ldns_output_format *ldns_output_format_nocomments;
+extern LDNS_DATA const ldns_output_format *ldns_output_format_nocomments;
 /**
  * Standard output format record that annotated only DNSKEY RR's with comment
  * text.
  */
-extern const ldns_output_format *ldns_output_format_onlykeyids;
+extern LDNS_DATA const ldns_output_format *ldns_output_format_onlykeyids;
 /**
  * The default output format record. Same as ldns_output_format_onlykeyids.
  */
-extern const ldns_output_format *ldns_output_format_default;
+extern LDNS_DATA const ldns_output_format *ldns_output_format_default;
 /**
  * Standard output format record that shows all DNSKEY related information in
  * the comment text, plus the optout flag when set with NSEC3's, plus the
  * bubblebabble representation of DS RR's.
  */
-extern const ldns_output_format *ldns_output_format_bubblebabble;
+extern LDNS_DATA const ldns_output_format *ldns_output_format_bubblebabble;
 
 /**
  * Initialize output format storage to the default value.

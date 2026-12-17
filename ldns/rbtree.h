@@ -43,6 +43,8 @@
 #ifndef LDNS_RBTREE_H_
 #define	LDNS_RBTREE_H_
 
+#include <ldns/common.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -75,7 +77,7 @@ struct ldns_rbnode_t {
 /** The nullpointer, points to empty node */
 #define	LDNS_RBTREE_NULL &ldns_rbtree_null_node
 /** the global empty node */
-extern	ldns_rbnode_t	ldns_rbtree_null_node;
+extern LDNS_DATA ldns_rbnode_t	ldns_rbtree_null_node;
 
 /** An entire red black tree */
 typedef struct ldns_rbtree_t ldns_rbtree_t;

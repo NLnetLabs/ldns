@@ -32,7 +32,7 @@
 extern "C" {
 #endif
 
-extern ldns_lookup_table ldns_signing_algorithms[];
+extern LDNS_DATA ldns_lookup_table ldns_signing_algorithms[];
 
 #define LDNS_KEY_ZONE_KEY 0x0100   /* rfc 4034 */
 #define LDNS_KEY_SEP_KEY 0x0001    /* rfc 4034 */
