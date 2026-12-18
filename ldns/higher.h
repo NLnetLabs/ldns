@@ -34,7 +34,7 @@ extern "C" {
  * \param[in] c the class to use
  * \param[in] flags give some optional flags to the query
  */
-ldns_rr_list *ldns_get_rr_list_addr_by_name(ldns_resolver *r, const ldns_rdf *name, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_rr_list *ldns_get_rr_list_addr_by_name(ldns_resolver *r, const ldns_rdf *name, ldns_rr_class c, uint16_t flags);
 
 /**
  * ask the resolver about the address
@@ -44,7 +44,7 @@ ldns_rr_list *ldns_get_rr_list_addr_by_name(ldns_resolver *r, const ldns_rdf *na
  * \param[in] c the class to use
  * \param[in] flags give some optional flags to the query
  */
-ldns_rr_list *ldns_get_rr_list_name_by_addr(ldns_resolver *r, const ldns_rdf *addr, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_rr_list *ldns_get_rr_list_name_by_addr(ldns_resolver *r, const ldns_rdf *addr, ldns_rr_class c, uint16_t flags);
 
 /**
  * wade through fp (a /etc/hosts like file)
@@ -53,7 +53,7 @@ ldns_rr_list *ldns_get_rr_list_name_by_addr(ldns_resolver *r, const ldns_rdf *ad
  * \param[in] fp the file pointer to use
  * \return ldns_rr_list * with the names
  */
-ldns_rr_list *ldns_get_rr_list_hosts_frm_fp(FILE *fp);
+LDNS_API ldns_rr_list *ldns_get_rr_list_hosts_frm_fp(FILE *fp);
 
 /**
  * wade through fp (a /etc/hosts like file)
@@ -63,7 +63,7 @@ ldns_rr_list *ldns_get_rr_list_hosts_frm_fp(FILE *fp);
  * \param[in] line_nr pointer to an integer containing the current line number (for debugging purposes)
  * \return ldns_rr_list * with the names
  */
-ldns_rr_list *ldns_get_rr_list_hosts_frm_fp_l(FILE *fp, int *line_nr);
+LDNS_API ldns_rr_list *ldns_get_rr_list_hosts_frm_fp_l(FILE *fp, int *line_nr);
 
 /**
  * wade through fp (a /etc/hosts like file)
@@ -72,7 +72,7 @@ ldns_rr_list *ldns_get_rr_list_hosts_frm_fp_l(FILE *fp, int *line_nr);
  * \param[in] filename the filename to use (NULL for /etc/hosts)
  * \return ldns_rr_list * with the names
  */
-ldns_rr_list *ldns_get_rr_list_hosts_frm_file(char *filename);
+LDNS_API ldns_rr_list *ldns_get_rr_list_hosts_frm_file(char *filename);
 
 /**
  * This function is a wrapper function for ldns_get_rr_list_name_by_addr
@@ -86,7 +86,7 @@ ldns_rr_list *ldns_get_rr_list_hosts_frm_file(char *filename);
  * \param[out] list put the found RR's in this list
  * \return the number of RR found.
  */
-uint16_t ldns_getaddrinfo(ldns_resolver *res, const ldns_rdf *node, ldns_rr_class c, ldns_rr_list **list);
+LDNS_API uint16_t ldns_getaddrinfo(ldns_resolver *res, const ldns_rdf *node, ldns_rr_class c, ldns_rr_list **list);
 
 /**
  * Check if t is enumerated in the nsec type rdata
@@ -94,7 +94,7 @@ uint16_t ldns_getaddrinfo(ldns_resolver *res, const ldns_rdf *node, ldns_rr_clas
  * \param[in] t the type to check for
  * \return true when t is found, otherwise return false
  */
-bool ldns_nsec_type_check(const ldns_rr *nsec, ldns_rr_type t);
+LDNS_API bool ldns_nsec_type_check(const ldns_rr *nsec, ldns_rr_type t);
 
 /**
  * Print a number of rdf's of the RR. The rdfnum-list must 
@@ -104,7 +104,7 @@ bool ldns_nsec_type_check(const ldns_rr *nsec, ldns_rr_type t);
  * \param[in] r RR to write
  * \param[in] rdfnum a list of rdf to print.
  */
-void ldns_print_rr_rdf(FILE *fp, ldns_rr *r, int rdfnum, ...);
+LDNS_API void ldns_print_rr_rdf(FILE *fp, ldns_rr *r, int rdfnum, ...);
 
 #ifdef __cplusplus
 }

@@ -123,7 +123,7 @@ extern "C" {
  * \param[in] len the length of the data buffer (in bytes)
  * \return LDNS_STATUS_OK if everything succeeds, error otherwise
  */
-ldns_status ldns_wire2pkt(ldns_pkt **packet, const uint8_t *data, size_t len);
+LDNS_API ldns_status ldns_wire2pkt(ldns_pkt **packet, const uint8_t *data, size_t len);
 
 /**
  * converts the data in the ldns_buffer (in wire format) to a DNS packet.
@@ -134,7 +134,7 @@ ldns_status ldns_wire2pkt(ldns_pkt **packet, const uint8_t *data, size_t len);
  * \param[in] buffer the buffer with the data
  * \return LDNS_STATUS_OK if everything succeeds, error otherwise
  */
-ldns_status ldns_buffer2pkt_wire(ldns_pkt **packet, const ldns_buffer *buffer);
+LDNS_API ldns_status ldns_buffer2pkt_wire(ldns_pkt **packet, const ldns_buffer *buffer);
 
 /**
  * converts the data on the uint8_t bytearray (in wire format) to a DNS 
@@ -149,7 +149,7 @@ ldns_status ldns_buffer2pkt_wire(ldns_pkt **packet, const ldns_buffer *buffer);
  *            from the start of the buffer)
  * \return LDNS_STATUS_OK if everything succeeds, error otherwise
  */
-ldns_status ldns_wire2dname(ldns_rdf **dname, const uint8_t *wire, size_t max, size_t *pos);
+LDNS_API ldns_status ldns_wire2dname(ldns_rdf **dname, const uint8_t *wire, size_t max, size_t *pos);
 
 /**
  * converts the data on the uint8_t bytearray (in wire format) to DNS 
@@ -168,7 +168,7 @@ ldns_status ldns_wire2dname(ldns_rdf **dname, const uint8_t *wire, size_t max, s
  *            from the start of the buffer)
  * \return LDNS_STATUS_OK if everything succeeds, error otherwise
  */
-ldns_status ldns_wire2rdf(ldns_rr *rr, const uint8_t *wire, size_t max, size_t *pos);
+LDNS_API ldns_status ldns_wire2rdf(ldns_rr *rr, const uint8_t *wire, size_t max, size_t *pos);
 
 /**
  * converts the data on the uint8_t bytearray (in wire format) to a DNS 
@@ -185,7 +185,7 @@ ldns_status ldns_wire2rdf(ldns_rr *rr, const uint8_t *wire, size_t max, size_t *
  * \param[in] section the section in the packet the rr is meant for
  * \return LDNS_STATUS_OK if everything succeeds, error otherwise
  */
-ldns_status ldns_wire2rr(ldns_rr **rr, const uint8_t *wire, size_t max, size_t *pos, ldns_pkt_section section);
+LDNS_API ldns_status ldns_wire2rr(ldns_rr **rr, const uint8_t *wire, size_t max, size_t *pos, ldns_pkt_section section);
 
 #ifdef __cplusplus
 }

@@ -29,7 +29,7 @@ extern "C" {
  * \param[in] r the resource record
  * \return a ldns_rdf* with the address or NULL on failure
  */
-ldns_rdf* ldns_rr_a_address(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_a_address(const ldns_rr *r);
 
 /**
  * sets the address of a LDNS_RR_TYPE_A rr
@@ -37,7 +37,7 @@ ldns_rdf* ldns_rr_a_address(const ldns_rr *r);
  * \param[in] f the address to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_a_set_address(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_a_set_address(ldns_rr *r, ldns_rdf *f);
 
 /* NS */
 /**
@@ -45,7 +45,7 @@ bool ldns_rr_a_set_address(ldns_rr *r, ldns_rdf *f);
  * \param[in] r the resource record
  * \return a ldns_rdf* with the name or NULL on failure
  */
-ldns_rdf* ldns_rr_ns_nsdname(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_ns_nsdname(const ldns_rr *r);
 
 /* MX */
 /**
@@ -53,13 +53,13 @@ ldns_rdf* ldns_rr_ns_nsdname(const ldns_rr *r);
  * \param[in] r the resource record
  * \return a ldns_rdf* with the preference or NULL on failure
  */
-ldns_rdf* ldns_rr_mx_preference(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_mx_preference(const ldns_rr *r);
 /**
  * returns the mx host of a LDNS_RR_TYPE_MX rr
  * \param[in] r the resource record
  * \return a ldns_rdf* with the name of the MX host or NULL on failure
  */
-ldns_rdf* ldns_rr_mx_exchange(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_mx_exchange(const ldns_rr *r);
 
 /* RRSIG */
 /**
@@ -67,118 +67,118 @@ ldns_rdf* ldns_rr_mx_exchange(const ldns_rr *r);
  * \param[in] r the resource record
  * \return a ldns_rdf* with the type covered or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_typecovered(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_typecovered(const ldns_rr *r);
 /**
  * sets the typecovered of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the typecovered to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_typecovered(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_typecovered(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the algorithm of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the algorithm or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_algorithm(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_algorithm(const ldns_rr *r);
 /**
  * sets the algorithm of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the algorithm to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_algorithm(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_algorithm(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the number of labels of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the number of labels or NULL on failure
  */
-ldns_rdf *ldns_rr_rrsig_labels(const ldns_rr *r);
+LDNS_API ldns_rdf *ldns_rr_rrsig_labels(const ldns_rr *r);
 /**
  * sets the number of labels of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the number of labels to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_labels(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_labels(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the original TTL of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the original TTL or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_origttl(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_origttl(const ldns_rr *r);
 /**
  * sets the original TTL of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the original TTL to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_origttl(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_origttl(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the expiration time of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the expiration time or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_expiration(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_expiration(const ldns_rr *r);
 /**
  * sets the expiration date of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the expiration date to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_expiration(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_expiration(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the inception time of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the inception time or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_inception(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_inception(const ldns_rr *r);
 /**
  * sets the inception date of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the inception date to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_inception(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_inception(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the keytag of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the keytag or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_keytag(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_keytag(const ldns_rr *r);
 /**
  * sets the keytag of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the keytag to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_keytag(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_keytag(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the signers name of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the signers name or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_signame(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_signame(const ldns_rr *r);
 /**
  * sets the signers name of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the signers name to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_signame(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_signame(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the signature data of a LDNS_RR_TYPE_RRSIG RR
  * \param[in] r the resource record
  * \return a ldns_rdf* with the signature data or NULL on failure
  */
-ldns_rdf* ldns_rr_rrsig_sig(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_rrsig_sig(const ldns_rr *r);
 /**
  * sets the signature data of a LDNS_RR_TYPE_RRSIG rr
  * \param[in] r the rr to use
  * \param[in] f the signature data to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_rrsig_set_sig(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_rrsig_set_sig(ldns_rr *r, ldns_rdf *f);
 
 /* DNSKEY */
 /**
@@ -186,53 +186,53 @@ bool ldns_rr_rrsig_set_sig(ldns_rr *r, ldns_rdf *f);
  * \param[in] r the resource record
  * \return a ldns_rdf* with the flags or NULL on failure
  */
-ldns_rdf* ldns_rr_dnskey_flags(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_dnskey_flags(const ldns_rr *r);
 /**
  * sets the flags of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the rr to use
  * \param[in] f the flags to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_dnskey_set_flags(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_dnskey_set_flags(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the protocol of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the resource record
  * \return a ldns_rdf* with the protocol or NULL on failure
  */
-ldns_rdf* ldns_rr_dnskey_protocol(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_dnskey_protocol(const ldns_rr *r);
 /**
  * sets the protocol of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the rr to use
  * \param[in] f the protocol to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_dnskey_set_protocol(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_dnskey_set_protocol(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the algorithm of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the resource record
  * \return a ldns_rdf* with the algorithm or NULL on failure
  */
-ldns_rdf* ldns_rr_dnskey_algorithm(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_dnskey_algorithm(const ldns_rr *r);
 /**
  * sets the algorithm of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the rr to use
  * \param[in] f the algorithm to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_dnskey_set_algorithm(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_dnskey_set_algorithm(ldns_rr *r, ldns_rdf *f);
 /**
  * returns the key data of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the resource record
  * \return a ldns_rdf* with the key data or NULL on failure
  */
-ldns_rdf* ldns_rr_dnskey_key(const ldns_rr *r);
+LDNS_API ldns_rdf* ldns_rr_dnskey_key(const ldns_rr *r);
 /**
  * sets the key data of a LDNS_RR_TYPE_DNSKEY rr
  * \param[in] r the rr to use
  * \param[in] f the key data to set
  * \return true on success, false otherwise
  */
-bool ldns_rr_dnskey_set_key(ldns_rr *r, ldns_rdf *f);
+LDNS_API bool ldns_rr_dnskey_set_key(ldns_rr *r, ldns_rdf *f);
 
 /**
  * get the length of the keydata in bits
@@ -241,7 +241,7 @@ bool ldns_rr_dnskey_set_key(ldns_rr *r, ldns_rdf *f);
  * \param[in] alg the cryptographic algorithm this is a key for
  * \return the keysize in bits, or 0 on error
  */
-size_t ldns_rr_dnskey_key_size_raw(const unsigned char *keydata,
+LDNS_API size_t ldns_rr_dnskey_key_size_raw(const unsigned char *keydata,
                                    const size_t len,
                                    const ldns_algorithm alg);
 
@@ -250,7 +250,7 @@ size_t ldns_rr_dnskey_key_size_raw(const unsigned char *keydata,
  * \param[in] key the key rr to use
  * \return the keysize in bits
  */
-size_t ldns_rr_dnskey_key_size(const ldns_rr *key);
+LDNS_API size_t ldns_rr_dnskey_key_size(const ldns_rr *key);
 
 /**
  * The type of function to be passed to ldns_rr_soa_increment_func,
@@ -271,7 +271,7 @@ typedef uint32_t (*ldns_soa_serial_increment_func_t)(uint32_t, void*);
  * \param[in] unused the (unused) current serial number.
  * \param[in] data the serial number to be set.
  */
-uint32_t ldns_soa_serial_identity(uint32_t unused, void *data);
+LDNS_API uint32_t ldns_soa_serial_identity(uint32_t unused, void *data);
 
 /**
  * Function to be used with dns_rr_soa_increment_func, to increment the soa
@@ -279,7 +279,7 @@ uint32_t ldns_soa_serial_identity(uint32_t unused, void *data);
  * \param[in] s the current serial number.
  * \param[in] unused unused.
  */
-uint32_t ldns_soa_serial_increment(uint32_t s, void *unused);
+LDNS_API uint32_t ldns_soa_serial_increment(uint32_t s, void *unused);
 
 /**
  * Function to be used with dns_rr_soa_increment_func_int, to increment the soa
@@ -287,7 +287,7 @@ uint32_t ldns_soa_serial_increment(uint32_t s, void *unused);
  * \param[in] s the current serial number.
  * \param[in] data the amount to add to the current serial number.
  */
-uint32_t ldns_soa_serial_increment_by(uint32_t s, void *data);
+LDNS_API uint32_t ldns_soa_serial_increment_by(uint32_t s, void *data);
 
 /**
  * Function to be used with ldns_rr_soa_increment_func or 
@@ -300,7 +300,7 @@ uint32_t ldns_soa_serial_increment_by(uint32_t s, void *data);
  * \param[in] s the current serial number.
  * \param[in] data the time in seconds since 1-1-1970 00:00
  */
-uint32_t ldns_soa_serial_unixtime(uint32_t s, void *data);
+LDNS_API uint32_t ldns_soa_serial_unixtime(uint32_t s, void *data);
 
 /**
  * Function to be used with ldns_rr_soa_increment_func or 
@@ -313,13 +313,13 @@ uint32_t ldns_soa_serial_unixtime(uint32_t s, void *data);
  * \param[in] s the current serial number.
  * \param[in] data the time in seconds since 1-1-1970 00:00
  */
-uint32_t ldns_soa_serial_datecounter(uint32_t s, void *data);
+LDNS_API uint32_t ldns_soa_serial_datecounter(uint32_t s, void *data);
 
 /**
  * Increment the serial number of the given SOA by one.
  * \param[in] soa The soa rr to be incremented
  */
-void ldns_rr_soa_increment(
+LDNS_API void ldns_rr_soa_increment(
 		ldns_rr *soa);
 
 /**
@@ -329,7 +329,7 @@ void ldns_rr_soa_increment(
  * \param[in] soa The soa rr to be incremented
  * \param[in] f the function to use to increment the soa rr.
  */
-void ldns_rr_soa_increment_func(
+LDNS_API void ldns_rr_soa_increment_func(
 		ldns_rr *soa, ldns_soa_serial_increment_func_t f);
 
 /**
@@ -339,7 +339,7 @@ void ldns_rr_soa_increment_func(
  * \param[in] f the function to use to increment the soa rr.
  * \param[in] data this argument will be passed to f as the second argument.
  */
-void ldns_rr_soa_increment_func_data(
+LDNS_API void ldns_rr_soa_increment_func_data(
 		ldns_rr *soa, ldns_soa_serial_increment_func_t f, void *data);
 
 /**
@@ -353,7 +353,7 @@ void ldns_rr_soa_increment_func_data(
  * \param[in] data this argument will be passed to f as the second argument
  *                 (by casting it to void*).
  */
-void ldns_rr_soa_increment_func_int(
+LDNS_API void ldns_rr_soa_increment_func_int(
 		ldns_rr *soa, ldns_soa_serial_increment_func_t f, int data);
 
 #ifdef __cplusplus

@@ -138,19 +138,19 @@ extern "C" {
 /* lookup tables for standard DNS stuff  */
 
 /** Taken from RFC 2538, section 2.1.  */
-extern LDNS_DATA ldns_lookup_table ldns_certificate_types[];
+extern LDNS_API ldns_lookup_table ldns_certificate_types[];
 /** Taken from RFC 2535, section 7.  */
-extern LDNS_DATA ldns_lookup_table ldns_algorithms[];
+extern LDNS_API ldns_lookup_table ldns_algorithms[];
 /** Taken from RFC 2538.  */
-extern LDNS_DATA ldns_lookup_table ldns_cert_algorithms[];
+extern LDNS_API ldns_lookup_table ldns_cert_algorithms[];
 /** rr types  */
-extern LDNS_DATA ldns_lookup_table ldns_rr_classes[];
+extern LDNS_API ldns_lookup_table ldns_rr_classes[];
 /** Response codes */
-extern LDNS_DATA ldns_lookup_table ldns_rcodes[];
+extern LDNS_API ldns_lookup_table ldns_rcodes[];
 /** Operation codes */
-extern LDNS_DATA ldns_lookup_table ldns_opcodes[];
+extern LDNS_API ldns_lookup_table ldns_opcodes[];
 /** EDNS flags */
-extern LDNS_DATA ldns_lookup_table ldns_edns_flags[];
+extern LDNS_API ldns_lookup_table ldns_edns_flags[];
 
 #ifdef __cplusplus
 }

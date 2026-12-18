@@ -53,28 +53,28 @@ typedef struct ldns_struct_zone ldns_zone;
  * create a new ldns_zone structure
  * \return a pointer to a ldns_zone structure
  */
-ldns_zone * ldns_zone_new(void);
+LDNS_API ldns_zone * ldns_zone_new(void);
 
 /**
  * Return the soa record of a zone
  * \param[in] z the zone to read from
  * \return the soa record in the zone
  */
-ldns_rr * ldns_zone_soa(const ldns_zone *z);
+LDNS_API ldns_rr * ldns_zone_soa(const ldns_zone *z);
 
 /**
  * Returns the number of resource records in the zone, NOT counting the SOA record
  * \param[in] z the zone to read from
  * \return the number of rr's in the zone
  */
-size_t ldns_zone_rr_count(const ldns_zone *z);
+LDNS_API size_t ldns_zone_rr_count(const ldns_zone *z);
 
 /**
  * Set the zone's soa record
  * \param[in] z the zone to put the new soa in
  * \param[in] soa the soa to set
  */
-void ldns_zone_set_soa(ldns_zone *z, ldns_rr *soa);
+LDNS_API void ldns_zone_set_soa(ldns_zone *z, ldns_rr *soa);
 
 /**
  * Get a list of a zone's content. Note that the SOA
@@ -83,14 +83,14 @@ void ldns_zone_set_soa(ldns_zone *z, ldns_rr *soa);
  * \param[in] z the zone to read from
  * \return the rrs from this zone
  */
-ldns_rr_list * ldns_zone_rrs(const ldns_zone *z);
+LDNS_API ldns_rr_list * ldns_zone_rrs(const ldns_zone *z);
 
 /**
  * Set the zone's contents
  * \param[in] z the zone to put the new soa in
  * \param[in] rrlist the rrlist to use
  */
-void ldns_zone_set_rrs(ldns_zone *z, ldns_rr_list *rrlist);
+LDNS_API void ldns_zone_set_rrs(ldns_zone *z, ldns_rr_list *rrlist);
 
 /**
  * push an rrlist to a zone structure. This function use pointer
@@ -99,7 +99,7 @@ void ldns_zone_set_rrs(ldns_zone *z, ldns_rr_list *rrlist);
  * \param[in] list the list to add
  * \return a true on success otherwise false
  */
-bool ldns_zone_push_rr_list(ldns_zone *z, const ldns_rr_list *list);
+LDNS_API bool ldns_zone_push_rr_list(ldns_zone *z, const ldns_rr_list *list);
 
 /**
  * push an single rr to a zone structure. This function use pointer
@@ -108,7 +108,7 @@ bool ldns_zone_push_rr_list(ldns_zone *z, const ldns_rr_list *list);
  * \param[in] rr the rr to add
  * \return a true on success otherwise false
  */
-bool ldns_zone_push_rr(ldns_zone *z, ldns_rr *rr);
+LDNS_API bool ldns_zone_push_rr(ldns_zone *z, ldns_rr *rr);
 
 /**
  * Retrieve all resource records from the zone that are glue
@@ -123,7 +123,7 @@ bool ldns_zone_push_rr(ldns_zone *z, ldns_rr *rr);
  * \param[in] z the zone to look for glue
  * \return the rr_list with the glue
  */
-ldns_rr_list *ldns_zone_glue_rr_list(const ldns_zone *z);
+LDNS_API ldns_rr_list *ldns_zone_glue_rr_list(const ldns_zone *z);
 
 /**
  * Create a new zone from a file
@@ -135,7 +135,7 @@ ldns_rr_list *ldns_zone_glue_rr_list(const ldns_zone *z);
  *
  * \return ldns_status mesg with an error or LDNS_STATUS_OK
  */
-ldns_status ldns_zone_new_frm_fp(ldns_zone **z, FILE *fp, const ldns_rdf *origin, uint32_t ttl, ldns_rr_class c);
+LDNS_API ldns_status ldns_zone_new_frm_fp(ldns_zone **z, FILE *fp, const ldns_rdf *origin, uint32_t ttl, ldns_rr_class c);
 
 /**
  * Create a new zone from a file, keep track of the line numbering
@@ -148,26 +148,26 @@ ldns_status ldns_zone_new_frm_fp(ldns_zone **z, FILE *fp, const ldns_rdf *origin
  *
  * \return ldns_status mesg with an error or LDNS_STATUS_OK
  */
-ldns_status ldns_zone_new_frm_fp_l(ldns_zone **z, FILE *fp, const ldns_rdf *origin, uint32_t ttl, ldns_rr_class c, int *line_nr);
+LDNS_API ldns_status ldns_zone_new_frm_fp_l(ldns_zone **z, FILE *fp, const ldns_rdf *origin, uint32_t ttl, ldns_rr_class c, int *line_nr);
 
 /**
  * Frees the allocated memory for the zone, and the rr_list structure in it
  * \param[in] zone the zone to free
  */
-void ldns_zone_free(ldns_zone *zone);
+LDNS_API void ldns_zone_free(ldns_zone *zone);
 
 /**
  * Frees the allocated memory for the zone, the soa rr in it, 
  * and the rr_list structure in it, including the rr's in that. etc.
  * \param[in] zone the zone to free
  */
-void ldns_zone_deep_free(ldns_zone *zone);
+LDNS_API void ldns_zone_deep_free(ldns_zone *zone);
 
 /**
  * Sort the rrs in a zone, with the current impl. this is slow
  * \param[in] zone the zone to sort
  */
-void ldns_zone_sort(ldns_zone *zone);
+LDNS_API void ldns_zone_sort(ldns_zone *zone);
 
 #ifdef __cplusplus
 }

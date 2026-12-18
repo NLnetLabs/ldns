@@ -25,7 +25,7 @@ extern "C" {
  * \param[in] key The key that will create the signature
  * \return signature rr
  */
-ldns_rr *
+LDNS_API ldns_rr *
 ldns_create_empty_rrsig(const ldns_rr_list *rrset,
                         const ldns_key *key);
 
@@ -36,7 +36,7 @@ ldns_create_empty_rrsig(const ldns_rr_list *rrset,
  * \param[in] key the key to sign with
  * \return an rdata field with the signature data
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_sign_public_buffer(ldns_buffer *sign_buf, ldns_key *key);
 
 /**
@@ -45,7 +45,7 @@ ldns_sign_public_buffer(ldns_buffer *sign_buf, ldns_key *key);
  * \param[in] keys the keys to use
  * \return a rr_list with the signatures
  */
-ldns_rr_list *ldns_sign_public(ldns_rr_list *rrset, ldns_key_list *keys);
+LDNS_API ldns_rr_list *ldns_sign_public(ldns_rr_list *rrset, ldns_key_list *keys);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -55,7 +55,7 @@ ldns_rr_list *ldns_sign_public(ldns_rr_list *rrset, ldns_key_list *keys);
  * \param[in] key The DSA key structure to sign with
  * \return a ldns_rdf for the RRSIG ldns_rr
  */
-ldns_rdf *ldns_sign_public_dsa(ldns_buffer *to_sign, DSA *key);
+LDNS_API ldns_rdf *ldns_sign_public_dsa(ldns_buffer *to_sign, DSA *key);
 
 /**
  * Sign data with EVP (general method for different algorithms)
@@ -67,7 +67,7 @@ ldns_rdf *ldns_sign_public_dsa(ldns_buffer *to_sign, DSA *key);
  *                        the signature
  * \return ldns_rdf for the RRSIG ldns_rr
  */
-ldns_rdf *ldns_sign_public_evp(ldns_buffer *to_sign,
+LDNS_API ldns_rdf *ldns_sign_public_evp(ldns_buffer *to_sign,
 						 EVP_PKEY *key,
 						 const EVP_MD *digest_type);
 
@@ -77,7 +77,7 @@ ldns_rdf *ldns_sign_public_evp(ldns_buffer *to_sign,
  * \param[in] key the key to use
  * \return a ldns_rdf with the signed data
  */
-ldns_rdf *ldns_sign_public_rsasha1(ldns_buffer *to_sign, RSA *key);
+LDNS_API ldns_rdf *ldns_sign_public_rsasha1(ldns_buffer *to_sign, RSA *key);
 
 /**
  * Sign a buffer with the RSA key (hash with MD5)
@@ -85,7 +85,7 @@ ldns_rdf *ldns_sign_public_rsasha1(ldns_buffer *to_sign, RSA *key);
  * \param[in] key the key to use
  * \return a ldns_rdf with the signed data
  */
-ldns_rdf *ldns_sign_public_rsamd5(ldns_buffer *to_sign, RSA *key);
+LDNS_API ldns_rdf *ldns_sign_public_rsamd5(ldns_buffer *to_sign, RSA *key);
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
 /**
@@ -102,7 +102,7 @@ ldns_rdf *ldns_sign_public_rsamd5(ldns_buffer *to_sign, RSA *key);
  * \param[in] glue_list the list to which to push the glue rrs
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status
+LDNS_API ldns_status
 ldns_dnssec_zone_mark_and_get_glue(
 		ldns_dnssec_zone *zone, ldns_rr_list *glue_list);
 
@@ -116,7 +116,7 @@ ldns_dnssec_zone_mark_and_get_glue(
  * \param[in] zone the zone in which to mark the names
  * \return LDNS_STATUS_OK on successful completion, an error code otherwise
  */
-ldns_status
+LDNS_API ldns_status
 ldns_dnssec_zone_mark_glue(ldns_dnssec_zone *zone);
 
 /**
@@ -127,7 +127,7 @@ ldns_dnssec_zone_mark_glue(ldns_dnssec_zone *zone);
  * \return the first node that has not been marked as glue, or NULL
  * if not found (TODO: make that LDNS_RBTREE_NULL?)
  */
-ldns_rbnode_t *ldns_dnssec_name_node_next_nonglue(ldns_rbnode_t *node);
+LDNS_API ldns_rbnode_t *ldns_dnssec_name_node_next_nonglue(ldns_rbnode_t *node);
 
 /**
  * Adds NSEC records to the given dnssec_zone
@@ -137,13 +137,13 @@ ldns_rbnode_t *ldns_dnssec_name_node_next_nonglue(ldns_rbnode_t *node);
  *            added to this rr list, so the caller can free them later
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_create_nsecs(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_create_nsecs(ldns_dnssec_zone *zone,
 								  ldns_rr_list *new_rrs);
 
 /**
  * Adds NSEC3 records to the zone
  */
-ldns_status
+LDNS_API ldns_status
 ldns_dnssec_zone_create_nsec3s(ldns_dnssec_zone *zone,
 						 ldns_rr_list *new_rrs,
 						 uint8_t algorithm,
@@ -166,7 +166,7 @@ ldns_dnssec_zone_create_nsec3s(ldns_dnssec_zone *zone,
  * \returns pointer to the new signatures rrs (the original
  *          passed to this function may have been removed)
  */
-ldns_dnssec_rrs *ldns_dnssec_remove_signatures(ldns_dnssec_rrs *signatures,
+LDNS_API ldns_dnssec_rrs *ldns_dnssec_remove_signatures(ldns_dnssec_rrs *signatures,
 									  ldns_key_list *key_list,
 									  int (*func)(ldns_rr *, void *),
 									  void *arg);
@@ -189,7 +189,7 @@ ldns_dnssec_rrs *ldns_dnssec_remove_signatures(ldns_dnssec_rrs *signatures,
  * keys. 0 is the default.
  * \return LDNS_STATUS_OK on success, error otherwise
  */
-ldns_status ldns_dnssec_zone_create_rrsigs_flg(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_create_rrsigs_flg(ldns_dnssec_zone *zone,
 					ldns_rr_list *new_rrs,
 					ldns_key_list *key_list,
 					int (*func)(ldns_rr *, void*),
@@ -209,7 +209,7 @@ ldns_status ldns_dnssec_zone_create_rrsigs_flg(ldns_dnssec_zone *zone,
  * \param[in] arg Optional argument for the callback function
  * \return LDNS_STATUS_OK on success, error otherwise
  */
-ldns_status ldns_dnssec_zone_create_rrsigs(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_create_rrsigs(ldns_dnssec_zone *zone,
 								   ldns_rr_list *new_rrs,
 								   ldns_key_list *key_list,
 								   int (*func)(ldns_rr *, void*),
@@ -240,7 +240,7 @@ ldns_status ldns_dnssec_zone_create_rrsigs(ldns_dnssec_zone *zone,
  * keys. 0 is the default.
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_sign_flg(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_sign_flg(ldns_dnssec_zone *zone,
 					ldns_rr_list *new_rrs,
 					ldns_key_list *key_list,
 					int (*func)(ldns_rr *, void *),
@@ -263,7 +263,7 @@ ldns_status ldns_dnssec_zone_sign_flg(ldns_dnssec_zone *zone,
  * \param[in] signflags option flags for signing process. 0 is the default.
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_sign_nsec3_flg(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_sign_nsec3_flg(ldns_dnssec_zone *zone,
 				ldns_rr_list *new_rrs,
 				ldns_key_list *key_list,
 				int (*func)(ldns_rr *, void *),
@@ -294,7 +294,7 @@ ldns_status ldns_dnssec_zone_sign_nsec3_flg(ldns_dnssec_zone *zone,
  *                 unhashed name.
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_sign_nsec3_flg_mkmap(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_sign_nsec3_flg_mkmap(ldns_dnssec_zone *zone,
 				ldns_rr_list *new_rrs,
 				ldns_key_list *key_list,
 				int (*func)(ldns_rr *, void *),
@@ -329,7 +329,7 @@ ldns_status ldns_dnssec_zone_sign_nsec3_flg_mkmap(ldns_dnssec_zone *zone,
  * \param[in] arg optional argument for the callback function
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_sign(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_sign(ldns_dnssec_zone *zone,
 						    ldns_rr_list *new_rrs,
 						    ldns_key_list *key_list,
 						    int (*func)(ldns_rr *, void *),
@@ -350,7 +350,7 @@ ldns_status ldns_dnssec_zone_sign(ldns_dnssec_zone *zone,
  * \param[in] salt the NSEC3 salt data
  * \return LDNS_STATUS_OK on success, an error code otherwise
  */
-ldns_status ldns_dnssec_zone_sign_nsec3(ldns_dnssec_zone *zone,
+LDNS_API ldns_status ldns_dnssec_zone_sign_nsec3(ldns_dnssec_zone *zone,
 								ldns_rr_list *new_rrs,
 								ldns_key_list *key_list,
 								int (*func)(ldns_rr *, void *),
@@ -367,7 +367,7 @@ ldns_status ldns_dnssec_zone_sign_nsec3(ldns_dnssec_zone *zone,
  * \param[in] key_list list of keys to sign with
  * \return signed zone
  */
-ldns_zone *ldns_zone_sign(const ldns_zone *zone, ldns_key_list *key_list);
+LDNS_API ldns_zone *ldns_zone_sign(const ldns_zone *zone, ldns_key_list *key_list);
 
 /**
  * Signs the zone with NSEC3, and returns a newly allocated signed zone
@@ -380,7 +380,7 @@ ldns_zone *ldns_zone_sign(const ldns_zone *zone, ldns_key_list *key_list);
  * \param[in] salt the NSEC3 salt data
  * \return signed zone
  */
-ldns_zone *ldns_zone_sign_nsec3(ldns_zone *zone, ldns_key_list *key_list, uint8_t algorithm, uint8_t flags, uint16_t iterations, uint8_t salt_length, uint8_t *salt);
+LDNS_API ldns_zone *ldns_zone_sign_nsec3(ldns_zone *zone, ldns_key_list *key_list, uint8_t algorithm, uint8_t flags, uint16_t iterations, uint8_t salt_length, uint8_t *salt);
  
 #ifdef __cplusplus
 }

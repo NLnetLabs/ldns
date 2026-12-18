@@ -37,7 +37,7 @@ extern "C" {
  * \param[in] *name rdata dname to convert
  * \return ldns_status
  */
-ldns_status ldns_dname2buffer_wire(ldns_buffer *buffer, const ldns_rdf *name);
+LDNS_API ldns_status ldns_dname2buffer_wire(ldns_buffer *buffer, const ldns_rdf *name);
 
 /**
  * Copies the dname data to the buffer in wire format
@@ -46,7 +46,7 @@ ldns_status ldns_dname2buffer_wire(ldns_buffer *buffer, const ldns_rdf *name);
  * \param[out] *compression_data data structure holding state for compression
  * \return ldns_status
  */
-ldns_status ldns_dname2buffer_wire_compress(ldns_buffer *buffer, const ldns_rdf *name, ldns_rbtree_t *compression_data);
+LDNS_API ldns_status ldns_dname2buffer_wire_compress(ldns_buffer *buffer, const ldns_rdf *name, ldns_rbtree_t *compression_data);
 
 /**
  * Copies the rdata data to the buffer in wire format
@@ -54,7 +54,7 @@ ldns_status ldns_dname2buffer_wire_compress(ldns_buffer *buffer, const ldns_rdf 
  * \param[in] *rdf rdata to convert
  * \return ldns_status
  */
-ldns_status ldns_rdf2buffer_wire(ldns_buffer *output, const ldns_rdf *rdf);
+LDNS_API ldns_status ldns_rdf2buffer_wire(ldns_buffer *output, const ldns_rdf *rdf);
 
 /**
  * Copies the rdata data to the buffer in wire format
@@ -63,7 +63,7 @@ ldns_status ldns_rdf2buffer_wire(ldns_buffer *output, const ldns_rdf *rdf);
  * \param[out] *compression_data data structure holding state for compression
  * \return ldns_status
  */
-ldns_status ldns_rdf2buffer_wire_compress(ldns_buffer *output, const ldns_rdf *rdf, ldns_rbtree_t *compression_data);
+LDNS_API ldns_status ldns_rdf2buffer_wire_compress(ldns_buffer *output, const ldns_rdf *rdf, ldns_rbtree_t *compression_data);
 
 /**
  * Copies the rdata data to the buffer in wire format
@@ -73,7 +73,7 @@ ldns_status ldns_rdf2buffer_wire_compress(ldns_buffer *output, const ldns_rdf *r
  * \param[in] *rdf rdata to convert
  * \return ldns_status
  */
-ldns_status ldns_rdf2buffer_wire_canonical(ldns_buffer *output,
+LDNS_API ldns_status ldns_rdf2buffer_wire_canonical(ldns_buffer *output,
 								   const ldns_rdf *rdf);
 
 /**
@@ -84,7 +84,7 @@ ldns_status ldns_rdf2buffer_wire_canonical(ldns_buffer *output,
  *            (to determine whether to add rdata or not)
  * \return ldns_status
  */
-ldns_status ldns_rr2buffer_wire(ldns_buffer *output,
+LDNS_API ldns_status ldns_rr2buffer_wire(ldns_buffer *output,
 						  const ldns_rr *rr,
 						  int section);
 
@@ -97,7 +97,7 @@ ldns_status ldns_rr2buffer_wire(ldns_buffer *output,
  * \param[out] *compression_data data structure holding state information for compression
  * \return ldns_status
  */
-ldns_status ldns_rr2buffer_wire_compress(ldns_buffer *output,
+LDNS_API ldns_status ldns_rr2buffer_wire_compress(ldns_buffer *output,
 						  const ldns_rr *rr,
 						  int section,
 						  ldns_rbtree_t *compression_data);
@@ -112,7 +112,7 @@ ldns_status ldns_rr2buffer_wire_compress(ldns_buffer *output,
  *            (to determine whether to add rdata or not)
  * \return ldns_status
  */
-ldns_status ldns_rr2buffer_wire_canonical(ldns_buffer *output,
+LDNS_API ldns_status ldns_rr2buffer_wire_canonical(ldns_buffer *output,
 								  const ldns_rr *rr,
 								  int section);
 
@@ -124,7 +124,7 @@ ldns_status ldns_rr2buffer_wire_canonical(ldns_buffer *output,
  * \param[in] sigrr signature rr to operate on
  * \return ldns_status
  */
-ldns_status ldns_rrsig2buffer_wire(ldns_buffer *output, const ldns_rr *sigrr);
+LDNS_API ldns_status ldns_rrsig2buffer_wire(ldns_buffer *output, const ldns_rr *sigrr);
 
 /**
  * Converts an rr's rdata to wireformat, while excluding
@@ -136,7 +136,7 @@ ldns_status ldns_rrsig2buffer_wire(ldns_buffer *output, const ldns_rr *sigrr);
  * \param[in] *rr rr to operate on
  * \return ldns_status
  */
-ldns_status ldns_rr_rdata2buffer_wire(ldns_buffer *output, const ldns_rr *rr);
+LDNS_API ldns_status ldns_rr_rdata2buffer_wire(ldns_buffer *output, const ldns_rr *rr);
 
 /**
  * Copies the packet data to the buffer in wire format
@@ -144,7 +144,7 @@ ldns_status ldns_rr_rdata2buffer_wire(ldns_buffer *output, const ldns_rr *rr);
  * \param[in] *pkt packet to convert
  * \return ldns_status
  */
-ldns_status ldns_pkt2buffer_wire(ldns_buffer *output, const ldns_pkt *pkt);
+LDNS_API ldns_status ldns_pkt2buffer_wire(ldns_buffer *output, const ldns_pkt *pkt);
 
 /**
  * Copies the packet data to the buffer in wire format
@@ -153,7 +153,7 @@ ldns_status ldns_pkt2buffer_wire(ldns_buffer *output, const ldns_pkt *pkt);
  * \param[out] *compression_data data structure holding state for compression
  * \return ldns_status
  */
-ldns_status ldns_pkt2buffer_wire_compress(ldns_buffer *output, const ldns_pkt *pkt, ldns_rbtree_t *compression_data);
+LDNS_API ldns_status ldns_pkt2buffer_wire_compress(ldns_buffer *output, const ldns_pkt *pkt, ldns_rbtree_t *compression_data);
 
 /**
  * Copies the rr_list data to the buffer in wire format
@@ -161,7 +161,7 @@ ldns_status ldns_pkt2buffer_wire_compress(ldns_buffer *output, const ldns_pkt *p
  * \param[in] *rrlist rr_list to to convert
  * \return ldns_status
  */
-ldns_status ldns_rr_list2buffer_wire(ldns_buffer *output, const ldns_rr_list *rrlist);
+LDNS_API ldns_status ldns_rr_list2buffer_wire(ldns_buffer *output, const ldns_rr_list *rrlist);
 
 /**
  * Allocates an array of uint8_t at dest, and puts the wireformat of the
@@ -173,7 +173,7 @@ ldns_status ldns_rr_list2buffer_wire(ldns_buffer *output, const ldns_rr_list *rr
  * \param[in] rdf the rdata field to convert
  * \param[out] size the size of the converted result
  */
-ldns_status ldns_rdf2wire(uint8_t **dest, const ldns_rdf *rdf, size_t *size);
+LDNS_API ldns_status ldns_rdf2wire(uint8_t **dest, const ldns_rdf *rdf, size_t *size);
 
 /**
  * Allocates an array of uint8_t at dest, and puts the wireformat of the
@@ -189,7 +189,7 @@ ldns_status ldns_rdf2wire(uint8_t **dest, const ldns_rdf *rdf, size_t *size);
  * \param[in] section the rr section, determines how the rr is written.
  * \param[out] size the size of the converted result
  */
-ldns_status ldns_rr2wire(uint8_t **dest, const ldns_rr *rr, int section, size_t *size);
+LDNS_API ldns_status ldns_rr2wire(uint8_t **dest, const ldns_rr *rr, int section, size_t *size);
 
 /**
  * Allocates an array of uint8_t at dest, and puts the wireformat of the
@@ -201,7 +201,7 @@ ldns_status ldns_rr2wire(uint8_t **dest, const ldns_rr *rr, int section, size_t 
  * \param[in] p the packet to convert
  * \param[out] size the size of the converted result
  */
-ldns_status ldns_pkt2wire(uint8_t **dest, const ldns_pkt *p, size_t *size);
+LDNS_API ldns_status ldns_pkt2wire(uint8_t **dest, const ldns_pkt *p, size_t *size);
 
 #ifdef __cplusplus
 }

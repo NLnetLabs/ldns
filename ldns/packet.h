@@ -308,112 +308,112 @@ typedef enum ldns_enum_pkt_type ldns_pkt_type;
  * \param[in] p the packet
  * \return the packet id
  */
-uint16_t ldns_pkt_id(const ldns_pkt *p);
+LDNS_API uint16_t ldns_pkt_id(const ldns_pkt *p);
 /**
  * Read the packet's qr bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_qr(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_qr(const ldns_pkt *p);
 /**
  * Read the packet's aa bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_aa(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_aa(const ldns_pkt *p);
 /**
  * Read the packet's tc bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_tc(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_tc(const ldns_pkt *p);
 /**
  * Read the packet's rd bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_rd(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_rd(const ldns_pkt *p);
 /**
  * Read the packet's cd bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_cd(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_cd(const ldns_pkt *p);
 /**
  * Read the packet's ra bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_ra(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_ra(const ldns_pkt *p);
 /**
  * Read the packet's ad bit
  * \param[in] p the packet
  * \return value of the bit
  */
-bool ldns_pkt_ad(const ldns_pkt *p);
+LDNS_API bool ldns_pkt_ad(const ldns_pkt *p);
 /**
  * Read the packet's code
  * \param[in] p the packet
  * \return the opcode
  */
-ldns_pkt_opcode ldns_pkt_get_opcode(const ldns_pkt *p);
+LDNS_API ldns_pkt_opcode ldns_pkt_get_opcode(const ldns_pkt *p);
 /**
  * Return the packet's response code
  * \param[in] p the packet
  * \return the response code
  */
-ldns_pkt_rcode ldns_pkt_get_rcode(const ldns_pkt *p);
+LDNS_API ldns_pkt_rcode ldns_pkt_get_rcode(const ldns_pkt *p);
 /**
  * Return the packet's qd count 
  * \param[in] p the packet
  * \return the qd count
  */
-uint16_t ldns_pkt_qdcount(const ldns_pkt *p);
+LDNS_API uint16_t ldns_pkt_qdcount(const ldns_pkt *p);
 /**
  * Return the packet's an count
  * \param[in] p the packet
  * \return the an count
  */
-uint16_t ldns_pkt_ancount(const ldns_pkt *p);
+LDNS_API uint16_t ldns_pkt_ancount(const ldns_pkt *p);
 /**
  * Return the packet's ns count
  * \param[in] p the packet
  * \return the ns count
  */
-uint16_t ldns_pkt_nscount(const ldns_pkt *p);
+LDNS_API uint16_t ldns_pkt_nscount(const ldns_pkt *p);
 /**
  * Return the packet's ar count
  * \param[in] p the packet
  * \return the ar count
  */
-uint16_t ldns_pkt_arcount(const ldns_pkt *p);
+LDNS_API uint16_t ldns_pkt_arcount(const ldns_pkt *p);
 
 /** 
  * Return the packet's answerfrom
  * \param[in] p packet
  * \return the name of the server
  */
-ldns_rdf *ldns_pkt_answerfrom(const ldns_pkt *p);
+LDNS_API ldns_rdf *ldns_pkt_answerfrom(const ldns_pkt *p);
 
 /**
  * Return the packet's timestamp
  * \param[in] p the packet
  * \return the timestamp
  */
-struct timeval ldns_pkt_timestamp(const ldns_pkt *p);
+LDNS_API struct timeval ldns_pkt_timestamp(const ldns_pkt *p);
 /**
  * Return the packet's querytime
  * \param[in] p the packet
  * \return the querytime
  */
-uint32_t ldns_pkt_querytime(const ldns_pkt *p);
+LDNS_API uint32_t ldns_pkt_querytime(const ldns_pkt *p);
 
 /**
  * Return the packet's size in bytes
  * \param[in] p the packet
  * \return the size
  */
-size_t ldns_pkt_size(const ldns_pkt *p);
+LDNS_API size_t ldns_pkt_size(const ldns_pkt *p);
 
 /**
  * Return the number of RRs in the given section.
@@ -424,53 +424,53 @@ size_t ldns_pkt_size(const ldns_pkt *p);
  * \param[in] s the section
  * \return the number of RRs in the given section
  */
-uint16_t ldns_pkt_section_count(const ldns_pkt *p, ldns_pkt_section s);
+LDNS_API uint16_t ldns_pkt_section_count(const ldns_pkt *p, ldns_pkt_section s);
 
 /**
  * Return the packet's tsig pseudo rr's
  * \param[in] p the packet
  * \return the tsig rr
  */
-ldns_rr *ldns_pkt_tsig(const ldns_pkt *p);
+LDNS_API ldns_rr *ldns_pkt_tsig(const ldns_pkt *p);
 
 /**
  * Return the packet's question section
  * \param[in] p the packet
  * \return the section
  */
-ldns_rr_list *ldns_pkt_question(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_question(const ldns_pkt *p);
 /**
  * Return the packet's answer section
  * \param[in] p the packet
  * \return the section
  */
-ldns_rr_list *ldns_pkt_answer(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_answer(const ldns_pkt *p);
 /**
  * Return the packet's authority section
  * \param[in] p the packet
  * \return the section
  */
-ldns_rr_list *ldns_pkt_authority(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_authority(const ldns_pkt *p);
 /**
  * Return the packet's additional section
  * \param[in] p the packet
  * \return the section
  */
-ldns_rr_list *ldns_pkt_additional(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_additional(const ldns_pkt *p);
 /**
  * Return the packet's question, answer, authority and additional sections
  * concatenated, in a new rr_list clone.
  * \param[in] p the packet
  * \return the rrs
  */
-ldns_rr_list *ldns_pkt_all(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_all(const ldns_pkt *p);
 /**
  * Return the packet's answer, authority and additional sections concatenated, 
  * in a new rr_list clone.  Like ldns_pkt_all but without the questions.
  * \param[in] p the packet
  * \return the rrs except the question rrs
  */
-ldns_rr_list *ldns_pkt_all_noquestion(const ldns_pkt *p);
+LDNS_API ldns_rr_list *ldns_pkt_all_noquestion(const ldns_pkt *p);
 
 /**
  * return all the rr_list's in the packet. Clone the lists, instead
@@ -479,7 +479,7 @@ ldns_rr_list *ldns_pkt_all_noquestion(const ldns_pkt *p);
  * \param[in] s what section(s) to return
  * \return ldns_rr_list with the rr's or NULL if none were found
  */
-ldns_rr_list *ldns_pkt_get_section_clone(const ldns_pkt *p, ldns_pkt_section s);
+LDNS_API ldns_rr_list *ldns_pkt_get_section_clone(const ldns_pkt *p, ldns_pkt_section s);
 
 /**
  * return all the rr with a specific name from a packet. Optionally
@@ -489,7 +489,7 @@ ldns_rr_list *ldns_pkt_get_section_clone(const ldns_pkt *p, ldns_pkt_section s);
  * \param[in] s the packet's section
  * \return a list with the rr's or NULL if none were found
  */
-ldns_rr_list *ldns_pkt_rr_list_by_name(const ldns_pkt *p, const ldns_rdf *r, ldns_pkt_section s);
+LDNS_API ldns_rr_list *ldns_pkt_rr_list_by_name(const ldns_pkt *p, const ldns_rdf *r, ldns_pkt_section s);
 /**
  * return all the rr with a specific type from a packet. Optionally
  * specify from which section in the packet
@@ -498,7 +498,7 @@ ldns_rr_list *ldns_pkt_rr_list_by_name(const ldns_pkt *p, const ldns_rdf *r, ldn
  * \param[in] s the packet's section
  * \return a list with the rr's or NULL if none were found
  */
-ldns_rr_list *ldns_pkt_rr_list_by_type(const ldns_pkt *p, ldns_rr_type t, ldns_pkt_section s);
+LDNS_API ldns_rr_list *ldns_pkt_rr_list_by_type(const ldns_pkt *p, ldns_rr_type t, ldns_pkt_section s);
 /**
  * return all the rr with a specific type and type from a packet. Optionally
  * specify from which section in the packet
@@ -508,7 +508,7 @@ ldns_rr_list *ldns_pkt_rr_list_by_type(const ldns_pkt *p, ldns_rr_type t, ldns_p
  * \param[in] sec the packet's section
  * \return a list with the rr's or NULL if none were found
  */
-ldns_rr_list *ldns_pkt_rr_list_by_name_and_type(const ldns_pkt *packet, const ldns_rdf *ownername, ldns_rr_type type, ldns_pkt_section sec);
+LDNS_API ldns_rr_list *ldns_pkt_rr_list_by_name_and_type(const ldns_pkt *packet, const ldns_rdf *ownername, ldns_rr_type type, ldns_pkt_section sec);
 
 
 /**
@@ -517,7 +517,7 @@ ldns_rr_list *ldns_pkt_rr_list_by_name_and_type(const ldns_pkt *packet, const ld
  * \param[in] sec in which section to look
  * \param[in] rr the rr to look for
  */
-bool ldns_pkt_rr(const ldns_pkt *pkt, ldns_pkt_section sec, const ldns_rr *rr);
+LDNS_API bool ldns_pkt_rr(const ldns_pkt *pkt, ldns_pkt_section sec, const ldns_rr *rr);
 
 
 /**
@@ -526,136 +526,136 @@ bool ldns_pkt_rr(const ldns_pkt *pkt, ldns_pkt_section sec, const ldns_rr *rr);
  * \param[in] flags ORed values: LDNS_QR| LDNS_AR for instance
  * \return true on success otherwise false
  */
-bool ldns_pkt_set_flags(ldns_pkt *pkt, uint16_t flags);
+LDNS_API bool ldns_pkt_set_flags(ldns_pkt *pkt, uint16_t flags);
 
 /**
  * Set the packet's id
  * \param[in] p the packet
  * \param[in] id the id to set
  */
-void ldns_pkt_set_id(ldns_pkt *p, uint16_t id);
+LDNS_API void ldns_pkt_set_id(ldns_pkt *p, uint16_t id);
 /**
  * Set the packet's id to a random value
  * \param[in] p the packet
  */
-void ldns_pkt_set_random_id(ldns_pkt *p);
+LDNS_API void ldns_pkt_set_random_id(ldns_pkt *p);
 /**
  * Set the packet's qr bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_qr(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_qr(ldns_pkt *p, bool b);
 /**
  * Set the packet's aa bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_aa(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_aa(ldns_pkt *p, bool b);
 /**
  * Set the packet's tc bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_tc(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_tc(ldns_pkt *p, bool b);
 /**
  * Set the packet's rd bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_rd(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_rd(ldns_pkt *p, bool b);
 /**
  * Set the packet's cd bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_cd(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_cd(ldns_pkt *p, bool b);
 /**
  * Set the packet's ra bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_ra(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_ra(ldns_pkt *p, bool b);
 /**
  * Set the packet's ad bit
  * \param[in] p the packet
  * \param[in] b the value to set (boolean)
  */
-void ldns_pkt_set_ad(ldns_pkt *p, bool b);
+LDNS_API void ldns_pkt_set_ad(ldns_pkt *p, bool b);
 
 /**
  * Set the packet's opcode
  * \param[in] p the packet
  * \param[in] c the opcode
  */
-void ldns_pkt_set_opcode(ldns_pkt *p, ldns_pkt_opcode c);
+LDNS_API void ldns_pkt_set_opcode(ldns_pkt *p, ldns_pkt_opcode c);
 /**
  * Set the packet's response code
  * \param[in] p the packet
  * \param[in] c the rcode
  */
-void ldns_pkt_set_rcode(ldns_pkt *p, uint8_t c);
+LDNS_API void ldns_pkt_set_rcode(ldns_pkt *p, uint8_t c);
 /**
  * Set the packet's qd count
  * \param[in] p the packet
  * \param[in] c the count
  */
-void ldns_pkt_set_qdcount(ldns_pkt *p, uint16_t c);
+LDNS_API void ldns_pkt_set_qdcount(ldns_pkt *p, uint16_t c);
 /**
  * Set the packet's an count
  * \param[in] p the packet
  * \param[in] c the count
  */
-void ldns_pkt_set_ancount(ldns_pkt *p, uint16_t c);
+LDNS_API void ldns_pkt_set_ancount(ldns_pkt *p, uint16_t c);
 /**
  * Set the packet's ns count
  * \param[in] p the packet
  * \param[in] c the count
  */
-void ldns_pkt_set_nscount(ldns_pkt *p, uint16_t c);
+LDNS_API void ldns_pkt_set_nscount(ldns_pkt *p, uint16_t c);
 /**
  * Set the packet's arcount
  * \param[in] p the packet
  * \param[in] c the count
  */
-void ldns_pkt_set_arcount(ldns_pkt *p, uint16_t c);
+LDNS_API void ldns_pkt_set_arcount(ldns_pkt *p, uint16_t c);
 /**
  * Set the packet's answering server
  * \param[in] p the packet
  * \param[in] r the address
  */
-void ldns_pkt_set_answerfrom(ldns_pkt *p, ldns_rdf *r);
+LDNS_API void ldns_pkt_set_answerfrom(ldns_pkt *p, ldns_rdf *r);
 /**
  * Set the packet's query time
  * \param[in] p the packet
  * \param[in] t the querytime in msec
  */
-void ldns_pkt_set_querytime(ldns_pkt *p, uint32_t t);
+LDNS_API void ldns_pkt_set_querytime(ldns_pkt *p, uint32_t t);
 /**
  * Set the packet's size
  * \param[in] p the packet
  * \param[in] s the size
  */
-void ldns_pkt_set_size(ldns_pkt *p, size_t s);
+LDNS_API void ldns_pkt_set_size(ldns_pkt *p, size_t s);
 
 /**
  * Set the packet's timestamp
  * \param[in] p the packet
  * \param[in] timeval the timestamp
  */
-void ldns_pkt_set_timestamp(ldns_pkt *p, struct timeval timeval);
+LDNS_API void ldns_pkt_set_timestamp(ldns_pkt *p, struct timeval timeval);
 /**
  * Set a packet's section count to x
  * \param[in] p the packet
  * \param[in] s the section
  * \param[in] x the section count
  */
-void ldns_pkt_set_section_count(ldns_pkt *p, ldns_pkt_section s, uint16_t x);
+LDNS_API void ldns_pkt_set_section_count(ldns_pkt *p, ldns_pkt_section s, uint16_t x);
 /**
  * Set the packet's tsig rr
  * \param[in] p the packet
  * \param[in] t the tsig rr
  */
-void ldns_pkt_set_tsig(ldns_pkt *p, ldns_rr *t);
+LDNS_API void ldns_pkt_set_tsig(ldns_pkt *p, ldns_rr *t);
 
 /**
  * looks inside the packet to determine
@@ -663,76 +663,76 @@ void ldns_pkt_set_tsig(ldns_pkt *p, ldns_rr *t);
  * \param[in] p the packet to examine
  * \return the type of packet
  */
-ldns_pkt_type ldns_pkt_reply_type(const ldns_pkt *p);
+LDNS_API ldns_pkt_type ldns_pkt_reply_type(const ldns_pkt *p);
 
 /**
  * return the packet's edns udp size
  * \param[in] packet the packet
  * \return the size
  */
-uint16_t ldns_pkt_edns_udp_size(const ldns_pkt *packet);
+LDNS_API uint16_t ldns_pkt_edns_udp_size(const ldns_pkt *packet);
 /**
  * return the packet's edns extended rcode
  * \param[in] packet the packet
  * \return the rcode
  */
-uint8_t ldns_pkt_edns_extended_rcode(const ldns_pkt *packet);
+LDNS_API uint8_t ldns_pkt_edns_extended_rcode(const ldns_pkt *packet);
 /**
  * return the packet's edns version
  * \param[in] packet the packet
  * \return the version
  */
-uint8_t ldns_pkt_edns_version(const ldns_pkt *packet);
+LDNS_API uint8_t ldns_pkt_edns_version(const ldns_pkt *packet);
 /**
  * return the packet's edns z value
  * \param[in] packet the packet
  * \return the z value
  */
-uint16_t ldns_pkt_edns_z(const ldns_pkt *packet);
+LDNS_API uint16_t ldns_pkt_edns_z(const ldns_pkt *packet);
 /**
  * return the packet's EDNS data
  * \param[in] packet the packet
  * \return the data
  */
-ldns_rdf *ldns_pkt_edns_data(const ldns_pkt *packet);
+LDNS_API ldns_rdf *ldns_pkt_edns_data(const ldns_pkt *packet);
 
 /**
  * return the packet's edns do bit
  * \param[in] packet the packet
  * \return the bit's value
  */
-bool ldns_pkt_edns_do(const ldns_pkt *packet);
+LDNS_API bool ldns_pkt_edns_do(const ldns_pkt *packet);
 /**
  * Set the packet's edns do bit
  * \param[in] packet the packet
  * \param[in] value the bit's new value
  */
-void ldns_pkt_set_edns_do(ldns_pkt *packet, bool value);
+LDNS_API void ldns_pkt_set_edns_do(ldns_pkt *packet, bool value);
 
 /**
  * return the packet's edns co bit
  * \param[in] packet the packet
  * \return the bit's value
  */
-bool ldns_pkt_edns_co(const ldns_pkt *packet);
+LDNS_API bool ldns_pkt_edns_co(const ldns_pkt *packet);
 /**
  * Set the packet's edns co bit
  * \param[in] packet the packet
  * \param[in] value the bit's new value
  */
-void ldns_pkt_set_edns_co(ldns_pkt *packet, bool value);
+LDNS_API void ldns_pkt_set_edns_co(ldns_pkt *packet, bool value);
 
 /**
  * return the packet's EDNS header bits that are unassigned.
  */
-uint16_t ldns_pkt_edns_unassigned(const ldns_pkt *packet);
+LDNS_API uint16_t ldns_pkt_edns_unassigned(const ldns_pkt *packet);
 
 /**
  * Set the packet's EDNS header bits that are unassigned.
  * \param[in] packet the packet
  * \param[in] value the value
  */
-void ldns_pkt_set_edns_unassigned(ldns_pkt *packet, uint16_t value);
+LDNS_API void ldns_pkt_set_edns_unassigned(ldns_pkt *packet, uint16_t value);
 
 /**
  * returns true if this packet needs and EDNS rr to be sent.
@@ -743,7 +743,7 @@ void ldns_pkt_set_edns_unassigned(ldns_pkt *packet, uint16_t value);
  * \param[in] packet the packet to check
  * \return true if packet needs edns rr
  */
-bool ldns_pkt_edns(const ldns_pkt *packet);
+LDNS_API bool ldns_pkt_edns(const ldns_pkt *packet);
 
 /**
  * Returns a list of structured EDNS options. The list will be automatically
@@ -753,38 +753,38 @@ bool ldns_pkt_edns(const ldns_pkt *packet);
  * \param[in] packet the packet which contains the EDNS data
  * \return the list of EDNS options
  */
-ldns_edns_option_list* ldns_pkt_edns_get_option_list(ldns_pkt *packet);
+LDNS_API ldns_edns_option_list* ldns_pkt_edns_get_option_list(ldns_pkt *packet);
 
 /**
  * Set the packet's edns udp size
  * \param[in] packet the packet
  * \param[in] s the size
  */
-void ldns_pkt_set_edns_udp_size(ldns_pkt *packet, uint16_t s);
+LDNS_API void ldns_pkt_set_edns_udp_size(ldns_pkt *packet, uint16_t s);
 /**
  * Set the packet's edns extended rcode
  * \param[in] packet the packet
  * \param[in] c the code
  */
-void ldns_pkt_set_edns_extended_rcode(ldns_pkt *packet, uint8_t c);
+LDNS_API void ldns_pkt_set_edns_extended_rcode(ldns_pkt *packet, uint8_t c);
 /**
  * Set the packet's edns version
  * \param[in] packet the packet
  * \param[in] v the version
  */
-void ldns_pkt_set_edns_version(ldns_pkt *packet, uint8_t v);
+LDNS_API void ldns_pkt_set_edns_version(ldns_pkt *packet, uint8_t v);
 /**
  * Set the packet's edns z value
  * \param[in] packet the packet
  * \param[in] z the value
  */
-void ldns_pkt_set_edns_z(ldns_pkt *packet, uint16_t z);
+LDNS_API void ldns_pkt_set_edns_z(ldns_pkt *packet, uint16_t z);
 /**
  * Set the packet's EDNS data
  * \param[in] packet the packet
  * \param[in] data the data
  */
-void ldns_pkt_set_edns_data(ldns_pkt *packet, ldns_rdf *data);
+LDNS_API void ldns_pkt_set_edns_data(ldns_pkt *packet, ldns_rdf *data);
 
 /**
  * Set the packet's structured EDNS data. Once an edns_option_list is set 
@@ -792,20 +792,20 @@ void ldns_pkt_set_edns_data(ldns_pkt *packet, ldns_rdf *data);
  * \param[in] packet the packet
  * \param[in] list the options list that will create the data
  */
-void ldns_pkt_set_edns_option_list(ldns_pkt *packet, ldns_edns_option_list *list);
+LDNS_API void ldns_pkt_set_edns_option_list(ldns_pkt *packet, ldns_edns_option_list *list);
 
 /**
  * allocates and initializes a ldns_pkt structure.
  * \return pointer to the new packet
  */
-ldns_pkt *ldns_pkt_new(void);
+LDNS_API ldns_pkt *ldns_pkt_new(void);
 
 /**
  * frees the packet structure and all data that it contains.
  * \param[in] packet The packet structure to free
  * \return void
  */
-void ldns_pkt_free(ldns_pkt *packet);
+LDNS_API void ldns_pkt_free(ldns_pkt *packet);
 
 /**
  * creates a query packet for the given name, type, class.
@@ -816,7 +816,7 @@ void ldns_pkt_free(ldns_pkt *packet);
  * \param[in] flags packet flags
  * \return LDNS_STATUS_OK or a ldns_status mesg with the error
  */
-ldns_status ldns_pkt_query_new_frm_str(ldns_pkt **p, const char *rr_name, ldns_rr_type rr_type, ldns_rr_class rr_class , uint16_t flags);
+LDNS_API ldns_status ldns_pkt_query_new_frm_str(ldns_pkt **p, const char *rr_name, ldns_rr_type rr_type, ldns_rr_class rr_class , uint16_t flags);
 
 /**
  * creates an IXFR request packet for the given name, class.
@@ -828,7 +828,7 @@ ldns_status ldns_pkt_query_new_frm_str(ldns_pkt **p, const char *rr_name, ldns_r
  * \param[in] soa soa record to be added to the authority section (not copied).
  * \return LDNS_STATUS_OK or a ldns_status mesg with the error
  */
-ldns_status ldns_pkt_ixfr_request_new_frm_str(ldns_pkt **p, const char *rr_name, ldns_rr_class rr_class, uint16_t flags, ldns_rr* soa);
+LDNS_API ldns_status ldns_pkt_ixfr_request_new_frm_str(ldns_pkt **p, const char *rr_name, ldns_rr_class rr_class, uint16_t flags, ldns_rr* soa);
 
 /**
  * creates a packet with a query in it for the given name, type and class.
@@ -839,7 +839,7 @@ ldns_status ldns_pkt_ixfr_request_new_frm_str(ldns_pkt **p, const char *rr_name,
  * \param[in] flags packet flags
  * \return ldns_pkt* a pointer to the new pkt
  */
-ldns_pkt *ldns_pkt_query_new(ldns_rdf *rr_name, ldns_rr_type rr_type, ldns_rr_class rr_class, uint16_t flags);
+LDNS_API ldns_pkt *ldns_pkt_query_new(ldns_rdf *rr_name, ldns_rr_type rr_type, ldns_rr_class rr_class, uint16_t flags);
 
 /**
  * creates an IXFR request packet for the given name, type and class.
@@ -851,7 +851,7 @@ ldns_pkt *ldns_pkt_query_new(ldns_rdf *rr_name, ldns_rr_type rr_type, ldns_rr_cl
  * \param[in] soa soa record to be added to the authority section (not copied).
  * \return ldns_pkt* a pointer to the new pkt
  */
-ldns_pkt *ldns_pkt_ixfr_request_new(ldns_rdf *rr_name, ldns_rr_class rr_class, uint16_t flags, ldns_rr* soa);
+LDNS_API ldns_pkt *ldns_pkt_ixfr_request_new(ldns_rdf *rr_name, ldns_rr_class rr_class, uint16_t flags, ldns_rr* soa);
 
 /**
  * clones the given packet, creating a fully allocated copy
@@ -859,35 +859,35 @@ ldns_pkt *ldns_pkt_ixfr_request_new(ldns_rdf *rr_name, ldns_rr_class rr_class, u
  * \param[in] pkt the packet to clone
  * \return ldns_pkt* pointer to the new packet
  */
-ldns_pkt *ldns_pkt_clone(const ldns_pkt *pkt);
+LDNS_API ldns_pkt *ldns_pkt_clone(const ldns_pkt *pkt);
 
 /**
  * directly set the additional section
  * \param[in] p packet to operate on
  * \param[in] rr rrlist to set
  */
-void ldns_pkt_set_additional(ldns_pkt *p, ldns_rr_list *rr);
+LDNS_API void ldns_pkt_set_additional(ldns_pkt *p, ldns_rr_list *rr);
 
 /**
  * directly set the answer section
  * \param[in] p packet to operate on
  * \param[in] rr rrlist to set
  */
-void ldns_pkt_set_answer(ldns_pkt *p, ldns_rr_list *rr);
+LDNS_API void ldns_pkt_set_answer(ldns_pkt *p, ldns_rr_list *rr);
 
 /**
  * directly set the question section
  * \param[in] p packet to operate on
  * \param[in] rr rrlist to set
  */
-void ldns_pkt_set_question(ldns_pkt *p, ldns_rr_list *rr);
+LDNS_API void ldns_pkt_set_question(ldns_pkt *p, ldns_rr_list *rr);
 
 /**
  * directly set the authority section
  * \param[in] p packet to operate on
  * \param[in] rr rrlist to set
  */
-void ldns_pkt_set_authority(ldns_pkt *p, ldns_rr_list *rr);
+LDNS_API void ldns_pkt_set_authority(ldns_pkt *p, ldns_rr_list *rr);
 
 /**
  * push an rr on a packet
@@ -896,7 +896,7 @@ void ldns_pkt_set_authority(ldns_pkt *p, ldns_rr_list *rr);
  * \param[in] rr rr to push
  * \return a boolean which is true when the rr was added
  */
-bool ldns_pkt_push_rr(ldns_pkt *packet, ldns_pkt_section section, ldns_rr *rr);
+LDNS_API bool ldns_pkt_push_rr(ldns_pkt *packet, ldns_pkt_section section, ldns_rr *rr);
 
 /**
  * push an rr on a packet, provided the RR is not there.
@@ -905,7 +905,7 @@ bool ldns_pkt_push_rr(ldns_pkt *packet, ldns_pkt_section section, ldns_rr *rr);
  * \param[in] rr rr to push
  * \return a boolean which is true when the rr was added
  */
-bool ldns_pkt_safe_push_rr(ldns_pkt *pkt, ldns_pkt_section sec, ldns_rr *rr);
+LDNS_API bool ldns_pkt_safe_push_rr(ldns_pkt *pkt, ldns_pkt_section sec, ldns_rr *rr);
 
 /**
  * push a rr_list on a packet
@@ -914,7 +914,7 @@ bool ldns_pkt_safe_push_rr(ldns_pkt *pkt, ldns_pkt_section sec, ldns_rr *rr);
  * \param[in] list the rr_list to push
  * \return a boolean which is true when the rr was added
  */
-bool ldns_pkt_push_rr_list(ldns_pkt *packet, ldns_pkt_section section, ldns_rr_list *list);
+LDNS_API bool ldns_pkt_push_rr_list(ldns_pkt *packet, ldns_pkt_section section, ldns_rr_list *list);
 
 /**
  * push an rr_list to a packet, provided the RRs are not already there.
@@ -923,14 +923,14 @@ bool ldns_pkt_push_rr_list(ldns_pkt *packet, ldns_pkt_section section, ldns_rr_l
  * \param[in] list the rr_list to push
  * \return a boolean which is true when the rr was added
  */
-bool ldns_pkt_safe_push_rr_list(ldns_pkt *pkt, ldns_pkt_section sec, ldns_rr_list *list);
+LDNS_API bool ldns_pkt_safe_push_rr_list(ldns_pkt *pkt, ldns_pkt_section sec, ldns_rr_list *list);
 
 /**
  * check if a packet is empty
  * \param[in] p packet
  * \return true: empty, false: not empty
  */
-bool ldns_pkt_empty(ldns_pkt *p);
+LDNS_API bool ldns_pkt_empty(ldns_pkt *p);
 
 #ifdef __cplusplus
 }

@@ -88,14 +88,16 @@ typedef SSIZE_T ssize_t;
 #define _SSIZE_T_DEFINED
 #endif
 
-#if defined(_WIN32) && !defined(LDNS_STATIC)
-#  ifdef ldns_EXPORTS
-#    define LDNS_DATA __declspec(dllexport)
+#if !defined(LDNS_API) && defined(_WIN32) && !defined(LDNS_STATIC)
+#  if defined(ldns_EXPORTS) || defined(DLL_EXPORT)
+#    define LDNS_API __declspec(dllexport)
+#  elif !defined(HAVE_CONFIG_H) || defined(IS_CMAKE_BUILD)
+#    define LDNS_API __declspec(dllimport)
 #  else
-#    define LDNS_DATA __declspec(dllimport)
+#    define LDNS_API
 #  endif
-#else
-#  define LDNS_DATA
+#elif !defined(LDNS_API)
+#  define LDNS_API
 #endif
 
 #endif /* LDNS_COMMON_H */

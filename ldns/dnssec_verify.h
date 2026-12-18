@@ -32,14 +32,14 @@ struct ldns_dnssec_data_chain_struct
  * Creates a new dnssec_chain structure
  * \return ldns_dnssec_data_chain *
  */
-ldns_dnssec_data_chain *ldns_dnssec_data_chain_new(void);
+LDNS_API ldns_dnssec_data_chain *ldns_dnssec_data_chain_new(void);
 
 /**
  * Frees a dnssec_data_chain structure
  *
  * \param[in] *chain The chain to free
  */
-void ldns_dnssec_data_chain_free(ldns_dnssec_data_chain *chain);
+LDNS_API void ldns_dnssec_data_chain_free(ldns_dnssec_data_chain *chain);
 
 /**
  * Frees a dnssec_data_chain structure, and all data
@@ -47,7 +47,7 @@ void ldns_dnssec_data_chain_free(ldns_dnssec_data_chain *chain);
  *
  * \param[in] *chain The dnssec_data_chain to free
  */
-void ldns_dnssec_data_chain_deep_free(ldns_dnssec_data_chain *chain);
+LDNS_API void ldns_dnssec_data_chain_deep_free(ldns_dnssec_data_chain *chain);
 
 /**
  * Prints the dnssec_data_chain to the given file stream
@@ -55,7 +55,7 @@ void ldns_dnssec_data_chain_deep_free(ldns_dnssec_data_chain *chain);
  * \param[in] *out The file stream to print to
  * \param[in] *chain The dnssec_data_chain to print
  */
-void ldns_dnssec_data_chain_print(FILE *out, const ldns_dnssec_data_chain *chain);
+LDNS_API void ldns_dnssec_data_chain_print(FILE *out, const ldns_dnssec_data_chain *chain);
 
 /**
  * Prints the dnssec_data_chain to the given file stream
@@ -64,7 +64,7 @@ void ldns_dnssec_data_chain_print(FILE *out, const ldns_dnssec_data_chain *chain
  * \param[in] *fmt The format of the textual representation
  * \param[in] *chain The dnssec_data_chain to print
  */
-void ldns_dnssec_data_chain_print_fmt(FILE *out, 
+LDNS_API void ldns_dnssec_data_chain_print_fmt(FILE *out, 
 		const ldns_output_format *fmt,
 		const ldns_dnssec_data_chain *chain);
 
@@ -83,7 +83,7 @@ void ldns_dnssec_data_chain_print_fmt(FILE *out,
  *
  * \return the DNSSEC data chain
  */
-ldns_dnssec_data_chain *ldns_dnssec_build_data_chain(ldns_resolver *res,
+LDNS_API ldns_dnssec_data_chain *ldns_dnssec_build_data_chain(ldns_resolver *res,
 										   const uint16_t qflags,
 										   const ldns_rr_list *data_set,
 										   const ldns_pkt *pkt,
@@ -137,7 +137,7 @@ struct ldns_dnssec_trust_tree_struct
  *
  * \return ldns_dnssec_trust_tree *
  */
-ldns_dnssec_trust_tree *ldns_dnssec_trust_tree_new(void);
+LDNS_API ldns_dnssec_trust_tree *ldns_dnssec_trust_tree_new(void);
 
 /**
  * Frees the dnssec_trust_tree recursively
@@ -147,7 +147,7 @@ ldns_dnssec_trust_tree *ldns_dnssec_trust_tree_new(void);
  *
  * \param[in] tree The tree to free
  */
-void ldns_dnssec_trust_tree_free(ldns_dnssec_trust_tree *tree);
+LDNS_API void ldns_dnssec_trust_tree_free(ldns_dnssec_trust_tree *tree);
 
 /**
  * returns the depth of the trust tree
@@ -155,7 +155,7 @@ void ldns_dnssec_trust_tree_free(ldns_dnssec_trust_tree *tree);
  * \param[in] tree tree to calculate the depth of
  * \return The depth of the tree
  */
-size_t ldns_dnssec_trust_tree_depth(ldns_dnssec_trust_tree *tree);
+LDNS_API size_t ldns_dnssec_trust_tree_depth(ldns_dnssec_trust_tree *tree);
 
 /**
  * Prints the dnssec_trust_tree structure to the given file
@@ -169,7 +169,7 @@ size_t ldns_dnssec_trust_tree_depth(ldns_dnssec_trust_tree *tree);
  * \param[in] tabs Prepend each line with tabs*2 spaces
  * \param[in] extended If true, add little explanation lines to the output
  */
-void ldns_dnssec_trust_tree_print(FILE *out,
+LDNS_API void ldns_dnssec_trust_tree_print(FILE *out,
 	       	ldns_dnssec_trust_tree *tree,
 		size_t tabs,
 		bool extended);
@@ -187,7 +187,7 @@ void ldns_dnssec_trust_tree_print(FILE *out,
  * \param[in] tabs Prepend each line with tabs*2 spaces
  * \param[in] extended If true, add little explanation lines to the output
  */
-void ldns_dnssec_trust_tree_print_fmt(FILE *out,
+LDNS_API void ldns_dnssec_trust_tree_print_fmt(FILE *out,
 		const ldns_output_format *fmt,
 	       	ldns_dnssec_trust_tree *tree,
 		size_t tabs,
@@ -203,7 +203,7 @@ void ldns_dnssec_trust_tree_print_fmt(FILE *out,
  * \param[in] parent_status The DNSSEC status for this parent, child and RRSIG
  * \return LDNS_STATUS_OK if the addition succeeds, error otherwise
  */
-ldns_status ldns_dnssec_trust_tree_add_parent(ldns_dnssec_trust_tree *tree,
+LDNS_API ldns_status ldns_dnssec_trust_tree_add_parent(ldns_dnssec_trust_tree *tree,
 									 const ldns_dnssec_trust_tree *parent,
 									 const ldns_rr *parent_signature,
 									 const ldns_status parent_status);
@@ -219,7 +219,7 @@ ldns_status ldns_dnssec_trust_tree_add_parent(ldns_dnssec_trust_tree *tree,
  * \param[in] *rr The RR this tree will be about
  * \return ldns_dnssec_trust_tree *
  */
-ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree(
+LDNS_API ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree(
                             ldns_dnssec_data_chain *data_chain,
 					   ldns_rr *rr);
 
@@ -235,7 +235,7 @@ ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree(
  * \param[in] check_time the time for which the validation is performed
  * \return ldns_dnssec_trust_tree *
  */
-ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree_time(
+LDNS_API ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree_time(
 		ldns_dnssec_data_chain *data_chain, 
 		ldns_rr *rr, time_t check_time);
 
@@ -246,7 +246,7 @@ ldns_dnssec_trust_tree *ldns_dnssec_derive_trust_tree_time(
  * \param[in] data_chain The data chain containing the data for the trust tree
  * \param[in] cur_sig_rr The currently relevant signature
  */
-void ldns_dnssec_derive_trust_tree_normal_rrset(
+LDNS_API void ldns_dnssec_derive_trust_tree_normal_rrset(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_sig_rr);
@@ -259,7 +259,7 @@ void ldns_dnssec_derive_trust_tree_normal_rrset(
  * \param[in] cur_sig_rr The currently relevant signature
  * \param[in] check_time the time for which the validation is performed
  */
-void ldns_dnssec_derive_trust_tree_normal_rrset_time(
+LDNS_API void ldns_dnssec_derive_trust_tree_normal_rrset_time(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_sig_rr, time_t check_time);
@@ -273,7 +273,7 @@ void ldns_dnssec_derive_trust_tree_normal_rrset_time(
  * \param[in] cur_rr The currently relevant DNSKEY RR
  * \param[in] cur_sig_rr The currently relevant signature
  */
-void ldns_dnssec_derive_trust_tree_dnskey_rrset(
+LDNS_API void ldns_dnssec_derive_trust_tree_dnskey_rrset(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_rr,
@@ -288,7 +288,7 @@ void ldns_dnssec_derive_trust_tree_dnskey_rrset(
  * \param[in] cur_sig_rr The currently relevant signature
  * \param[in] check_time the time for which the validation is performed
  */
-void ldns_dnssec_derive_trust_tree_dnskey_rrset_time(
+LDNS_API void ldns_dnssec_derive_trust_tree_dnskey_rrset_time(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_rr, ldns_rr *cur_sig_rr,
@@ -301,7 +301,7 @@ void ldns_dnssec_derive_trust_tree_dnskey_rrset_time(
  * \param[in] data_chain The data chain containing the data for the trust tree
  * \param[in] cur_rr The currently relevant DS RR
  */
-void ldns_dnssec_derive_trust_tree_ds_rrset(
+LDNS_API void ldns_dnssec_derive_trust_tree_ds_rrset(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_rr);
@@ -314,7 +314,7 @@ void ldns_dnssec_derive_trust_tree_ds_rrset(
  * \param[in] cur_rr The currently relevant DS RR
  * \param[in] check_time the time for which the validation is performed
  */
-void ldns_dnssec_derive_trust_tree_ds_rrset_time(
+LDNS_API void ldns_dnssec_derive_trust_tree_ds_rrset_time(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    ldns_rr *cur_rr, time_t check_time);
@@ -326,7 +326,7 @@ void ldns_dnssec_derive_trust_tree_ds_rrset_time(
  * \param[in] new_tree The trust tree that we are building
  * \param[in] data_chain The data chain containing the data for the trust tree
  */
-void ldns_dnssec_derive_trust_tree_no_sig(
+LDNS_API void ldns_dnssec_derive_trust_tree_no_sig(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain);
 
@@ -338,7 +338,7 @@ void ldns_dnssec_derive_trust_tree_no_sig(
  * \param[in] data_chain The data chain containing the data for the trust tree
  * \param[in] check_time the time for which the validation is performed
  */
-void ldns_dnssec_derive_trust_tree_no_sig_time(
+LDNS_API void ldns_dnssec_derive_trust_tree_no_sig_time(
          ldns_dnssec_trust_tree *new_tree,
 	    ldns_dnssec_data_chain *data_chain,
 	    time_t check_time);
@@ -355,7 +355,7 @@ void ldns_dnssec_derive_trust_tree_no_sig_time(
  *                        the keys, or the *first* error encountered
  *                        if there were no paths
  */
-ldns_status ldns_dnssec_trust_tree_contains_keys(
+LDNS_API ldns_status ldns_dnssec_trust_tree_contains_keys(
 			 ldns_dnssec_trust_tree *tree,
 			 ldns_rr_list *keys);
 
@@ -370,7 +370,7 @@ ldns_status ldns_dnssec_trust_tree_contains_keys(
  *                        are added to it
  * \return status LDNS_STATUS_OK if there is at least one correct key
  */
-ldns_status ldns_verify(ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify(ldns_rr_list *rrset,
 				    ldns_rr_list *rrsig,
 				    const ldns_rr_list *keys,
 				    ldns_rr_list *good_keys);	
@@ -387,7 +387,7 @@ ldns_status ldns_verify(ldns_rr_list *rrset,
  *                        are added to it
  * \return status LDNS_STATUS_OK if there is at least one correct key
  */
-ldns_status ldns_verify_time(const ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify_time(const ldns_rr_list *rrset,
 				    const ldns_rr_list *rrsig,
 				    const ldns_rr_list *keys,
 				    time_t check_time,
@@ -406,7 +406,7 @@ ldns_status ldns_verify_time(const ldns_rr_list *rrset,
  *                        are added to it
  * \return status LDNS_STATUS_OK if there is at least one correct key
  */
-ldns_status ldns_verify_notime(ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify_notime(ldns_rr_list *rrset,
 				    ldns_rr_list *rrsig,
 				    const ldns_rr_list *keys,
 				    ldns_rr_list *good_keys);	
@@ -425,7 +425,7 @@ ldns_status ldns_verify_notime(ldns_rr_list *rrset,
  * \return the set of trusted keys for the domain, or NULL if no 
  *         trust path could be built.
  */
-ldns_rr_list *ldns_fetch_valid_domain_keys(const ldns_resolver * res,
+LDNS_API ldns_rr_list *ldns_fetch_valid_domain_keys(const ldns_resolver * res,
 								   const ldns_rdf * domain,
 								   const ldns_rr_list * keys,
 								   ldns_status *status);
@@ -445,7 +445,7 @@ ldns_rr_list *ldns_fetch_valid_domain_keys(const ldns_resolver * res,
  * \return the set of trusted keys for the domain, or NULL if no 
  *         trust path could be built.
  */
-ldns_rr_list *ldns_fetch_valid_domain_keys_time(const ldns_resolver * res,
+LDNS_API ldns_rr_list *ldns_fetch_valid_domain_keys_time(const ldns_resolver * res,
 		const ldns_rdf * domain, const ldns_rr_list * keys,
 		time_t check_time, ldns_status *status);
 
@@ -460,7 +460,7 @@ ldns_rr_list *ldns_fetch_valid_domain_keys_time(const ldns_resolver * res,
  * \return the set of trusted keys for the domain, or NULL if the RRSET
  *         could not be validated
  */
-ldns_rr_list *ldns_validate_domain_dnskey (const ldns_resolver *res,
+LDNS_API ldns_rr_list *ldns_validate_domain_dnskey (const ldns_resolver *res,
 								   const ldns_rdf *domain,
 								   const ldns_rr_list *keys);
 
@@ -475,7 +475,7 @@ ldns_rr_list *ldns_validate_domain_dnskey (const ldns_resolver *res,
  * \return the set of trusted keys for the domain, or NULL if the RRSET
  *         could not be validated
  */
-ldns_rr_list *ldns_validate_domain_dnskey_time(
+LDNS_API ldns_rr_list *ldns_validate_domain_dnskey_time(
 		const ldns_resolver *res, const ldns_rdf *domain, 
 		const ldns_rr_list *keys, time_t check_time);
 
@@ -488,7 +488,7 @@ ldns_rr_list *ldns_validate_domain_dnskey_time(
  * \param[in] keys the current set of trusted keys
  * \return the set of trusted keys for the domain, or NULL if the RRSET could not be validated
  */
-ldns_rr_list *ldns_validate_domain_ds(const ldns_resolver *res,
+LDNS_API ldns_rr_list *ldns_validate_domain_ds(const ldns_resolver *res,
 							   const ldns_rdf *
 							   domain,
 							   const ldns_rr_list * keys);
@@ -502,7 +502,7 @@ ldns_rr_list *ldns_validate_domain_ds(const ldns_resolver *res,
  * \param[in] check_time the time for which the validation is performed
  * \return the set of trusted keys for the domain, or NULL if the RRSET could not be validated
  */
-ldns_rr_list *ldns_validate_domain_ds_time(
+LDNS_API ldns_rr_list *ldns_validate_domain_ds_time(
 		const ldns_resolver *res, const ldns_rdf *domain, 
 		const ldns_rr_list * keys, time_t check_time);
 
@@ -518,7 +518,7 @@ ldns_rr_list *ldns_validate_domain_ds_time(
  *                              the signatures are added to it
  * \return status LDNS_STATUS_OK if there is at least one correct key
  */
-ldns_status ldns_verify_trusted(ldns_resolver *res,
+LDNS_API ldns_status ldns_verify_trusted(ldns_resolver *res,
 						  ldns_rr_list *rrset,
 						  ldns_rr_list *rrsigs,
 						  ldns_rr_list *validating_keys);
@@ -535,7 +535,7 @@ ldns_status ldns_verify_trusted(ldns_resolver *res,
  *                              the signatures are added to it
  * \return status LDNS_STATUS_OK if there is at least one correct key
  */
-ldns_status ldns_verify_trusted_time(
+LDNS_API ldns_status ldns_verify_trusted_time(
 		ldns_resolver *res, ldns_rr_list *rrset, 
 		ldns_rr_list *rrsigs, time_t check_time,
 		ldns_rr_list *validating_keys);
@@ -551,7 +551,7 @@ ldns_status ldns_verify_trusted_time(
  * \return LDNS_STATUS_OK if the NSEC RRs deny the existence, error code
  *                        containing the reason they do not otherwise
  */
-ldns_status ldns_dnssec_verify_denial(ldns_rr *rr,
+LDNS_API ldns_status ldns_dnssec_verify_denial(ldns_rr *rr,
 							   ldns_rr_list *nsecs,
 							   ldns_rr_list *rrsigs);
 
@@ -572,7 +572,7 @@ ldns_status ldns_dnssec_verify_denial(ldns_rr *rr,
  * \return LDNS_STATUS_OK if the NSEC3 RRs deny the existence, error code
  *                        containing the reason they do not otherwise
  */
-ldns_status ldns_dnssec_verify_denial_nsec3(ldns_rr *rr,
+LDNS_API ldns_status ldns_dnssec_verify_denial_nsec3(ldns_rr *rr,
 								    ldns_rr_list *nsecs,
 								    ldns_rr_list *rrsigs,
 								    ldns_pkt_rcode packet_rcode,
@@ -597,7 +597,7 @@ ldns_status ldns_dnssec_verify_denial_nsec3(ldns_rr *rr,
  * \return LDNS_STATUS_OK if the NSEC3 RRs deny the existence, error code
  *                        containing the reason they do not otherwise
  */
-ldns_status ldns_dnssec_verify_denial_nsec3_match(ldns_rr *rr,
+LDNS_API ldns_status ldns_dnssec_verify_denial_nsec3_match(ldns_rr *rr,
 						  ldns_rr_list *nsecs,
 						  ldns_rr_list *rrsigs,
 						  ldns_pkt_rcode packet_rcode,
@@ -614,7 +614,7 @@ ldns_status ldns_dnssec_verify_denial_nsec3_match(ldns_rr *rr,
  * \param[in] algo Signing algorithm
  * \return status LDNS_STATUS_OK if the data verifies. Error if not.
  */
-ldns_status ldns_verify_rrsig_buffers(ldns_buffer *rawsig_buf,
+LDNS_API ldns_status ldns_verify_rrsig_buffers(ldns_buffer *rawsig_buf,
 							   ldns_buffer *verify_buf,
 							   ldns_buffer *key_buf,
 							   uint8_t algo);
@@ -630,7 +630,7 @@ ldns_status ldns_verify_rrsig_buffers(ldns_buffer *rawsig_buf,
  * \param[in] algo Signing algorithm
  * \return status LDNS_STATUS_OK if the data verifies. Error if not.
  */
-ldns_status ldns_verify_rrsig_buffers_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_buffers_raw(unsigned char* sig,
 								  size_t siglen, 
 								  ldns_buffer *verify_buf,
 								  unsigned char* key,
@@ -648,7 +648,7 @@ ldns_status ldns_verify_rrsig_buffers_raw(unsigned char* sig,
  * \return a list of keys which validate the rrsig + rrset. Returns
  * status LDNS_STATUS_OK if at least one key matched. Else an error.
  */
-ldns_status ldns_verify_rrsig_keylist(ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify_rrsig_keylist(ldns_rr_list *rrset,
 							   ldns_rr *rrsig,
 							   const ldns_rr_list *keys,
 							   ldns_rr_list *good_keys);
@@ -665,7 +665,7 @@ ldns_status ldns_verify_rrsig_keylist(ldns_rr_list *rrset,
  * \return a list of keys which validate the rrsig + rrset. Returns
  * status LDNS_STATUS_OK if at least one key matched. Else an error.
  */
-ldns_status ldns_verify_rrsig_keylist_time(
+LDNS_API ldns_status ldns_verify_rrsig_keylist_time(
 		const ldns_rr_list *rrset, const ldns_rr *rrsig, 
 		const ldns_rr_list *keys, time_t check_time,
 	       	ldns_rr_list *good_keys);
@@ -682,7 +682,7 @@ ldns_status ldns_verify_rrsig_keylist_time(
  * \return a list of keys which validate the rrsig + rrset. Returns
  * status LDNS_STATUS_OK if at least one key matched. Else an error.
  */
-ldns_status ldns_verify_rrsig_keylist_notime(const ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify_rrsig_keylist_notime(const ldns_rr_list *rrset,
 							   const ldns_rr *rrsig,
 							   const ldns_rr_list *keys,
 							   ldns_rr_list *good_keys);
@@ -694,7 +694,7 @@ ldns_status ldns_verify_rrsig_keylist_notime(const ldns_rr_list *rrset,
  * \param[in] key the key to use
  * \return status message whether verification succeeded.
  */
-ldns_status ldns_verify_rrsig(ldns_rr_list *rrset,
+LDNS_API ldns_status ldns_verify_rrsig(ldns_rr_list *rrset,
 						ldns_rr *rrsig,
 						ldns_rr *key);
 
@@ -707,7 +707,7 @@ ldns_status ldns_verify_rrsig(ldns_rr_list *rrset,
  * \param[in] check_time the time for which the validation is performed
  * \return status message whether verification succeeded.
  */
-ldns_status ldns_verify_rrsig_time(
+LDNS_API ldns_status ldns_verify_rrsig_time(
 		ldns_rr_list *rrset, ldns_rr *rrsig, 
 		ldns_rr *key, time_t check_time);
 
@@ -722,7 +722,7 @@ ldns_status ldns_verify_rrsig_time(
  * \param[in] key the EVP key structure
  * \param[in] digest_type The digest type of the signature
  */
-ldns_status ldns_verify_rrsig_evp(ldns_buffer *sig,
+LDNS_API ldns_status ldns_verify_rrsig_evp(ldns_buffer *sig,
 						    ldns_buffer *rrset,
 						    EVP_PKEY *key,
 						    const EVP_MD *digest_type);
@@ -735,7 +735,7 @@ ldns_status ldns_verify_rrsig_evp(ldns_buffer *sig,
  * \param[in] key the EVP key structure
  * \param[in] digest_type The digest type of the signature
  */
-ldns_status ldns_verify_rrsig_evp_raw(const unsigned char *sig,
+LDNS_API ldns_status ldns_verify_rrsig_evp_raw(const unsigned char *sig,
 							   size_t siglen,
 							   const ldns_buffer *rrset,
 							   EVP_PKEY *key,
@@ -750,7 +750,7 @@ ldns_status ldns_verify_rrsig_evp_raw(const unsigned char *sig,
  * \param[in] rrset the rrset data, sorted and processed for verification
  * \param[in] key the key data
  */
-ldns_status ldns_verify_rrsig_dsa(ldns_buffer *sig,
+LDNS_API ldns_status ldns_verify_rrsig_dsa(ldns_buffer *sig,
 						    ldns_buffer *rrset,
 						    ldns_buffer *key);
 
@@ -762,7 +762,7 @@ ldns_status ldns_verify_rrsig_dsa(ldns_buffer *sig,
  * \param[in] rrset the rrset data, sorted and processed for verification
  * \param[in] key the key data
  */
-ldns_status ldns_verify_rrsig_rsasha1(ldns_buffer *sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsasha1(ldns_buffer *sig,
 							   ldns_buffer *rrset,
 							   ldns_buffer *key);
 
@@ -774,7 +774,7 @@ ldns_status ldns_verify_rrsig_rsasha1(ldns_buffer *sig,
  * \param[in] rrset the rrset data, sorted and processed for verification
  * \param[in] key the key data
  */
-ldns_status ldns_verify_rrsig_rsamd5(ldns_buffer *sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsamd5(ldns_buffer *sig,
 							  ldns_buffer *rrset,
 							  ldns_buffer *key);
 
@@ -786,7 +786,7 @@ ldns_status ldns_verify_rrsig_rsamd5(ldns_buffer *sig,
  * \param[in] key raw uncompressed wireformat key data
  * \param[in] keylen length of key data
  */
-ldns_status ldns_verify_rrsig_dsa_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_dsa_raw(unsigned char* sig,
 							   size_t siglen,
 							   ldns_buffer* rrset,
 							   unsigned char* key,
@@ -800,7 +800,7 @@ ldns_status ldns_verify_rrsig_dsa_raw(unsigned char* sig,
  * \param[in] key raw uncompressed wireformat key data
  * \param[in] keylen length of key data
  */
-ldns_status ldns_verify_rrsig_rsasha1_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsasha1_raw(unsigned char* sig,
 								  size_t siglen,
 								  ldns_buffer* rrset,
 								  unsigned char* key,
@@ -815,7 +815,7 @@ ldns_status ldns_verify_rrsig_rsasha1_raw(unsigned char* sig,
  * \param[in] keylen length of key data
  */
 
-ldns_status ldns_verify_rrsig_rsasha256_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsasha256_raw(unsigned char* sig,
 								    size_t siglen,
 								    ldns_buffer* rrset,
 								    unsigned char* key,
@@ -829,7 +829,7 @@ ldns_status ldns_verify_rrsig_rsasha256_raw(unsigned char* sig,
  * \param[in] key raw uncompressed wireformat key data
  * \param[in] keylen length of key data
  */
-ldns_status ldns_verify_rrsig_rsasha512_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsasha512_raw(unsigned char* sig,
 								    size_t siglen,
 								    ldns_buffer* rrset,
 								    unsigned char* key,
@@ -843,7 +843,7 @@ ldns_status ldns_verify_rrsig_rsasha512_raw(unsigned char* sig,
  * \param[in] key raw uncompressed wireformat key data
  * \param[in] keylen length of key data
  */
-ldns_status ldns_verify_rrsig_rsamd5_raw(unsigned char* sig,
+LDNS_API ldns_status ldns_verify_rrsig_rsamd5_raw(unsigned char* sig,
 								 size_t siglen,
 								 ldns_buffer* rrset,
 								 unsigned char* key,

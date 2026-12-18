@@ -400,7 +400,19 @@ file(APPEND ${CMAKE_CURRENT_BINARY_DIR}/ldns/config.h "
 extern \"C\" {
 #endif
 
-int ldns_b64_ntop(uint8_t const *src, size_t srclength,
+#if !defined(LDNS_API) && defined(_WIN32) && !defined(LDNS_STATIC)
+#  if defined(ldns_EXPORTS) || defined(DLL_EXPORT)
+#    define LDNS_API __declspec(dllexport)
+#  elif !defined(HAVE_CONFIG_H) || defined(IS_CMAKE_BUILD)
+#    define LDNS_API __declspec(dllimport)
+#  else
+#    define LDNS_API
+#  endif
+#elif !defined(LDNS_API)
+#  define LDNS_API
+#endif
+
+LDNS_API int ldns_b64_ntop(uint8_t const *src, size_t srclength,
 		  char *target, size_t targsize);
 /**
  * calculates the size needed to store the result of b64_ntop
@@ -410,7 +422,7 @@ static inline size_t ldns_b64_ntop_calculate_size(size_t srcsize)
 {
 	return ((((srcsize + 2) / 3) * 4) + 1);
 }
-int ldns_b64_pton(char const *src, uint8_t *target, size_t targsize);
+LDNS_API int ldns_b64_pton(char const *src, uint8_t *target, size_t targsize);
 /**
  * calculates the size needed to store the result of ldns_b64_pton
  */
@@ -584,7 +596,6 @@ else()
 endif()
 
 add_library(ldns SHARED ${LDNS_SOURCES})
-set_target_properties(ldns PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 add_library(ldns_static STATIC ${LDNS_SOURCES})
 target_include_directories(ldns PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR} ${OPENSSL_INCLUDE_DIR})
 target_include_directories(ldns_static PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR} ${OPENSSL_INCLUDE_DIR})
