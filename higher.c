@@ -66,6 +66,28 @@ ldns_get_rr_list_addr_by_name(ldns_resolver *res, const ldns_rdf *name,
 		return result;
 	}
 
+#ifdef _WIN32
+	/* Modern Windows comments out localhost in drivers\etc\hosts and resolves it internally */
+	{
+		ldns_rdf *localhost_dname = ldns_dname_new_frm_str("localhost.");
+		if (localhost_dname && ldns_dname_compare(name, localhost_dname) == 0) {
+			ldns_rr *rr = NULL;
+			if (ldns_rr_new_frm_str(&rr, "localhost. 0 IN A 127.0.0.1", 0, NULL, NULL) == LDNS_STATUS_OK && rr) {
+				result = ldns_rr_list_new();
+				if (result) {
+					ldns_rr_list_push_rr(result, rr);
+				} else {
+					ldns_rr_free(rr);
+				}
+			}
+		}
+		ldns_rdf_deep_free(localhost_dname);
+		if (result) {
+			return result;
+		}
+	}
+#endif
+
 	/* add the RD flags, because we want an answer */
 	pkt = ldns_resolver_query(res, name, LDNS_RR_TYPE_AAAA, c, flags | LDNS_RD);
 	if (pkt) {
@@ -250,11 +272,21 @@ ldns_get_rr_list_hosts_frm_file(char *filename)
 	FILE *fp;
 
 	if (!filename) {
-                fp = fopen(LDNS_RESOLV_HOSTS, "r");
-        
-        } else {
-                fp = fopen(filename, "r");
-        }
+#ifdef _WIN32
+		char hosts_path[MAX_PATH];
+		UINT len = GetSystemDirectoryA(hosts_path, (UINT)sizeof(hosts_path));
+		if (len > 0 && len + sizeof("\\drivers\\etc\\hosts") <= sizeof(hosts_path)) {
+			memcpy(hosts_path + len, "\\drivers\\etc\\hosts", sizeof("\\drivers\\etc\\hosts"));
+			fp = fopen(hosts_path, "r");
+		} else {
+			fp = NULL;
+		}
+#else
+		fp = fopen(LDNS_RESOLV_HOSTS, "r");
+#endif
+	} else {
+		fp = fopen(filename, "r");
+	}
         if (!fp) {
                 return NULL;
         }

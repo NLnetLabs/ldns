@@ -130,6 +130,13 @@ main(int argc, char **argv)
 
 	ldns_soa_serial_increment_func_t soa_serial_increment_func = NULL;
 	int soa_serial_increment_func_data = 0;
+#ifdef USE_WINSOCK
+	WSADATA wsa_data;
+	if (WSAStartup(MAKEWORD(2, 2), &wsa_data) != 0) {
+		fprintf(stderr, "WSAStartup failed\n");
+		exit(EXIT_FAILURE);
+	}
+#endif
 
         while ((c = getopt(argc, argv, "0bcde:E:hnpsS:u:U:vz")) != -1) {
                 switch(c) {

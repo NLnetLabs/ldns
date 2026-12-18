@@ -590,7 +590,7 @@ radix.c rbtree.c rdata.c resolver.c rr.c rr_functions.c sha1.c sha2.c str2host.c
 tsig.c update.c util.c wire2host.c zone.c ${COMPAT_SOURCES})
 
 if(HAVE_WINDOWS_H)
-	set(PLATFORM_LIBRARIES ws2_32)
+	set(PLATFORM_LIBRARIES ws2_32 iphlpapi)
 else()
 	set(PLATFORM_LIBRARIES resolv)
 endif()
@@ -614,3 +614,316 @@ target_link_libraries(ldns_static OpenSSL::SSL OpenSSL::Crypto ${PLATFORM_LIBRAR
 install(TARGETS ldns ldns_static DESTINATION lib)
 install(DIRECTORY ldns/ DESTINATION include/ldns FILES_MATCHING PATTERN "*.h")
 install(DIRECTORY ${CMAKE_BINARY_DIR}/ldns/ DESTINATION include/ldns FILES_MATCHING PATTERN "*.h")
+
+option(LDNS_BUILD_EXAMPLES "Build ldns example programs" OFF)
+option(LDNS_BUILD_DRILL "Build drill" OFF)
+option(LDNS_BUILD_TESTS "Build and register ldns tests with CTest" OFF)
+
+set(_ldns_build_examples ${LDNS_BUILD_EXAMPLES})
+set(_ldns_build_drill ${LDNS_BUILD_DRILL})
+if(LDNS_BUILD_TESTS)
+    set(_ldns_build_examples ON)
+    set(_ldns_build_drill ON)
+endif()
+
+set(LDNS_TRUST_ANCHOR_FILE "/etc/unbound/root.key" CACHE STRING "Default trust anchor file for drill and ldns-dane")
+set(_ldns_cli_compat_sources ${COMPAT_SOURCES})
+list(REMOVE_ITEM _ldns_cli_compat_sources compat/b64_ntop.c compat/b64_pton.c)
+if(WIN32 AND NOT HAVE_GETOPT_H)
+    list(APPEND _ldns_cli_compat_sources compat/getopt.c)
+endif()
+
+if(_ldns_build_drill)
+    add_executable(drill
+        drill/chasetrace.c
+        drill/dnssec.c
+        drill/drill.c
+        drill/drill_util.c
+        drill/error.c
+        drill/root.c
+        drill/securetrace.c
+        drill/work.c
+        ${_ldns_cli_compat_sources}
+    )
+    target_include_directories(drill PRIVATE
+        ${CMAKE_CURRENT_BINARY_DIR}
+        ${CMAKE_CURRENT_BINARY_DIR}/ldns
+        ${CMAKE_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/drill
+        ${OPENSSL_INCLUDE_DIR}
+    )
+    target_compile_definitions(drill PRIVATE
+        HAVE_CONFIG_H=1
+        IS_CMAKE_BUILD=1
+        LDNS_TRUST_ANCHOR_FILE="${LDNS_TRUST_ANCHOR_FILE}"
+    )
+    if(WIN32)
+        target_compile_definitions(drill PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE)
+    endif()
+    if(OPENSSL_FOUND AND OPENSSL_VERSION VERSION_GREATER_EQUAL "3.0.0")
+        target_compile_definitions(drill PRIVATE OPENSSL_API_COMPAT=10100)
+    endif()
+    target_link_libraries(drill PRIVATE ldns OpenSSL::SSL OpenSSL::Crypto ${PLATFORM_LIBRARIES})
+    set_target_properties(drill PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/drill")
+    install(TARGETS drill DESTINATION bin)
+endif()
+
+if(_ldns_build_examples)
+    set(LDNS_EXAMPLE_PROGS
+        ldns-chaos
+        ldns-compare-zones
+        ldnsd
+        ldns-gen-zone
+        ldns-key2ds
+        ldns-keyfetcher
+        ldns-keygen
+        ldns-mx
+        ldns-notify
+        ldns-read-zone
+        ldns-resolver
+        ldns-rrsig
+        ldns-test-edns
+        ldns-update
+        ldns-version
+        ldns-walk
+        ldns-zcat
+        ldns-zsplit
+    )
+    if(OPENSSL_FOUND)
+        list(APPEND LDNS_EXAMPLE_PROGS
+            ldns-dane
+            ldns-nsec3-hash
+            ldns-revoke
+            ldns-signzone
+            ldns-verify-zone
+        )
+    endif()
+
+    foreach(_ex_prog IN LISTS LDNS_EXAMPLE_PROGS)
+        add_executable(${_ex_prog} "examples/${_ex_prog}.c" ${_ldns_cli_compat_sources})
+        target_include_directories(${_ex_prog} PRIVATE
+            ${CMAKE_CURRENT_BINARY_DIR}
+            ${CMAKE_CURRENT_BINARY_DIR}/ldns
+            ${CMAKE_SOURCE_DIR}
+            ${CMAKE_SOURCE_DIR}/examples
+            ${OPENSSL_INCLUDE_DIR}
+        )
+        target_compile_definitions(${_ex_prog} PRIVATE
+            HAVE_CONFIG_H=1
+            IS_CMAKE_BUILD=1
+            LDNS_TRUST_ANCHOR_FILE="${LDNS_TRUST_ANCHOR_FILE}"
+        )
+        if(WIN32)
+            target_compile_definitions(${_ex_prog} PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE)
+        endif()
+        if(OPENSSL_FOUND AND OPENSSL_VERSION VERSION_GREATER_EQUAL "3.0.0")
+            target_compile_definitions(${_ex_prog} PRIVATE OPENSSL_API_COMPAT=10100)
+        endif()
+        target_link_libraries(${_ex_prog} PRIVATE ldns OpenSSL::SSL OpenSSL::Crypto ${PLATFORM_LIBRARIES})
+        set_target_properties(${_ex_prog} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/examples")
+        install(TARGETS ${_ex_prog} DESTINATION bin)
+    endforeach()
+
+    add_executable(ldns-testns examples/ldns-testns.c examples/ldns-testpkts.c ${_ldns_cli_compat_sources})
+    target_include_directories(ldns-testns PRIVATE
+        ${CMAKE_CURRENT_BINARY_DIR}
+        ${CMAKE_CURRENT_BINARY_DIR}/ldns
+        ${CMAKE_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/examples
+        ${OPENSSL_INCLUDE_DIR}
+    )
+    target_compile_definitions(ldns-testns PRIVATE HAVE_CONFIG_H=1 IS_CMAKE_BUILD=1)
+    if(WIN32)
+        target_compile_definitions(ldns-testns PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE)
+    endif()
+    target_link_libraries(ldns-testns PRIVATE ldns ${PLATFORM_LIBRARIES})
+    set_target_properties(ldns-testns PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/examples")
+    install(TARGETS ldns-testns DESTINATION bin)
+
+    check_include_file(pcap.h HAVE_PCAP_H)
+    find_library(PCAP_LIBRARY pcap)
+    if(HAVE_PCAP_H AND PCAP_LIBRARY)
+        add_executable(ldns-dpa examples/ldns-dpa.c ${_ldns_cli_compat_sources})
+        target_include_directories(ldns-dpa PRIVATE
+            ${CMAKE_CURRENT_BINARY_DIR}
+            ${CMAKE_CURRENT_BINARY_DIR}/ldns
+            ${CMAKE_SOURCE_DIR}
+            ${CMAKE_SOURCE_DIR}/examples
+        )
+        target_compile_definitions(ldns-dpa PRIVATE HAVE_CONFIG_H=1 IS_CMAKE_BUILD=1)
+        if(WIN32)
+            target_compile_definitions(ldns-dpa PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE)
+        endif()
+        target_link_libraries(ldns-dpa PRIVATE ldns ${PCAP_LIBRARY} ${PLATFORM_LIBRARIES})
+        set_target_properties(ldns-dpa PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/examples")
+        install(TARGETS ldns-dpa DESTINATION bin)
+    endif()
+endif()
+
+if(LDNS_BUILD_TESTS)
+    include(CTest)
+    enable_testing()
+
+    set(LDNS_UNIT_TESTS
+        "unit-tests-dnssec:test/12-unit-tests-dnssec.tpkg/12-unit-tests-dnssec.c"
+        "unit-tests-base:test/13-unit-tests-base.tpkg/13-unit-tests-base.c"
+        "unit-tests-rrtypes:test/15-unit-tests-rrtypes.tpkg/15-unit-tests-rrtypes.c"
+        "unit-tests-edns:test/16-unit-tests-edns.tpkg/16-unit-tests-edns.c"
+    )
+
+    if(WIN32)
+        set(_openssl_bin_dirs "")
+        if(DEFINED OPENSSL_ROOT_DIR AND EXISTS "${OPENSSL_ROOT_DIR}/bin")
+            list(APPEND _openssl_bin_dirs "${OPENSSL_ROOT_DIR}/bin")
+        endif()
+        if(DEFINED OPENSSL_INCLUDE_DIR)
+            get_filename_component(_openssl_prefix "${OPENSSL_INCLUDE_DIR}" DIRECTORY)
+            if(EXISTS "${_openssl_prefix}/bin")
+                list(APPEND _openssl_bin_dirs "${_openssl_prefix}/bin")
+            endif()
+        endif()
+        if(OPENSSL_CRYPTO_LIBRARY)
+            set(_openssl_crypto_libs ${OPENSSL_CRYPTO_LIBRARY})
+            list(FILTER _openssl_crypto_libs EXCLUDE REGEX "^(optimized|debug|general)$")
+            foreach(_lib IN LISTS _openssl_crypto_libs)
+                if(EXISTS "${_lib}")
+                    get_filename_component(_libdir "${_lib}" DIRECTORY)
+                    file(GLOB _dlls "${_libdir}/*.dll")
+                    if(_dlls)
+                        list(APPEND _openssl_bin_dirs "${_libdir}")
+                    endif()
+                endif()
+            endforeach()
+        endif()
+        if(_openssl_bin_dirs)
+            list(REMOVE_DUPLICATES _openssl_bin_dirs)
+        endif()
+    endif()
+
+    foreach(_test_entry IN LISTS LDNS_UNIT_TESTS)
+        string(REPLACE ":" ";" _test_parts "${_test_entry}")
+        list(GET _test_parts 0 _test_name)
+        list(GET _test_parts 1 _test_src)
+
+        add_executable(${_test_name} ${_test_src})
+        target_include_directories(${_test_name} PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_BINARY_DIR}/ldns ${CMAKE_SOURCE_DIR})
+        target_compile_definitions(${_test_name} PRIVATE IS_CMAKE_BUILD=1)
+        if(WIN32)
+            target_compile_definitions(${_test_name} PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE)
+        endif()
+        target_link_libraries(${_test_name} PRIVATE ldns)
+        add_test(NAME ${_test_name} COMMAND ${_test_name})
+        if(WIN32)
+            set(_test_path_mod "PATH=path_list_prepend:$<TARGET_FILE_DIR:ldns>")
+            foreach(_dir IN LISTS _openssl_bin_dirs)
+                list(APPEND _test_path_mod "PATH=path_list_prepend:${_dir}")
+            endforeach()
+            set_tests_properties(${_test_name} PROPERTIES ENVIRONMENT_MODIFICATION "${_test_path_mod}")
+        endif()
+    endforeach()
+
+    # Optional tpkg integration test suites (requires bash and tpkg)
+    find_program(BASH_EXECUTABLE bash)
+    find_program(TPKG_EXECUTABLE tpkg
+        HINTS "${CMAKE_SOURCE_DIR}/test/tpkg" "${CMAKE_SOURCE_DIR}/tpkg"
+    )
+    if(BASH_EXECUTABLE AND TPKG_EXECUTABLE)
+        file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test")
+        configure_file("${CMAKE_SOURCE_DIR}/test/common.sh" "${CMAKE_CURRENT_BINARY_DIR}/test/common.sh" COPYONLY)
+
+        function(_ldns_add_tpkg_test _tpkg_fname _tpkg_base _tpkg_arg)
+            set(_tpkg_dir "${CMAKE_SOURCE_DIR}/test/${_tpkg_fname}")
+            if(NOT IS_DIRECTORY "${_tpkg_dir}")
+                return()
+            endif()
+            string(REGEX REPLACE "\\.tpkg$" "" _tpkg_name "${_tpkg_fname}")
+            add_test(
+                NAME "tpkg-${_tpkg_name}"
+                COMMAND ${BASH_EXECUTABLE} "${TPKG_EXECUTABLE}"
+                    -V
+                    -b "${_tpkg_base}"
+                    -a "${_tpkg_arg}"
+                    exe "${_tpkg_dir}"
+                WORKING_DIRECTORY "${_tpkg_base}"
+            )
+            set(_tpkg_env "TPKG=${TPKG_EXECUTABLE}")
+            if(WIN32)
+                list(APPEND _tpkg_env "SHELLOPTS=igncr")
+                set(_tpkg_path_mod "PATH=path_list_prepend:$<TARGET_FILE_DIR:ldns>")
+                foreach(_dir IN LISTS _openssl_bin_dirs)
+                    list(APPEND _tpkg_path_mod "PATH=path_list_prepend:${_dir}")
+                endforeach()
+                set_tests_properties("tpkg-${_tpkg_name}" PROPERTIES
+                    ENVIRONMENT "${_tpkg_env}"
+                    ENVIRONMENT_MODIFICATION "${_tpkg_path_mod}"
+                )
+            else()
+                set_tests_properties("tpkg-${_tpkg_name}" PROPERTIES
+                    ENVIRONMENT "${_tpkg_env}"
+                    ENVIRONMENT_MODIFICATION "LD_LIBRARY_PATH=path_list_prepend:$<TARGET_FILE_DIR:ldns>;DYLD_LIBRARY_PATH=path_list_prepend:$<TARGET_FILE_DIR:ldns>"
+                )
+            endif()
+        endfunction()
+
+        # Drill tests
+        if(_ldns_build_drill)
+            _ldns_add_tpkg_test("03-run.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+            _ldns_add_tpkg_test("04-run-normal.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+        endif()
+
+        # Example tool tests
+        if(_ldns_build_examples)
+            foreach(_ex_tpkg
+                "08-zonereader.tpkg"
+                "10-ldns-compare-zones.tpkg"
+                "14-read-zone.tpkg"
+                "17-stub-resolver.tpkg"
+                "26-loc-centimetre.tpkg"
+                "27-tab-between-cstrings.tpkg"
+                "28-tab-instead-of-space.tpkg"
+                "29-generic-rdata-tab.tpkg"
+            )
+                _ldns_add_tpkg_test("${_ex_tpkg}" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+            endforeach()
+            if(OPENSSL_FOUND)
+                _ldns_add_tpkg_test("19-keygen.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+                _ldns_add_tpkg_test("20-sign-zone.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+                _ldns_add_tpkg_test("25-ZONEMD.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+            endif()
+        endif()
+
+        # Combined drill + ldns-testns tests
+        if(_ldns_build_drill AND _ldns_build_examples)
+            _ldns_add_tpkg_test("18-drill-tests1.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+            # Binds to 127.0.0.2, which is not configured on macOS loopback by default
+            if(NOT APPLE)
+                _ldns_add_tpkg_test("21-match-response-with-query.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_CURRENT_BINARY_DIR}")
+            endif()
+        endif()
+
+        # Source-tree check: IANA RR types against ldns/rr.h (requires wget or ftp and internet)
+        option(LDNS_TEST_IANA_RR_TYPES "Run live IANA RR type registry check (requires internet)" ON)
+        if(LDNS_TEST_IANA_RR_TYPES)
+            find_program(WGET_EXECUTABLE wget)
+            find_program(FTP_EXECUTABLE ftp)
+            if(WGET_EXECUTABLE OR FTP_EXECUTABLE)
+                _ldns_add_tpkg_test("05-iana-rr-types.tpkg" "${CMAKE_CURRENT_BINARY_DIR}/test" "${CMAKE_SOURCE_DIR}")
+            endif()
+        endif()
+
+        # Source-tree check: codingstyle (Linux with indent, or *BSD with gindent)
+        if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+            find_program(INDENT_EXECUTABLE indent)
+            if(INDENT_EXECUTABLE)
+                _ldns_add_tpkg_test("codingstyle.tpkg" "${CMAKE_SOURCE_DIR}/test" "${CMAKE_SOURCE_DIR}")
+            endif()
+        elseif(CMAKE_SYSTEM_NAME MATCHES "BSD")
+            find_program(GINDENT_EXECUTABLE gindent)
+            if(GINDENT_EXECUTABLE)
+                _ldns_add_tpkg_test("codingstyle.tpkg" "${CMAKE_SOURCE_DIR}/test" "${CMAKE_SOURCE_DIR}")
+            endif()
+        endif()
+    else()
+        message(STATUS "Skipping tpkg integration suites (requires bash and tpkg)")
+    endif()
+endif()

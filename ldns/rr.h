@@ -178,6 +178,7 @@ enum ldns_enum_rr_type
 	LDNS_RR_TYPE_NSEC3PARAMS = 51,
 	LDNS_RR_TYPE_TLSA = 52, /* RFC 6698 */
 	LDNS_RR_TYPE_SMIMEA = 53, /* RFC 8162 */
+	LDNS_RR_TYPE_DELEGPARAM = 54, /* draft-ietf-deleg-12 */
 
 	LDNS_RR_TYPE_HIP = 55, /* RFC 5205 */
 
@@ -197,6 +198,8 @@ enum ldns_enum_rr_type
 	LDNS_RR_TYPE_DSYNC = 66, /* RFC 9859 */
 	LDNS_RR_TYPE_HHIT = 67, /* draft-ietf-drip-registries-28 */
 	LDNS_RR_TYPE_BRID = 68, /* draft-ietf-drip-registries-28 */
+	LDNS_RR_TYPE_UNECE = 69, /* draft-woodcock-faltstrom-external-registry-rrtypes-00 */
+	LDNS_RR_TYPE_ISO = 70, /* draft-woodcock-faltstrom-external-registry-rrtypes-00 */
 
 	LDNS_RR_TYPE_SPF = 99, /* RFC 4408 */
 
@@ -245,10 +248,14 @@ enum ldns_enum_rr_type
 	/** https://www.iana.org/assignments/dns-parameters/IPN/ipn-completed-template */
 	LDNS_RR_TYPE_IPN = 264,
 
+	LDNS_RR_TYPE_AIDISCA = 265, /* draft-seethiraju-dawn-dan-01 */
+	LDNS_RR_TYPE_AIINDEX = 266, /* draft-seethiraju-dawn-dan-01 */
+
 	/** DNSSEC Trust Authorities */
 	LDNS_RR_TYPE_TA = 32768,
 	/* RFC 4431, 5074, DNSSEC Lookaside Validation */
 	LDNS_RR_TYPE_DLV = 32769,
+	LDNS_RR_TYPE_DELEG = 61440, /* draft-ietf-deleg-12 */
 
 	/* type codes from nsec3 experimental phase
 	LDNS_RR_TYPE_NSEC3 = 65324,
@@ -260,7 +267,7 @@ enum ldns_enum_rr_type
 typedef enum ldns_enum_rr_type ldns_rr_type;
 
 /* The first fields are contiguous and can be referenced instantly */
-#define LDNS_RDATA_FIELD_DESCRIPTORS_COMMON (LDNS_RR_TYPE_IPN + 1)
+#define LDNS_RDATA_FIELD_DESCRIPTORS_COMMON (LDNS_RR_TYPE_AIINDEX + 1)
 
 /**
  * Resource Record

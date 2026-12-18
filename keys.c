@@ -1747,13 +1747,13 @@ ldns_key_gost2bin(unsigned char* data, EVP_PKEY* k, uint16_t* size)
 	unsigned char* pp = NULL;
 	if(i2d_PUBKEY(k, &pp) != 37 + 64) {
 		/* expect 37 byte(ASN header) and 64 byte(X and Y) */
-		free(pp);
+		OPENSSL_free(pp);
 		return false;
 	}
 	/* omit ASN header */
 	for(i=0; i<64; i++)
 		data[i] = pp[i+37];
-	free(pp);
+	OPENSSL_free(pp);
 	*size = 64;
 	return true;
 }
@@ -1767,13 +1767,13 @@ ldns_key_ed255192bin(unsigned char* data, EVP_PKEY* k, uint16_t* size)
 	unsigned char* pp = NULL;
 	if(i2d_PUBKEY(k, &pp) != 12 + 32) {
 		/* expect 12 byte(ASN header) and 32 byte(pubkey) */
-		free(pp);
+		OPENSSL_free(pp);
 		return false;
 	}
 	/* omit ASN header */
 	for(i=0; i<32; i++)
 		data[i] = pp[i+12];
-	free(pp);
+	OPENSSL_free(pp);
 	*size = 32;
 	return true;
 }
@@ -1787,13 +1787,13 @@ ldns_key_ed4482bin(unsigned char* data, EVP_PKEY* k, uint16_t* size)
 	unsigned char* pp = NULL;
 	if(i2d_PUBKEY(k, &pp) != 12 + 57) {
 		/* expect 12 byte(ASN header) and 57 byte(pubkey) */
-		free(pp);
+		OPENSSL_free(pp);
 		return false;
 	}
 	/* omit ASN header */
 	for(i=0; i<57; i++)
 		data[i] = pp[i+12];
-	free(pp);
+	OPENSSL_free(pp);
 	*size = 57;
 	return true;
 }
@@ -1961,10 +1961,20 @@ ldns_key2rr(const ldns_key *k)
 #endif
                         EC_KEY_set_conv_form(ec, POINT_CONVERSION_UNCOMPRESSED);
                         size = (uint16_t)i2o_ECPublicKey(ec, NULL);
-                        if(!i2o_ECPublicKey(ec, &bin)) {
+                        bin = LDNS_XMALLOC(unsigned char, size);
+                        if(!bin) {
                                 EC_KEY_free(ec);
                                 ldns_rr_free(pubkey);
                                 return NULL;
+                        }
+                        {
+                                unsigned char *p = bin;
+                                if(!i2o_ECPublicKey(ec, &p)) {
+                                        LDNS_FREE(bin);
+                                        EC_KEY_free(ec);
+                                        ldns_rr_free(pubkey);
+                                        return NULL;
+                                }
                         }
 			if(size > 1) {
 				/* move back one byte to shave off the 0x02
