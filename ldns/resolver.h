@@ -154,195 +154,195 @@ typedef struct ldns_struct_resolver ldns_resolver;
  * \param[in] r the resolver
  * \return the port number
  */
-uint16_t ldns_resolver_port(const ldns_resolver *r);
+LDNS_API uint16_t ldns_resolver_port(const ldns_resolver *r);
 
 /**
  * Get the source address the resolver should use
  * \param[in] r the resolver
  * \return the source rdf
  */
-ldns_rdf *ldns_resolver_source(const ldns_resolver *r);
+LDNS_API ldns_rdf *ldns_resolver_source(const ldns_resolver *r);
 
 /**
  * Is the resolver set to recurse
  * \param[in] r the resolver
  * \return true if so, otherwise false
  */
-bool ldns_resolver_recursive(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_recursive(const ldns_resolver *r);
 
 /**
  * Get the debug status of the resolver
  * \param[in] r the resolver
  * \return true if so, otherwise false
  */
-bool ldns_resolver_debug(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_debug(const ldns_resolver *r);
 
 /**
  * Get the number of retries
  * \param[in] r the resolver
  * \return the number of retries
  */
-uint8_t ldns_resolver_retry(const ldns_resolver *r);
+LDNS_API uint8_t ldns_resolver_retry(const ldns_resolver *r);
 
 /**
  * Get the retransmit interval
  * \param[in] r the resolver
  * \return the retransmit interval
  */
-uint8_t ldns_resolver_retrans(const ldns_resolver *r);
+LDNS_API uint8_t ldns_resolver_retrans(const ldns_resolver *r);
 
 /**
  * Get the truncation fallback status
  * \param[in] r the resolver
  * \return whether the truncation fallback mechanism is used
  */
-bool ldns_resolver_fallback(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_fallback(const ldns_resolver *r);
 
 /**
  * Does the resolver use ip6 or ip4
  * \param[in] r the resolver
  * \return 0: both, 1: ip4, 2:ip6
  */
-uint8_t ldns_resolver_ip6(const ldns_resolver *r);
+LDNS_API uint8_t ldns_resolver_ip6(const ldns_resolver *r);
 
 /**
  * Get the resolver's udp size
  * \param[in] r the resolver
  * \return the udp mesg size
  */
-uint16_t ldns_resolver_edns_udp_size(const ldns_resolver *r);
+LDNS_API uint16_t ldns_resolver_edns_udp_size(const ldns_resolver *r);
 /**
  * Does the resolver use tcp or udp
  * \param[in] r the resolver
  * \return true: tcp, false: udp
  */
-bool ldns_resolver_usevc(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_usevc(const ldns_resolver *r);
 /**
  * Does the resolver only try the first nameserver
  * \param[in] r the resolver
  * \return true: yes, fail, false: no, try the others
  */
-bool ldns_resolver_fail(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_fail(const ldns_resolver *r);
 /**
  * Does the resolver apply default domain name
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_defnames(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_defnames(const ldns_resolver *r);
 /**
  * Does the resolver apply search list
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_dnsrch(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_dnsrch(const ldns_resolver *r);
 /**
  * Does the resolver do DNSSEC
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_dnssec(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_dnssec(const ldns_resolver *r);
 /**
  * Does the resolver set the CD bit
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_dnssec_cd(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_dnssec_cd(const ldns_resolver *r);
 /**
  * Get the resolver's DNSSEC anchors
  * \param[in] r the resolver
  * \return an rr_list containing trusted DNSSEC anchors
  */
-ldns_rr_list * ldns_resolver_dnssec_anchors(const ldns_resolver *r);
+LDNS_API ldns_rr_list * ldns_resolver_dnssec_anchors(const ldns_resolver *r);
 /**
  * Does the resolver ignore the TC bit (truncated)
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_igntc(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_igntc(const ldns_resolver *r);
 /**
  * Does the resolver randomize the nameserver before usage
  * \param[in] r the resolver
  * \return true: yes, false: no
  */
-bool ldns_resolver_random(const ldns_resolver *r);
+LDNS_API bool ldns_resolver_random(const ldns_resolver *r);
 /**
  * How many nameserver are configured in the resolver
  * \param[in] r the resolver
  * \return number of nameservers
  */
-size_t ldns_resolver_nameserver_count(const ldns_resolver *r);
+LDNS_API size_t ldns_resolver_nameserver_count(const ldns_resolver *r);
 /**
  * What is the default dname to add to relative queries
  * \param[in] r the resolver
  * \return the dname which is added
  */
-ldns_rdf *ldns_resolver_domain(const ldns_resolver *r);
+LDNS_API ldns_rdf *ldns_resolver_domain(const ldns_resolver *r);
 /**
  * What is the timeout on socket connections
  * \param[in] r the resolver
  * \return the timeout as struct timeval
  */
-struct timeval ldns_resolver_timeout(const ldns_resolver *r);
+LDNS_API struct timeval ldns_resolver_timeout(const ldns_resolver *r);
 /**
  * What is the searchlist as used by the resolver
  * \param[in] r the resolver
  * \return a ldns_rdf pointer to a list of the addresses
  */
-ldns_rdf** ldns_resolver_searchlist(const ldns_resolver *r);
+LDNS_API ldns_rdf** ldns_resolver_searchlist(const ldns_resolver *r);
 /**
  * Return the configured nameserver ip address
  * \param[in] r the resolver
  * \return a ldns_rdf pointer to a list of the addresses
  */
-ldns_rdf** ldns_resolver_nameservers(const ldns_resolver *r);
+LDNS_API ldns_rdf** ldns_resolver_nameservers(const ldns_resolver *r);
 /**
  * Return the used round trip times for the nameservers
  * \param[in] r the resolver
  * \return a size_t* pointer to the list.
  * yet)
  */
-size_t * ldns_resolver_rtt(const ldns_resolver *r);
+LDNS_API size_t * ldns_resolver_rtt(const ldns_resolver *r);
 /**
  * Return the used round trip time for a specific nameserver
  * \param[in] r the resolver
  * \param[in] pos the index to the nameserver
  * \return the rrt, 0: infinite, >0: undefined (as of * yet)
  */
-size_t ldns_resolver_nameserver_rtt(const ldns_resolver *r, size_t pos);
+LDNS_API size_t ldns_resolver_nameserver_rtt(const ldns_resolver *r, size_t pos);
 /**
  * Return the tsig keyname as used by the nameserver
  * \param[in] r the resolver
  * \return the name used. Still owned by the resolver - change using
  * ldns_resolver_set_tsig_keyname().
  */
-const char *ldns_resolver_tsig_keyname(const ldns_resolver *r);
+LDNS_API const char *ldns_resolver_tsig_keyname(const ldns_resolver *r);
 /**
  * Return the tsig algorithm as used by the nameserver
  * \param[in] r the resolver
  * \return the algorithm used. Still owned by the resolver - change using
  * ldns_resolver_set_tsig_algorithm().
  */
-const char *ldns_resolver_tsig_algorithm(const ldns_resolver *r);
+LDNS_API const char *ldns_resolver_tsig_algorithm(const ldns_resolver *r);
 /**
  * Return the tsig keydata as used by the nameserver
  * \param[in] r the resolver
  * \return the keydata used. Still owned by the resolver - change using
  * ldns_resolver_set_tsig_keydata().
  */
-const char *ldns_resolver_tsig_keydata(const ldns_resolver *r);
+LDNS_API const char *ldns_resolver_tsig_keydata(const ldns_resolver *r);
 /**
  * pop the last nameserver from the resolver.
  * \param[in] r the resolver
  * \return the popped address or NULL if empty
  */
-ldns_rdf* ldns_resolver_pop_nameserver(ldns_resolver *r);
+LDNS_API ldns_rdf* ldns_resolver_pop_nameserver(ldns_resolver *r);
 
 /**
  * Return the resolver's searchlist count
  * \param[in] r the resolver
  * \return the searchlist count
  */
-size_t ldns_resolver_searchlist_count(const ldns_resolver *r);
+LDNS_API size_t ldns_resolver_searchlist_count(const ldns_resolver *r);
 
 /* write access function */
 /**
@@ -350,54 +350,54 @@ size_t ldns_resolver_searchlist_count(const ldns_resolver *r);
  * \param[in] r the resolver
  * \param[in] p the port number
  */
-void ldns_resolver_set_port(ldns_resolver *r, uint16_t p);
+LDNS_API void ldns_resolver_set_port(ldns_resolver *r, uint16_t p);
 
 /**
  * Set the source rdf (address) the resolver should use
  * \param[in] r the resolver
  * \param[in] s the source address
  */
-void ldns_resolver_set_source(ldns_resolver *r, ldns_rdf *s);
+LDNS_API void ldns_resolver_set_source(ldns_resolver *r, ldns_rdf *s);
 
 /**
  * Set the resolver recursion
  * \param[in] r the resolver
  * \param[in] b true: set to recurse, false: unset
  */
-void ldns_resolver_set_recursive(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_recursive(ldns_resolver *r, bool b);
 
 /**
  * Set the resolver debugging
  * \param[in] r the resolver
  * \param[in] b true: debug on: false debug off
  */
-void ldns_resolver_set_debug(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_debug(ldns_resolver *r, bool b);
 
 /**
  * Incremental the resolver's nameserver count.
  * \param[in] r the resolver
  */
-void ldns_resolver_incr_nameserver_count(ldns_resolver *r);
+LDNS_API void ldns_resolver_incr_nameserver_count(ldns_resolver *r);
 
 /**
  * Decrement the resolver's nameserver count.
  * \param[in] r the resolver
  */
-void ldns_resolver_dec_nameserver_count(ldns_resolver *r);
+LDNS_API void ldns_resolver_dec_nameserver_count(ldns_resolver *r);
 
 /**
  * Set the resolver's nameserver count directly.
  * \param[in] r the resolver
  * \param[in] c the nameserver count
  */
-void ldns_resolver_set_nameserver_count(ldns_resolver *r, size_t c);
+LDNS_API void ldns_resolver_set_nameserver_count(ldns_resolver *r, size_t c);
 
 /**
  * Set the resolver's nameserver count directly by using an rdf list
  * \param[in] r the resolver
  * \param[in] rd the resolver addresses
  */
-void ldns_resolver_set_nameservers(ldns_resolver *r, ldns_rdf **rd);
+LDNS_API void ldns_resolver_set_nameservers(ldns_resolver *r, ldns_rdf **rd);
 
 /**
  * Set the resolver's default domain. This gets appended when no
@@ -405,62 +405,62 @@ void ldns_resolver_set_nameservers(ldns_resolver *r, ldns_rdf **rd);
  * \param[in] r the resolver
  * \param[in] rd the name to append
  */
-void ldns_resolver_set_domain(ldns_resolver *r, ldns_rdf *rd);
+LDNS_API void ldns_resolver_set_domain(ldns_resolver *r, ldns_rdf *rd);
 
 /**
  * Set the resolver's socket time out when talking to remote hosts
  * \param[in] r the resolver
  * \param[in] timeout the timeout to use
  */
-void ldns_resolver_set_timeout(ldns_resolver *r, struct timeval timeout);
+LDNS_API void ldns_resolver_set_timeout(ldns_resolver *r, struct timeval timeout);
 
 /**
  * Push a new rd to the resolver's searchlist
  * \param[in] r the resolver
  * \param[in] rd to push
  */
-void ldns_resolver_push_searchlist(ldns_resolver *r, ldns_rdf *rd);
+LDNS_API void ldns_resolver_push_searchlist(ldns_resolver *r, ldns_rdf *rd);
 
 /**
  * Whether the resolver uses the name set with _set_domain
  * \param[in] r the resolver
  * \param[in] b true: use the defaults, false: don't use them
  */
-void ldns_resolver_set_defnames(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_defnames(ldns_resolver *r, bool b);
 
 /**
  * Whether the resolver uses a virtual circuit (TCP)
  * \param[in] r the resolver
  * \param[in] b true: use TCP, false: don't use TCP
  */
-void ldns_resolver_set_usevc(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_usevc(ldns_resolver *r, bool b);
 
 /**
  * Whether the resolver uses the searchlist
  * \param[in] r the resolver
  * \param[in] b true: use the list, false: don't use the list
  */
-void ldns_resolver_set_dnsrch(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_dnsrch(ldns_resolver *r, bool b);
 
 /**
  * Whether the resolver uses DNSSEC
  * \param[in] r the resolver
  * \param[in] b true: use DNSSEC, false: don't use DNSSEC
  */
-void ldns_resolver_set_dnssec(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_dnssec(ldns_resolver *r, bool b);
 
 /**
  * Whether the resolver uses the checking disable bit
  * \param[in] r the resolver
  * \param[in] b true: enable , false: don't use TCP
  */
-void ldns_resolver_set_dnssec_cd(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_dnssec_cd(ldns_resolver *r, bool b);
 /**
  * Set the resolver's DNSSEC anchor list directly. RRs should be of type DS or DNSKEY.
  * \param[in] r the resolver
  * \param[in] l the list of RRs to use as trust anchors
  */
-void ldns_resolver_set_dnssec_anchors(ldns_resolver *r, ldns_rr_list * l);
+LDNS_API void ldns_resolver_set_dnssec_anchors(ldns_resolver *r, ldns_rr_list * l);
 
 /**
  * Push a new trust anchor to the resolver. It must be a DS or DNSKEY rr
@@ -468,14 +468,14 @@ void ldns_resolver_set_dnssec_anchors(ldns_resolver *r, ldns_rr_list * l);
  * \param[in] rr the RR to add as a trust anchor.
  * \return a status
  */
-ldns_status ldns_resolver_push_dnssec_anchor(ldns_resolver *r, ldns_rr *rr);
+LDNS_API ldns_status ldns_resolver_push_dnssec_anchor(ldns_resolver *r, ldns_rr *rr);
 
 /**
  * Set the resolver retrans timeout (in seconds)
  * \param[in] r the resolver
  * \param[in] re the retransmission interval in seconds
  */
-void ldns_resolver_set_retrans(ldns_resolver *r, uint8_t re);
+LDNS_API void ldns_resolver_set_retrans(ldns_resolver *r, uint8_t re);
 
 /**
  * Set whether the resolvers truncation fallback mechanism is used
@@ -483,7 +483,7 @@ void ldns_resolver_set_retrans(ldns_resolver *r, uint8_t re);
  * \param[in] r the resolver
  * \param[in] fallback whether to use the fallback mechanism
  */
-void ldns_resolver_set_fallback(ldns_resolver *r, bool fallback);
+LDNS_API void ldns_resolver_set_fallback(ldns_resolver *r, bool fallback);
 
 /**
  * Set the number of times a resolver should retry a nameserver before the
@@ -491,56 +491,56 @@ void ldns_resolver_set_fallback(ldns_resolver *r, bool fallback);
  * \param[in] r the resolver
  * \param[in] re the number of retries
  */
-void ldns_resolver_set_retry(ldns_resolver *r, uint8_t re);
+LDNS_API void ldns_resolver_set_retry(ldns_resolver *r, uint8_t re);
 
 /**
  * Whether the resolver uses ip6
  * \param[in] r the resolver
  * \param[in] i 0: no pref, 1: ip4, 2: ip6
  */
-void ldns_resolver_set_ip6(ldns_resolver *r, uint8_t i);
+LDNS_API void ldns_resolver_set_ip6(ldns_resolver *r, uint8_t i);
 
 /**
  * Whether or not to fail after one failed query
  * \param[in] r the resolver
  * \param[in] b true: yes fail, false: continue with next nameserver
  */
-void ldns_resolver_set_fail(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_fail(ldns_resolver *r, bool b);
 
 /**
  * Whether or not to ignore the TC bit
  * \param[in] r the resolver
  * \param[in] b true: yes ignore, false: don't ignore
  */
-void ldns_resolver_set_igntc(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_igntc(ldns_resolver *r, bool b);
 
 /**
  * Set maximum udp size
  * \param[in] r the resolver
  * \param[in] s the udp max size
  */
-void ldns_resolver_set_edns_udp_size(ldns_resolver *r, uint16_t s);
+LDNS_API void ldns_resolver_set_edns_udp_size(ldns_resolver *r, uint16_t s);
 
 /**
  * Set the tsig key name
  * \param[in] r the resolver
  * \param[in] tsig_keyname the tsig key name (copied into resolver)
  */
-void ldns_resolver_set_tsig_keyname(ldns_resolver *r, const char *tsig_keyname);
+LDNS_API void ldns_resolver_set_tsig_keyname(ldns_resolver *r, const char *tsig_keyname);
 
 /**
  * Set the tsig algorithm
  * \param[in] r the resolver
  * \param[in] tsig_algorithm the tsig algorithm (copied into resolver)
  */
-void ldns_resolver_set_tsig_algorithm(ldns_resolver *r, const char *tsig_algorithm);
+LDNS_API void ldns_resolver_set_tsig_algorithm(ldns_resolver *r, const char *tsig_algorithm);
 
 /**
  * Set the tsig key data
  * \param[in] r the resolver
  * \param[in] tsig_keydata the key data (copied into resolver)
  */
-void ldns_resolver_set_tsig_keydata(ldns_resolver *r, const char *tsig_keydata);
+LDNS_API void ldns_resolver_set_tsig_keydata(ldns_resolver *r, const char *tsig_keydata);
 
 /**
  * Set round trip time for all nameservers. Note this currently
@@ -548,7 +548,7 @@ void ldns_resolver_set_tsig_keydata(ldns_resolver *r, const char *tsig_keydata);
  * \param[in] r the resolver
  * \param[in] rtt a list with the times
  */
-void ldns_resolver_set_rtt(ldns_resolver *r, size_t *rtt);
+LDNS_API void ldns_resolver_set_rtt(ldns_resolver *r, size_t *rtt);
 
 /**
  * Set round trip time for a specific nameserver. Note this
@@ -557,14 +557,14 @@ void ldns_resolver_set_rtt(ldns_resolver *r, size_t *rtt);
  * \param[in] pos the nameserver position
  * \param[in] value the rtt
  */
-void ldns_resolver_set_nameserver_rtt(ldns_resolver *r, size_t pos, size_t value);
+LDNS_API void ldns_resolver_set_nameserver_rtt(ldns_resolver *r, size_t pos, size_t value);
 
 /**
  * Should the nameserver list be randomized before each use
  * \param[in] r the resolver
  * \param[in] b: true: randomize, false: don't
  */
-void ldns_resolver_set_random(ldns_resolver *r, bool b);
+LDNS_API void ldns_resolver_set_random(ldns_resolver *r, bool b);
 
 /**
  * Push a new nameserver to the resolver. It must be an IP
@@ -573,7 +573,7 @@ void ldns_resolver_set_random(ldns_resolver *r, bool b);
  * \param[in] n the ip address
  * \return ldns_status a status
  */
-ldns_status ldns_resolver_push_nameserver(ldns_resolver *r, const ldns_rdf *n);
+LDNS_API ldns_status ldns_resolver_push_nameserver(ldns_resolver *r, const ldns_rdf *n);
 
 /**
  * Push a new nameserver to the resolver. It must be an
@@ -582,7 +582,7 @@ ldns_status ldns_resolver_push_nameserver(ldns_resolver *r, const ldns_rdf *n);
  * \param[in] rr the resource record
  * \return ldns_status a status
  */
-ldns_status ldns_resolver_push_nameserver_rr(ldns_resolver *r, const ldns_rr *rr);
+LDNS_API ldns_status ldns_resolver_push_nameserver_rr(ldns_resolver *r, const ldns_rr *rr);
 
 /**
  * Push a new nameserver rr_list to the resolver.
@@ -590,7 +590,7 @@ ldns_status ldns_resolver_push_nameserver_rr(ldns_resolver *r, const ldns_rr *rr
  * \param[in] rrlist the rr_list to push
  * \return ldns_status a status
  */
-ldns_status ldns_resolver_push_nameserver_rr_list(ldns_resolver *r, const ldns_rr_list *rrlist);
+LDNS_API ldns_status ldns_resolver_push_nameserver_rr_list(ldns_resolver *r, const ldns_rr_list *rrlist);
 
 /**
  * Send the query for using the resolver and take the search list into account
@@ -604,7 +604,7 @@ ldns_status ldns_resolver_push_nameserver_rr_list(ldns_resolver *r, const ldns_r
  *
  * \return ldns_pkt* a packet with the reply from the nameserver
  */
-ldns_pkt* ldns_resolver_search(const ldns_resolver *r, const ldns_rdf *rdf, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_pkt* ldns_resolver_search(const ldns_resolver *r, const ldns_rdf *rdf, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
 
 
 /**
@@ -620,7 +620,7 @@ ldns_pkt* ldns_resolver_search(const ldns_resolver *r, const ldns_rdf *rdf, ldns
  *
  * \return ldns_status LDNS_STATUS_OK on success
  */
-ldns_status ldns_resolver_search_status(ldns_pkt** pkt, ldns_resolver *r, const ldns_rdf *rdf, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_status ldns_resolver_search_status(ldns_pkt** pkt, ldns_resolver *r, const ldns_rdf *rdf, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
 
 /**
  * Form a query packet from a resolver and name/type/class combo
@@ -633,7 +633,7 @@ ldns_status ldns_resolver_search_status(ldns_pkt** pkt, ldns_resolver *r, const 
  *
  * \return ldns_pkt* a packet with the reply from the nameserver
  */
-ldns_status ldns_resolver_prepare_query_pkt(ldns_pkt **q, ldns_resolver *r, const  ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t f);
+LDNS_API ldns_status ldns_resolver_prepare_query_pkt(ldns_pkt **q, ldns_resolver *r, const  ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t f);
 
 /**
  * Send the query for name as-is
@@ -646,7 +646,7 @@ ldns_status ldns_resolver_prepare_query_pkt(ldns_pkt **q, ldns_resolver *r, cons
  *
  * \return ldns_status LDNS_STATUS_OK on success
  */
-ldns_status ldns_resolver_send(ldns_pkt **answer, ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_status ldns_resolver_send(ldns_pkt **answer, ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
 
 /**
  * Send the given packet to a nameserver
@@ -654,7 +654,7 @@ ldns_status ldns_resolver_send(ldns_pkt **answer, ldns_resolver *r, const ldns_r
  * \param[in] *r operate using this resolver
  * \param[in] *query_pkt query
  */
-ldns_status ldns_resolver_send_pkt(ldns_pkt **answer, ldns_resolver *r, ldns_pkt *query_pkt);
+LDNS_API ldns_status ldns_resolver_send_pkt(ldns_pkt **answer, ldns_resolver *r, ldns_pkt *query_pkt);
 
 /**
  * Send a query to a nameserver
@@ -668,7 +668,7 @@ ldns_status ldns_resolver_send_pkt(ldns_pkt **answer, ldns_resolver *r, ldns_pkt
  * \return ldns_status LDNS_STATUS_OK on success
  * if _defnames is true the default domain will be added
  */
-ldns_status ldns_resolver_query_status(ldns_pkt** pkt, ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_status ldns_resolver_query_status(ldns_pkt** pkt, ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
 
 
 /**
@@ -684,21 +684,21 @@ ldns_status ldns_resolver_query_status(ldns_pkt** pkt, ldns_resolver *r, const l
  * \return ldns_pkt* a packet with the reply from the nameserver
  * if _defnames is true the default domain will be added
  */
-ldns_pkt* ldns_resolver_query(const ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
+LDNS_API ldns_pkt* ldns_resolver_query(const ldns_resolver *r, const ldns_rdf *name, ldns_rr_type t, ldns_rr_class c, uint16_t flags);
 
 
 /**
  * Create a new resolver structure
  * \return ldns_resolver* pointer to new structure
  */
-ldns_resolver* ldns_resolver_new(void);
+LDNS_API ldns_resolver* ldns_resolver_new(void);
 
 /**
  * Clone a resolver
  * \param[in] r the resolver to clone
  * \return ldns_resolver* pointer to new structure
  */
-ldns_resolver* ldns_resolver_clone(ldns_resolver *r);
+LDNS_API ldns_resolver* ldns_resolver_clone(ldns_resolver *r);
 
 /**
  * Create a resolver structure from a file like /etc/resolv.conf
@@ -707,7 +707,7 @@ ldns_resolver* ldns_resolver_clone(ldns_resolver *r);
  *      if NULL use /etc/resolv.conf
  * \return LDNS_STATUS_OK or the error
  */
-ldns_status ldns_resolver_new_frm_fp(ldns_resolver **r, FILE *fp);
+LDNS_API ldns_status ldns_resolver_new_frm_fp(ldns_resolver **r, FILE *fp);
 
 /**
  * Create a resolver structure from a file like /etc/resolv.conf
@@ -717,7 +717,7 @@ ldns_status ldns_resolver_new_frm_fp(ldns_resolver **r, FILE *fp);
  * \param[in] line_nr pointer to an integer containing the current line number (for debugging purposes)
  * \return LDNS_STATUS_OK or the error
  */
-ldns_status ldns_resolver_new_frm_fp_l(ldns_resolver **r, FILE *fp, int *line_nr);
+LDNS_API ldns_status ldns_resolver_new_frm_fp_l(ldns_resolver **r, FILE *fp, int *line_nr);
 
 /**
  * Configure a resolver by means of a resolv.conf file
@@ -727,19 +727,19 @@ ldns_status ldns_resolver_new_frm_fp_l(ldns_resolver **r, FILE *fp, int *line_nr
  * \param[in] filename the filename to use
  * \return LDNS_STATUS_OK or the error
  */
-ldns_status ldns_resolver_new_frm_file(ldns_resolver **r, const char *filename);
+LDNS_API ldns_status ldns_resolver_new_frm_file(ldns_resolver **r, const char *filename);
 
 /**
  * Frees the allocated space for this resolver. Only frees the resolver pointer! You should probably be using _deep_free.
  * \param res resolver to free
  */
-void ldns_resolver_free(ldns_resolver *res);
+LDNS_API void ldns_resolver_free(ldns_resolver *res);
 
 /**
  * Frees the allocated space for this resolver and all it's data
  * \param res resolver to free
  */
-void ldns_resolver_deep_free(ldns_resolver *res);
+LDNS_API void ldns_resolver_deep_free(ldns_resolver *res);
 
 /**
  * Get the next stream of RRs in a AXFR
@@ -749,20 +749,20 @@ void ldns_resolver_deep_free(ldns_resolver *res);
  * After you get this returned RR (not NULL: on error), then check if 
  * ldns_axfr_complete() is true to see if the zone transfer has completed.
  */
-ldns_rr* ldns_axfr_next(ldns_resolver *resolver);
+LDNS_API ldns_rr* ldns_axfr_next(ldns_resolver *resolver);
 
 /**
  * Abort a transfer that is in progress
  * \param[in] resolver the resolver that is used
  */
-void ldns_axfr_abort(ldns_resolver *resolver);
+LDNS_API void ldns_axfr_abort(ldns_resolver *resolver);
 
 /**
  * Returns true if the axfr transfer has completed (i.e. 2 SOA RRs and no errors were encountered
  * \param[in] resolver the resolver that is used
  * \return bool true if axfr transfer was completed without error
  */
-bool ldns_axfr_complete(const ldns_resolver *resolver);
+LDNS_API bool ldns_axfr_complete(const ldns_resolver *resolver);
 
 /**
  * Returns a pointer to the last ldns_pkt that was sent by the server in the AXFR transfer
@@ -770,27 +770,27 @@ bool ldns_axfr_complete(const ldns_resolver *resolver);
  * \param[in] res the resolver that was used in the axfr transfer
  * \return ldns_pkt the last packet sent
  */
-ldns_pkt *ldns_axfr_last_pkt(const ldns_resolver *res);
+LDNS_API ldns_pkt *ldns_axfr_last_pkt(const ldns_resolver *res);
 
 /**
  * Get the serial for requesting IXFR.
  * \param[in] r the resolver
  * \param[in] serial serial
  */
-void ldns_resolver_set_ixfr_serial(ldns_resolver *r, uint32_t serial);
+LDNS_API void ldns_resolver_set_ixfr_serial(ldns_resolver *r, uint32_t serial);
 
 /**
  * Get the serial for requesting IXFR.
  * \param[in] res the resolver
  * \return uint32_t serial
  */
-uint32_t ldns_resolver_get_ixfr_serial(const ldns_resolver *res);
+LDNS_API uint32_t ldns_resolver_get_ixfr_serial(const ldns_resolver *res);
 
 /**
  * Randomize the nameserver list in the resolver
  * \param[in] r the resolver
  */
-void ldns_resolver_nameservers_randomize(ldns_resolver *r);
+LDNS_API void ldns_resolver_nameservers_randomize(ldns_resolver *r);
 
 /**
  * Returns true if at least one of the provided keys is a trust anchor
@@ -799,7 +799,7 @@ void ldns_resolver_nameservers_randomize(ldns_resolver *r);
  * \param[out] trusted_keys the subset of trusted keys in the 'keys' rrset
  * \return true if at least one of the provided keys is a configured trust anchor
  */
-bool ldns_resolver_trusted_key(const ldns_resolver *r, ldns_rr_list * keys, ldns_rr_list * trusted_keys);
+LDNS_API bool ldns_resolver_trusted_key(const ldns_resolver *r, ldns_rr_list * keys, ldns_rr_list * trusted_keys);
 
 #ifdef __cplusplus
 }

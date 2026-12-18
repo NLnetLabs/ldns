@@ -178,6 +178,7 @@ enum ldns_enum_rr_type
 	LDNS_RR_TYPE_NSEC3PARAMS = 51,
 	LDNS_RR_TYPE_TLSA = 52, /* RFC 6698 */
 	LDNS_RR_TYPE_SMIMEA = 53, /* RFC 8162 */
+	LDNS_RR_TYPE_DELEGPARAM = 54, /* draft-ietf-deleg-12 */
 
 	LDNS_RR_TYPE_HIP = 55, /* RFC 5205 */
 
@@ -197,6 +198,8 @@ enum ldns_enum_rr_type
 	LDNS_RR_TYPE_DSYNC = 66, /* RFC 9859 */
 	LDNS_RR_TYPE_HHIT = 67, /* draft-ietf-drip-registries-28 */
 	LDNS_RR_TYPE_BRID = 68, /* draft-ietf-drip-registries-28 */
+	LDNS_RR_TYPE_UNECE = 69, /* draft-woodcock-faltstrom-external-registry-rrtypes-00 */
+	LDNS_RR_TYPE_ISO = 70, /* draft-woodcock-faltstrom-external-registry-rrtypes-00 */
 
 	LDNS_RR_TYPE_SPF = 99, /* RFC 4408 */
 
@@ -245,10 +248,14 @@ enum ldns_enum_rr_type
 	/** https://www.iana.org/assignments/dns-parameters/IPN/ipn-completed-template */
 	LDNS_RR_TYPE_IPN = 264,
 
+	LDNS_RR_TYPE_AIDISCA = 265, /* draft-seethiraju-dawn-dan-01 */
+	LDNS_RR_TYPE_AIINDEX = 266, /* draft-seethiraju-dawn-dan-01 */
+
 	/** DNSSEC Trust Authorities */
 	LDNS_RR_TYPE_TA = 32768,
 	/* RFC 4431, 5074, DNSSEC Lookaside Validation */
 	LDNS_RR_TYPE_DLV = 32769,
+	LDNS_RR_TYPE_DELEG = 61440, /* draft-ietf-deleg-12 */
 
 	/* type codes from nsec3 experimental phase
 	LDNS_RR_TYPE_NSEC3 = 65324,
@@ -260,7 +267,7 @@ enum ldns_enum_rr_type
 typedef enum ldns_enum_rr_type ldns_rr_type;
 
 /* The first fields are contiguous and can be referenced instantly */
-#define LDNS_RDATA_FIELD_DESCRIPTORS_COMMON (LDNS_RR_TYPE_IPN + 1)
+#define LDNS_RDATA_FIELD_DESCRIPTORS_COMMON (LDNS_RR_TYPE_AIINDEX + 1)
 
 /**
  * Resource Record
@@ -392,34 +399,34 @@ typedef struct ldns_struct_rr_descriptor ldns_rr_descriptor;
  * \param[out] rdf the constructed rdf
  * \return LDNS_STATUS_OK if all went well.
  */
-ldns_status ldns_rdf_bitmap_known_rr_types_space(ldns_rdf** rdf);
+LDNS_API ldns_status ldns_rdf_bitmap_known_rr_types_space(ldns_rdf** rdf);
 
 /**
  * Create a rr type bitmap rdf with at least all known (to ldns) rr types set.
  * \param[out] rdf the constructed rdf
  * \return LDNS_STATUS_OK if all went well.
  */
-ldns_status ldns_rdf_bitmap_known_rr_types(ldns_rdf** rdf);
+LDNS_API ldns_status ldns_rdf_bitmap_known_rr_types(ldns_rdf** rdf);
 
 
 /**
  * creates a new rr structure.
  * \return ldns_rr *
  */
-ldns_rr* ldns_rr_new(void);
+LDNS_API ldns_rr* ldns_rr_new(void);
 
 /**
  * creates a new rr structure, based on the given type.
  * alloc enough space to hold all the rdf's
  */
-ldns_rr* ldns_rr_new_frm_type(ldns_rr_type t);
+LDNS_API ldns_rr* ldns_rr_new_frm_type(ldns_rr_type t);
 
 /**
  * frees an RR structure
  * \param[in] *rr the RR to be freed
  * \return void
  */
-void ldns_rr_free(ldns_rr *rr);
+LDNS_API void ldns_rr_free(ldns_rr *rr);
 
 /**
  * creates an rr from a string.
@@ -437,7 +444,7 @@ void ldns_rr_free(ldns_rr *rr);
  * string. The caller must then ldns_rdf_deep_free it.
  * \return a status msg describing an error or LDNS_STATUS_OK
  */
-ldns_status ldns_rr_new_frm_str(ldns_rr **n, const char *str,
+LDNS_API ldns_status ldns_rr_new_frm_str(ldns_rr **n, const char *str,
                                 uint32_t default_ttl, const ldns_rdf *origin,
                                 ldns_rdf **prev);
 
@@ -454,7 +461,7 @@ ldns_status ldns_rr_new_frm_str(ldns_rr **n, const char *str,
  * the current found ownername. The caller must ldns_rdf_deep_free it.
  * \return a status msg describing an error or LDNS_STATUS_OK
  */
-ldns_status ldns_rr_new_question_frm_str(ldns_rr **n, const char *str,
+LDNS_API ldns_status ldns_rr_new_question_frm_str(ldns_rr **n, const char *str,
                                 const ldns_rdf *origin, ldns_rdf **prev);
 
 /**
@@ -471,7 +478,7 @@ ldns_status ldns_rr_new_question_frm_str(ldns_rr **n, const char *str,
  *	      The caller must ldns_rdf_deep_free it.
  * \return a ldns_status with an error or LDNS_STATUS_OK
  */
-ldns_status ldns_rr_new_frm_fp(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, ldns_rdf **origin, ldns_rdf **prev);
+LDNS_API ldns_status ldns_rr_new_frm_fp(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, ldns_rdf **origin, ldns_rdf **prev);
 
 /**
  * creates a new rr from a file containing a string.
@@ -488,7 +495,7 @@ ldns_status ldns_rr_new_frm_fp(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, ld
  *	      The caller must ldns_rdf_deep_free it.
  * \return a ldns_status with an error or LDNS_STATUS_OK
  */
-ldns_status ldns_rr_new_frm_fp_l(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, ldns_rdf **origin, ldns_rdf **prev, int *line_nr);
+LDNS_API ldns_status ldns_rr_new_frm_fp_l(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, ldns_rdf **origin, ldns_rdf **prev, int *line_nr);
 
 /**
  * sets the owner in the rr structure.
@@ -496,7 +503,7 @@ ldns_status ldns_rr_new_frm_fp_l(ldns_rr **rr, FILE *fp, uint32_t *default_ttl, 
  * \param[in] *owner set to this owner
  * \return void
  */
-void ldns_rr_set_owner(ldns_rr *rr, ldns_rdf *owner);
+LDNS_API void ldns_rr_set_owner(ldns_rr *rr, ldns_rdf *owner);
 
 /**
  * sets the question flag in the rr structure.
@@ -504,7 +511,7 @@ void ldns_rr_set_owner(ldns_rr *rr, ldns_rdf *owner);
  * \param[in] question question flag
  * \return void
  */
-void ldns_rr_set_question(ldns_rr *rr, bool question);
+LDNS_API void ldns_rr_set_question(ldns_rr *rr, bool question);
 
 /**
  * sets the ttl in the rr structure.
@@ -512,7 +519,7 @@ void ldns_rr_set_question(ldns_rr *rr, bool question);
  * \param[in] ttl set to this ttl
  * \return void
  */
-void ldns_rr_set_ttl(ldns_rr *rr, uint32_t ttl);
+LDNS_API void ldns_rr_set_ttl(ldns_rr *rr, uint32_t ttl);
 
 /**
  * sets the rd_count in the rr.
@@ -520,7 +527,7 @@ void ldns_rr_set_ttl(ldns_rr *rr, uint32_t ttl);
  * \param[in] count set to this count
  * \return void
  */
-void ldns_rr_set_rd_count(ldns_rr *rr, size_t count);
+LDNS_API void ldns_rr_set_rd_count(ldns_rr *rr, size_t count);
 
 /**
  * sets the type in the rr.
@@ -528,7 +535,7 @@ void ldns_rr_set_rd_count(ldns_rr *rr, size_t count);
  * \param[in] rr_type set to this type
  * \return void
  */
-void ldns_rr_set_type(ldns_rr *rr, ldns_rr_type rr_type);
+LDNS_API void ldns_rr_set_type(ldns_rr *rr, ldns_rr_type rr_type);
 
 /**
  * sets the class in the rr.
@@ -536,7 +543,7 @@ void ldns_rr_set_type(ldns_rr *rr, ldns_rr_type rr_type);
  * \param[in] rr_class set to this class
  * \return void
  */
-void ldns_rr_set_class(ldns_rr *rr, ldns_rr_class rr_class);
+LDNS_API void ldns_rr_set_class(ldns_rr *rr, ldns_rr_class rr_class);
 
 /**
  * sets a rdf member, it will be set on the
@@ -546,7 +553,7 @@ void ldns_rr_set_class(ldns_rr *rr, ldns_rr_class rr_class);
  * \param[in] position the position the set the rdf
  * \return  the old value in the rr, NULL on failure
  */
-ldns_rdf* ldns_rr_set_rdf(ldns_rr *rr, const ldns_rdf *f, size_t position);
+LDNS_API ldns_rdf* ldns_rr_set_rdf(ldns_rr *rr, const ldns_rdf *f, size_t position);
 
 /**
  * sets rd_field member, it will be
@@ -555,7 +562,7 @@ ldns_rdf* ldns_rr_set_rdf(ldns_rr *rr, const ldns_rdf *f, size_t position);
  * \param[in] *f the data field member to set
  * \return bool
  */
-bool ldns_rr_push_rdf(ldns_rr *rr, const ldns_rdf *f);
+LDNS_API bool ldns_rr_push_rdf(ldns_rr *rr, const ldns_rdf *f);
 
 /**
  * removes a rd_field member, it will be
@@ -563,7 +570,7 @@ bool ldns_rr_push_rdf(ldns_rr *rr, const ldns_rdf *f);
  * \param[in] *rr rr to operate on
  * \return rdf which was popped (null if nothing)
  */
-ldns_rdf* ldns_rr_pop_rdf(ldns_rr *rr);
+LDNS_API ldns_rdf* ldns_rr_pop_rdf(ldns_rr *rr);
 
 /**
  * returns the rdata field member counter.
@@ -571,49 +578,49 @@ ldns_rdf* ldns_rr_pop_rdf(ldns_rr *rr);
  * \param[in] nr the number of the rdf to return
  * \return ldns_rdf *
  */
-ldns_rdf* ldns_rr_rdf(const ldns_rr *rr, size_t nr);
+LDNS_API ldns_rdf* ldns_rr_rdf(const ldns_rr *rr, size_t nr);
 
 /**
  * returns the owner name of an rr structure.
  * \param[in] *rr rr to operate on
  * \return ldns_rdf *
  */
-ldns_rdf* ldns_rr_owner(const ldns_rr *rr);
+LDNS_API ldns_rdf* ldns_rr_owner(const ldns_rr *rr);
 
 /**
  * returns the question flag of an rr structure.
  * \param[in] *rr rr to operate on
  * \return bool true if question
  */
-bool ldns_rr_is_question(const ldns_rr *rr);
+LDNS_API bool ldns_rr_is_question(const ldns_rr *rr);
 
 /**
  * returns the ttl of an rr structure.
  * \param[in] *rr the rr to read from
  * \return the ttl of the rr
  */
-uint32_t ldns_rr_ttl(const ldns_rr *rr);
+LDNS_API uint32_t ldns_rr_ttl(const ldns_rr *rr);
 
 /**
  * returns the rd_count of an rr structure.
  * \param[in] *rr the rr to read from
  * \return the rd count of the rr
  */
-size_t ldns_rr_rd_count(const ldns_rr *rr);
+LDNS_API size_t ldns_rr_rd_count(const ldns_rr *rr);
 
 /**
  * returns the type of the rr.
  * \param[in] *rr the rr to read from
  * \return the type of the rr
  */
-ldns_rr_type ldns_rr_get_type(const ldns_rr *rr);
+LDNS_API ldns_rr_type ldns_rr_get_type(const ldns_rr *rr);
 
 /**
  * returns the class of the rr.
  * \param[in] *rr the rr to read from
  * \return the class of the rr
  */
-ldns_rr_class ldns_rr_get_class(const ldns_rr *rr);
+LDNS_API ldns_rr_class ldns_rr_get_class(const ldns_rr *rr);
 
 /* rr_lists */
 
@@ -622,7 +629,7 @@ ldns_rr_class ldns_rr_get_class(const ldns_rr *rr);
  * \param[in] rr_list  the rr_list to read from
  * \return the number of rr's
  */
-size_t ldns_rr_list_rr_count(const ldns_rr_list *rr_list);
+LDNS_API size_t ldns_rr_list_rr_count(const ldns_rr_list *rr_list);
 
 /**
  * sets the number of rr's in an rr_list.
@@ -630,7 +637,7 @@ size_t ldns_rr_list_rr_count(const ldns_rr_list *rr_list);
  * \param[in] count the number of rr in this list
  * \return void
  */
-void ldns_rr_list_set_rr_count(ldns_rr_list *rr_list, size_t count);
+LDNS_API void ldns_rr_list_set_rr_count(ldns_rr_list *rr_list, size_t count);
 
 /**
  * set a rr on a specific index in a ldns_rr_list
@@ -640,7 +647,7 @@ void ldns_rr_list_set_rr_count(ldns_rr_list *rr_list, size_t count);
  * \return the old rr which was stored in the rr_list, or
  * NULL is the index was too large
  * set a specific rr */
-ldns_rr * ldns_rr_list_set_rr(ldns_rr_list *rr_list, const ldns_rr *r, size_t count);
+LDNS_API ldns_rr * ldns_rr_list_set_rr(ldns_rr_list *rr_list, const ldns_rr *r, size_t count);
 
 /**
  * returns a specific rr of an rrlist.
@@ -648,25 +655,25 @@ ldns_rr * ldns_rr_list_set_rr(ldns_rr_list *rr_list, const ldns_rr *r, size_t co
  * \param[in] nr return this rr
  * \return the rr at position nr
  */
-ldns_rr* ldns_rr_list_rr(const ldns_rr_list *rr_list, size_t nr);
+LDNS_API ldns_rr* ldns_rr_list_rr(const ldns_rr_list *rr_list, size_t nr);
 
 /**
  * creates a new rr_list structure.
  * \return a new rr_list structure
  */
-ldns_rr_list* ldns_rr_list_new(void);
+LDNS_API ldns_rr_list* ldns_rr_list_new(void);
 
 /**
  * frees an rr_list structure.
  * \param[in] rr_list the list to free
  */
-void ldns_rr_list_free(ldns_rr_list *rr_list);
+LDNS_API void ldns_rr_list_free(ldns_rr_list *rr_list);
 
 /**
  * frees an rr_list structure and all rrs contained therein.
  * \param[in] rr_list the list to free
  */
-void ldns_rr_list_deep_free(ldns_rr_list *rr_list);
+LDNS_API void ldns_rr_list_deep_free(ldns_rr_list *rr_list);
 
 /**
  * concatenates two ldns_rr_lists together. This modifies
@@ -675,7 +682,7 @@ void ldns_rr_list_deep_free(ldns_rr_list *rr_list);
  * \param[in] right the rightside
  * \return a left with right concatenated to it
  */
-bool ldns_rr_list_cat(ldns_rr_list *left, const ldns_rr_list *right);
+LDNS_API bool ldns_rr_list_cat(ldns_rr_list *left, const ldns_rr_list *right);
 
 /**
  * concatenates two ldns_rr_lists together, but makes clones of the rr's 
@@ -684,7 +691,7 @@ bool ldns_rr_list_cat(ldns_rr_list *left, const ldns_rr_list *right);
  * \param[in] right the rightside
  * \return a new rr_list with leftside/rightside concatenated
  */
-ldns_rr_list* ldns_rr_list_cat_clone(const ldns_rr_list *left, const ldns_rr_list *right);
+LDNS_API ldns_rr_list* ldns_rr_list_cat_clone(const ldns_rr_list *left, const ldns_rr_list *right);
 
 /**
  * pushes an rr to an rrlist.
@@ -692,7 +699,7 @@ ldns_rr_list* ldns_rr_list_cat_clone(const ldns_rr_list *left, const ldns_rr_lis
  * \param[in] rr the rr to push 
  * \return false on error, otherwise true
  */
-bool ldns_rr_list_push_rr(ldns_rr_list *rr_list, const ldns_rr *rr);
+LDNS_API bool ldns_rr_list_push_rr(ldns_rr_list *rr_list, const ldns_rr *rr);
 
 /**
  * pushes an rr_list to an rrlist.
@@ -700,14 +707,14 @@ bool ldns_rr_list_push_rr(ldns_rr_list *rr_list, const ldns_rr *rr);
  * \param[in] push_list the rr_list to push 
  * \return false on error, otherwise true
  */
-bool ldns_rr_list_push_rr_list(ldns_rr_list *rr_list, const ldns_rr_list *push_list);
+LDNS_API bool ldns_rr_list_push_rr_list(ldns_rr_list *rr_list, const ldns_rr_list *push_list);
 
 /**
  * pops the last rr from an rrlist.
  * \param[in] rr_list the rr_list to pop from
  * \return NULL if nothing to pop. Otherwise the popped RR
  */
-ldns_rr* ldns_rr_list_pop_rr(ldns_rr_list *rr_list);
+LDNS_API ldns_rr* ldns_rr_list_pop_rr(ldns_rr_list *rr_list);
 
 /**
  * pops an  rr_list of size s from an rrlist.
@@ -715,7 +722,7 @@ ldns_rr* ldns_rr_list_pop_rr(ldns_rr_list *rr_list);
  * \param[in] size the number of rr's to pop 
  * \return NULL if nothing to pop. Otherwise the popped rr_list
  */
-ldns_rr_list* ldns_rr_list_pop_rr_list(ldns_rr_list *rr_list, size_t size);
+LDNS_API ldns_rr_list* ldns_rr_list_pop_rr_list(ldns_rr_list *rr_list, size_t size);
 
 /**
  * returns true if the given rr is one of the rrs in the
@@ -724,21 +731,21 @@ ldns_rr_list* ldns_rr_list_pop_rr_list(ldns_rr_list *rr_list, size_t size);
  * \param[in] rr the rr to check
  * \return true if rr_list contains rr, false otherwise
  */
-bool ldns_rr_list_contains_rr(const ldns_rr_list *rr_list, const ldns_rr *rr); 
+LDNS_API bool ldns_rr_list_contains_rr(const ldns_rr_list *rr_list, const ldns_rr *rr); 
 
 /**
  * checks if an rr_list is a rrset.
  * \param[in] rr_list the rr_list to check
  * \return true if it is an rrset otherwise false
  */
-bool ldns_is_rrset(const ldns_rr_list *rr_list);
+LDNS_API bool ldns_is_rrset(const ldns_rr_list *rr_list);
 
 /**
  * checks if an rr_list is a rrset, including checking for TTL.
  * \param[in] rr_list the rr_list to check
  * \return true if it is an rrset otherwise false
  */
-bool ldns_is_rrset_strict(const ldns_rr_list *rr_list);
+LDNS_API bool ldns_is_rrset_strict(const ldns_rr_list *rr_list);
 
 /**
  * pushes an rr to an rrset (which really are rr_list's).
@@ -746,7 +753,7 @@ bool ldns_is_rrset_strict(const ldns_rr_list *rr_list);
  * \param[in] *rr the rr to push
  * \return true if the push succeeded otherwise false
  */
-bool ldns_rr_set_push_rr(ldns_rr_list *rr_list, ldns_rr *rr);
+LDNS_API bool ldns_rr_set_push_rr(ldns_rr_list *rr_list, ldns_rr *rr);
 
 /**
  * pops the last rr from an rrset. This function is there only
@@ -755,14 +762,14 @@ bool ldns_rr_set_push_rr(ldns_rr_list *rr_list, ldns_rr *rr);
  * \return NULL if nothing to pop. Otherwise the popped RR
  *
  */
-ldns_rr* ldns_rr_set_pop_rr(ldns_rr_list *rr_list);
+LDNS_API ldns_rr* ldns_rr_set_pop_rr(ldns_rr_list *rr_list);
 
 /**
  * pops the first rrset from the list,
  * the list must be sorted, so that all rr's from each rrset
  * are next to each other
  */
-ldns_rr_list *ldns_rr_list_pop_rrset(ldns_rr_list *rr_list);
+LDNS_API ldns_rr_list *ldns_rr_list_pop_rrset(ldns_rr_list *rr_list);
 
 
 /**
@@ -770,35 +777,35 @@ ldns_rr_list *ldns_rr_list_pop_rrset(ldns_rr_list *rr_list);
  * \param[in] name a string with the name
  * \return the type which corresponds with the name
  */
-ldns_rr_type ldns_get_rr_type_by_name(const char *name);
+LDNS_API ldns_rr_type ldns_get_rr_type_by_name(const char *name);
 
 /**
  * retrieves a class by looking up its name.
  * \param[in] name string with the name
  * \return the cass which corresponds with the name
  */
-ldns_rr_class ldns_get_rr_class_by_name(const char *name);
+LDNS_API ldns_rr_class ldns_get_rr_class_by_name(const char *name);
 
 /**
  * clones a rr and all its data
  * \param[in] rr the rr to clone
  * \return the new rr or NULL on failure
  */
-ldns_rr* ldns_rr_clone(const ldns_rr *rr);
+LDNS_API ldns_rr* ldns_rr_clone(const ldns_rr *rr);
 
 /**
  * clones an rrlist.
  * \param[in] rrlist the rrlist to clone
  * \return the cloned rr list
  */
-ldns_rr_list* ldns_rr_list_clone(const ldns_rr_list *rrlist);
+LDNS_API ldns_rr_list* ldns_rr_list_clone(const ldns_rr_list *rrlist);
 
 /**
  * sorts an rr_list (canonical wire format). the sorting is done inband.
  * \param[in] unsorted the rr_list to be sorted
  * \return void
  */
-void ldns_rr_list_sort(ldns_rr_list *unsorted);
+LDNS_API void ldns_rr_list_sort(ldns_rr_list *unsorted);
 
 /**
  * compares two rrs. The TTL is not looked at.
@@ -808,7 +815,7 @@ void ldns_rr_list_sort(ldns_rr_list *unsorted);
  *         -1 if rr1 comes before rr2
  *         +1 if rr2 comes before rr1
  */
-int ldns_rr_compare(const ldns_rr *rr1, const ldns_rr *rr2);
+LDNS_API int ldns_rr_compare(const ldns_rr *rr1, const ldns_rr *rr2);
 
 /**
  * compares two rrs, up to the rdata.
@@ -818,7 +825,7 @@ int ldns_rr_compare(const ldns_rr *rr1, const ldns_rr *rr2);
  *         -1 if rr1 comes before rr2
  *         +1 if rr2 comes before rr1
  */
-int ldns_rr_compare_no_rdata(const ldns_rr *rr1, const ldns_rr *rr2);
+LDNS_API int ldns_rr_compare_no_rdata(const ldns_rr *rr1, const ldns_rr *rr2);
 
 /**
  * compares the wireformat of two rrs, contained in the given buffers.
@@ -828,7 +835,7 @@ int ldns_rr_compare_no_rdata(const ldns_rr *rr1, const ldns_rr *rr2);
  *         -1 if rr1_buf comes before rr2_buf
  *         +1 if rr2_buf comes before rr1_buf
  */
-int ldns_rr_compare_wire(const ldns_buffer *rr1_buf, const ldns_buffer *rr2_buf);
+LDNS_API int ldns_rr_compare_wire(const ldns_buffer *rr1_buf, const ldns_buffer *rr2_buf);
 
 /**
  * returns true of the given rr's are equal.
@@ -838,7 +845,7 @@ int ldns_rr_compare_wire(const ldns_buffer *rr1_buf, const ldns_buffer *rr2_buf)
  * \param[in] rr2 the second rr
  * \return true if equal otherwise false
  */
-bool ldns_rr_compare_ds(const ldns_rr *rr1, const ldns_rr *rr2);
+LDNS_API bool ldns_rr_compare_ds(const ldns_rr *rr1, const ldns_rr *rr2);
 
 /**
  * compares two rr lists.
@@ -848,35 +855,35 @@ bool ldns_rr_compare_ds(const ldns_rr *rr1, const ldns_rr *rr2);
  *         -1 if rrl1 comes before rrl2
  *         +1 if rrl2 comes before rrl1
  */
-int ldns_rr_list_compare(const ldns_rr_list *rrl1, const ldns_rr_list *rrl2);
+LDNS_API int ldns_rr_list_compare(const ldns_rr_list *rrl1, const ldns_rr_list *rrl2);
 
 /** 
  * calculates the uncompressed size of an RR.
  * \param[in] r the rr to operate on
  * \return size of the rr
  */
-size_t ldns_rr_uncompressed_size(const ldns_rr *r);
+LDNS_API size_t ldns_rr_uncompressed_size(const ldns_rr *r);
 
 /** 
  * converts each dname in a rr to its canonical form.
  * \param[in] rr the rr to work on
  * \return void
  */
-void ldns_rr2canonical(ldns_rr *rr);
+LDNS_API void ldns_rr2canonical(ldns_rr *rr);
 
 /** 
  * converts each dname in each rr in a rr_list to its canonical form.
  * \param[in] rr_list the rr_list to work on
  * \return void
  */
-void ldns_rr_list2canonical(const ldns_rr_list *rr_list);
+LDNS_API void ldns_rr_list2canonical(const ldns_rr_list *rr_list);
 
 /** 
  * counts the number of labels of the ownername.
  * \param[in] rr count the labels of this rr
  * \return the number of labels
  */
-uint8_t ldns_rr_label_count(const ldns_rr *rr);
+LDNS_API uint8_t ldns_rr_label_count(const ldns_rr *rr);
 
 /**
  * returns the resource record descriptor for the given rr type.
@@ -884,7 +891,7 @@ uint8_t ldns_rr_label_count(const ldns_rr *rr);
  * \param[in] type the type value of the rr type
  *\return the ldns_rr_descriptor for this type
  */
-const ldns_rr_descriptor *ldns_rr_descript(uint16_t type);
+LDNS_API const ldns_rr_descriptor *ldns_rr_descript(uint16_t type);
 
 /**
  * returns the minimum number of rdata fields of the rr type this descriptor describes.
@@ -892,7 +899,7 @@ const ldns_rr_descriptor *ldns_rr_descript(uint16_t type);
  * \param[in]  descriptor for an rr type
  * \return the minimum number of rdata fields
  */
-size_t ldns_minimum_rdata_fields(const ldns_rr_descriptor *descriptor);
+LDNS_API size_t ldns_minimum_rdata_fields(const ldns_rr_descriptor *descriptor);
 
 /**
  * returns the maximum number of rdata fields of the rr type this descriptor describes.
@@ -900,18 +907,18 @@ size_t ldns_minimum_rdata_fields(const ldns_rr_descriptor *descriptor);
  * \param[in]  descriptor for an rr type
  * \return the maximum number of rdata fields
  */
-size_t ldns_maximum_rdata_fields(const ldns_rr_descriptor *descriptor);
+LDNS_API size_t ldns_maximum_rdata_fields(const ldns_rr_descriptor *descriptor);
 
 
 /**
  * An alias for ldns_minimum_rdata_fields. Use that function instead.
  */
-size_t ldns_rr_descriptor_minimum(const ldns_rr_descriptor *descriptor);
+LDNS_API size_t ldns_rr_descriptor_minimum(const ldns_rr_descriptor *descriptor);
 
 /**
  * An alias for ldns_maxumym_rdata_fields. Use that function instead.
  */
-size_t ldns_rr_descriptor_maximum(const ldns_rr_descriptor *descriptor);
+LDNS_API size_t ldns_rr_descriptor_maximum(const ldns_rr_descriptor *descriptor);
 
 /**
  * returns the rdf type for the given rdata field number of the rr type for the given descriptor.
@@ -920,7 +927,7 @@ size_t ldns_rr_descriptor_maximum(const ldns_rr_descriptor *descriptor);
  * \param[in] field the field number
  * \return the rdf type for the field
  */
-ldns_rdf_type ldns_rr_descriptor_field_type(const ldns_rr_descriptor *descriptor, size_t field);
+LDNS_API ldns_rdf_type ldns_rr_descriptor_field_type(const ldns_rr_descriptor *descriptor, size_t field);
 
 /**
  * Return the rr_list which matches the rdf at position field. Think
@@ -933,7 +940,7 @@ ldns_rdf_type ldns_rr_descriptor_field_type(const ldns_rr_descriptor *descriptor
  * \return a new rr list with only the RRs that match 
  *
  */
-ldns_rr_list *ldns_rr_list_subtype_by_rdf(const ldns_rr_list *l, const ldns_rdf *r, size_t pos);
+LDNS_API ldns_rr_list *ldns_rr_list_subtype_by_rdf(const ldns_rr_list *l, const ldns_rdf *r, size_t pos);
 
 /**
  * convert an rdf of type LDNS_RDF_TYPE_TYPE to an actual
@@ -943,7 +950,7 @@ ldns_rr_list *ldns_rr_list_subtype_by_rdf(const ldns_rr_list *l, const ldns_rdf 
  * \return a ldns_rr_type with equivalent LDNS_RR_TYPE
  *
  */
-ldns_rr_type    ldns_rdf2rr_type(const ldns_rdf *rd);
+LDNS_API ldns_rr_type    ldns_rdf2rr_type(const ldns_rdf *rd);
 
 /**
  * Returns the type of the first element of the RR
@@ -952,7 +959,7 @@ ldns_rr_type    ldns_rdf2rr_type(const ldns_rdf *rd);
  * \param[in] rr_list The rr list
  * \return rr_type of the first element, or 0 if the list is empty
  */
-ldns_rr_type
+LDNS_API ldns_rr_type
 ldns_rr_list_type(const ldns_rr_list *rr_list);
 
 /**
@@ -962,7 +969,7 @@ ldns_rr_list_type(const ldns_rr_list *rr_list);
  * \param[in] rr_list The rr list
  * \return dname of the first element, or NULL if the list is empty
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_rr_list_owner(const ldns_rr_list *rr_list);
 
 #ifdef __cplusplus

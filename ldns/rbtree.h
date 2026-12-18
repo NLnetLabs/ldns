@@ -43,6 +43,8 @@
 #ifndef LDNS_RBTREE_H_
 #define	LDNS_RBTREE_H_
 
+#include <ldns/common.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -75,7 +77,7 @@ struct ldns_rbnode_t {
 /** The nullpointer, points to empty node */
 #define	LDNS_RBTREE_NULL &ldns_rbtree_null_node
 /** the global empty node */
-extern	ldns_rbnode_t	ldns_rbtree_null_node;
+extern LDNS_API ldns_rbnode_t	ldns_rbtree_null_node;
 
 /** An entire red black tree */
 typedef struct ldns_rbtree_t ldns_rbtree_t;
@@ -99,20 +101,20 @@ struct ldns_rbtree_t {
  * @param cmpf: compare function (like strcmp) takes pointers to two keys.
  * @return: new tree, empty.
  */
-ldns_rbtree_t *ldns_rbtree_create(int (*cmpf)(const void *, const void *));
+LDNS_API ldns_rbtree_t *ldns_rbtree_create(int (*cmpf)(const void *, const void *));
 
 /**
  * Free the complete tree (but not its keys)
  * @param rbtree The tree to free
  */
-void ldns_rbtree_free(ldns_rbtree_t *rbtree);
+LDNS_API void ldns_rbtree_free(ldns_rbtree_t *rbtree);
 
 /**
  * Init a new tree (malloced by caller) with given key compare function.
  * @param rbtree: uninitialised memory for new tree, returned empty.
  * @param cmpf: compare function (like strcmp) takes pointers to two keys.
  */
-void ldns_rbtree_init(ldns_rbtree_t *rbtree, int (*cmpf)(const void *, const void *));
+LDNS_API void ldns_rbtree_init(ldns_rbtree_t *rbtree, int (*cmpf)(const void *, const void *));
 
 /**
  * Insert data into the tree.
@@ -120,7 +122,7 @@ void ldns_rbtree_init(ldns_rbtree_t *rbtree, int (*cmpf)(const void *, const voi
  * @param data: element to insert.
  * @return: data ptr or NULL if key already present.
  */
-ldns_rbnode_t *ldns_rbtree_insert(ldns_rbtree_t *rbtree, ldns_rbnode_t *data);
+LDNS_API ldns_rbnode_t *ldns_rbtree_insert(ldns_rbtree_t *rbtree, ldns_rbnode_t *data);
 
 /**
  * Insert data into the tree (reversed arguments, for use as callback)
@@ -128,7 +130,7 @@ ldns_rbnode_t *ldns_rbtree_insert(ldns_rbtree_t *rbtree, ldns_rbnode_t *data);
  * \param[out] rbtree tree to insert in to
  * \return data ptr or NULL if key is already present
  */
-void ldns_rbtree_insert_vref(ldns_rbnode_t *data, void *rbtree);
+LDNS_API void ldns_rbtree_insert_vref(ldns_rbnode_t *data, void *rbtree);
 
 /**
  * Delete element from tree.
@@ -137,7 +139,7 @@ void ldns_rbtree_insert_vref(ldns_rbnode_t *data, void *rbtree);
  * @return: node that is now unlinked from the tree. User to delete it.
  * returns 0 if node not present
  */
-ldns_rbnode_t *ldns_rbtree_delete(ldns_rbtree_t *rbtree, const void *key);
+LDNS_API ldns_rbnode_t *ldns_rbtree_delete(ldns_rbtree_t *rbtree, const void *key);
 
 /**
  * Find key in tree. Returns NULL if not found.
@@ -145,7 +147,7 @@ ldns_rbnode_t *ldns_rbtree_delete(ldns_rbtree_t *rbtree, const void *key);
  * @param key: key that must match.
  * @return: node that fits or NULL.
  */
-ldns_rbnode_t *ldns_rbtree_search(ldns_rbtree_t *rbtree, const void *key);
+LDNS_API ldns_rbnode_t *ldns_rbtree_search(ldns_rbtree_t *rbtree, const void *key);
 
 /**
  * Find, but match does not have to be exact.
@@ -156,7 +158,7 @@ ldns_rbnode_t *ldns_rbtree_search(ldns_rbtree_t *rbtree, const void *key);
  * @return: true if exact match in result. Else result points to <= element,
  * or NULL if key is smaller than the smallest key.
  */
-int ldns_rbtree_find_less_equal(ldns_rbtree_t *rbtree, const void *key,
+LDNS_API int ldns_rbtree_find_less_equal(ldns_rbtree_t *rbtree, const void *key,
 	ldns_rbnode_t **result);
 
 /**
@@ -164,41 +166,41 @@ int ldns_rbtree_find_less_equal(ldns_rbtree_t *rbtree, const void *key,
  * @param rbtree: tree
  * @return: smallest element or NULL if tree empty.
  */
-ldns_rbnode_t *ldns_rbtree_first(const ldns_rbtree_t *rbtree);
+LDNS_API ldns_rbnode_t *ldns_rbtree_first(const ldns_rbtree_t *rbtree);
 
 /**
  * Returns last (largest) node in the tree
  * @param rbtree: tree
  * @return: largest element or NULL if tree empty.
  */
-ldns_rbnode_t *ldns_rbtree_last(const ldns_rbtree_t *rbtree);
+LDNS_API ldns_rbnode_t *ldns_rbtree_last(const ldns_rbtree_t *rbtree);
 
 /**
  * Returns next larger node in the tree
  * @param rbtree: tree
  * @return: next larger element or NULL if no larger in tree.
  */
-ldns_rbnode_t *ldns_rbtree_next(ldns_rbnode_t *rbtree);
+LDNS_API ldns_rbnode_t *ldns_rbtree_next(ldns_rbnode_t *rbtree);
 
 /**
  * Returns previous smaller node in the tree
  * @param rbtree: tree
  * @return: previous smaller element or NULL if no previous in tree.
  */
-ldns_rbnode_t *ldns_rbtree_previous(ldns_rbnode_t *rbtree);
+LDNS_API ldns_rbnode_t *ldns_rbtree_previous(ldns_rbnode_t *rbtree);
 
 /**
  * split off 'elements' number of elements from the start
  * of the name tree and return a new tree containing those
  * elements
  */
-ldns_rbtree_t *ldns_rbtree_split(ldns_rbtree_t *tree, size_t elements);
+LDNS_API ldns_rbtree_t *ldns_rbtree_split(ldns_rbtree_t *tree, size_t elements);
 
 /**
  * add all node from the second tree to the first (removing them from the
  * second), and fix up nsec(3)s if present
  */
-void ldns_rbtree_join(ldns_rbtree_t *tree1, ldns_rbtree_t *tree2);
+LDNS_API void ldns_rbtree_join(ldns_rbtree_t *tree1, ldns_rbtree_t *tree2);
 
 /**
  * Call with node=variable of struct* with rbnode_t as first element.
@@ -220,7 +222,7 @@ void ldns_rbtree_join(ldns_rbtree_t *tree1, ldns_rbtree_t *tree2);
  * 	The function must not alter the rbtree.
  * @param arg: user argument.
  */
-void ldns_traverse_postorder(ldns_rbtree_t* tree,
+LDNS_API void ldns_traverse_postorder(ldns_rbtree_t* tree,
 	void (*func)(ldns_rbnode_t*, void*), void* arg);
 
 #ifdef __cplusplus

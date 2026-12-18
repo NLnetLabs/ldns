@@ -151,7 +151,7 @@ enum ldns_enum_status {
 };
 typedef enum ldns_enum_status ldns_status;
 
-extern ldns_lookup_table ldns_error_str[];
+extern LDNS_API ldns_lookup_table ldns_error_str[];
 
 /**
  * look up a descriptive text by each error. This function
@@ -159,7 +159,7 @@ extern ldns_lookup_table ldns_error_str[];
  * \param[in] err ldns_status number
  * \return the string for that error
  */
-const char *ldns_get_errorstr_by_id(ldns_status err);
+LDNS_API const char *ldns_get_errorstr_by_id(ldns_status err);
 
 #ifdef __cplusplus
 }

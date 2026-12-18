@@ -138,7 +138,11 @@ ldns_dane_cert2rdf(ldns_rdf** rdf, X509* cert,
 	unsigned char* buf = NULL;
 	size_t len;
 
+#if OPENSSL_VERSION_NUMBER >= 0x40000000L
+	const X509_PUBKEY* xpubkey;
+#else
 	X509_PUBKEY* xpubkey;
+#endif
 	EVP_PKEY* epubkey;
 
 	unsigned char* digest;

@@ -21,10 +21,10 @@ typedef struct {
         unsigned char   buffer[LDNS_SHA1_BLOCK_LENGTH];
 } ldns_sha1_ctx;
   
-void ldns_sha1_init(ldns_sha1_ctx * context);
-void ldns_sha1_transform(uint32_t state[5], const unsigned char buffer[LDNS_SHA1_BLOCK_LENGTH]);
-void ldns_sha1_update(ldns_sha1_ctx *context, const unsigned char *data, unsigned int len);
-void ldns_sha1_final(unsigned char digest[LDNS_SHA1_DIGEST_LENGTH], ldns_sha1_ctx *context);
+LDNS_API void ldns_sha1_init(ldns_sha1_ctx * context);
+LDNS_API void ldns_sha1_transform(uint32_t state[5], const unsigned char buffer[LDNS_SHA1_BLOCK_LENGTH]);
+LDNS_API void ldns_sha1_update(ldns_sha1_ctx *context, const unsigned char *data, unsigned int len);
+LDNS_API void ldns_sha1_final(unsigned char digest[LDNS_SHA1_DIGEST_LENGTH], ldns_sha1_ctx *context);
 
 /**
  * Convenience function to digest a fixed block of data at once.
@@ -36,7 +36,7 @@ void ldns_sha1_final(unsigned char digest[LDNS_SHA1_DIGEST_LENGTH], ldns_sha1_ct
  *             available
  * \return the SHA1 digest of the given data
  */
-unsigned char *ldns_sha1(const unsigned char *data, unsigned int data_len, unsigned char *digest);
+LDNS_API unsigned char *ldns_sha1(const unsigned char *data, unsigned int data_len, unsigned char *digest);
 
 #ifdef __cplusplus
 }

@@ -94,7 +94,7 @@ ldns_buffer_invariant(const ldns_buffer *buffer)
  * \param[in] capacity the size (in bytes) to allocate for the buffer
  * \return the created buffer
  */
-ldns_buffer *ldns_buffer_new(size_t capacity);
+LDNS_API ldns_buffer *ldns_buffer_new(size_t capacity);
 
 /**
  * creates a buffer with the specified data.  The data IS copied
@@ -105,7 +105,7 @@ ldns_buffer *ldns_buffer_new(size_t capacity);
  * \param[in] data the data to encapsulate in the buffer
  * \param[in] size the size of the data
  */
-void ldns_buffer_new_frm_data(ldns_buffer *buffer, const void *data, size_t size);
+LDNS_API void ldns_buffer_new_frm_data(ldns_buffer *buffer, const void *data, size_t size);
 
 /**
  * clears the buffer and make it ready for writing.  The buffer's limit
@@ -233,7 +233,7 @@ ldns_buffer_capacity(const ldns_buffer *buffer)
  * \param[in] capacity the capacity to use
  * \return whether this failed or succeeded
  */
-bool ldns_buffer_set_capacity(ldns_buffer *buffer, size_t capacity);
+LDNS_API bool ldns_buffer_set_capacity(ldns_buffer *buffer, size_t capacity);
 
 /**
  * ensures BUFFER can contain at least AMOUNT more bytes.  The buffer's
@@ -245,7 +245,7 @@ bool ldns_buffer_set_capacity(ldns_buffer *buffer, size_t capacity);
  * \param[in] amount amount to use
  * \return whether this failed or succeeded
  */
-bool ldns_buffer_reserve(ldns_buffer *buffer, size_t amount);
+LDNS_API bool ldns_buffer_reserve(ldns_buffer *buffer, size_t amount);
 
 /**
  * returns a pointer to the data at the indicated position.
@@ -642,7 +642,7 @@ ldns_buffer_status_ok(const ldns_buffer *buffer)
  * Returns the number of characters written (not including the
  * terminating '\\0') or -1 on failure.
  */
-int ldns_buffer_printf(ldns_buffer *buffer, const char *format, ...);
+LDNS_API int ldns_buffer_printf(ldns_buffer *buffer, const char *format, ...);
 /*	ATTR_FORMAT(printf, 2, 3);*/
 
 /**
@@ -650,7 +650,7 @@ int ldns_buffer_printf(ldns_buffer *buffer, const char *format, ...);
  * \param[in] *buffer the buffer to be freed
  * \return void
  */
-void ldns_buffer_free(ldns_buffer *buffer);
+LDNS_API void ldns_buffer_free(ldns_buffer *buffer);
 
 /**
  * Makes the buffer fixed and returns a pointer to the data.  The
@@ -658,7 +658,7 @@ void ldns_buffer_free(ldns_buffer *buffer);
  * \param[in] *buffer the buffer to be exported
  * \return void
  */
-void *ldns_buffer_export(ldns_buffer *buffer);
+LDNS_API void *ldns_buffer_export(ldns_buffer *buffer);
 
 /**
  * Copy contents of the from buffer to the result buffer and then flips 
@@ -667,7 +667,7 @@ void *ldns_buffer_export(ldns_buffer *buffer);
  * \param[out] *result resulting buffer which is copied to.
  * \param[in] *from what to copy to result.
  */
-void ldns_buffer_copy(ldns_buffer* result, const ldns_buffer* from);
+LDNS_API void ldns_buffer_copy(ldns_buffer* result, const ldns_buffer* from);
 
 #ifdef __cplusplus
 }

@@ -128,21 +128,21 @@ typedef struct ldns_struct_edns_option_list ldns_edns_option_list;
  * \param[in] *edns the EDNS struct to read from
  * \return uint16_t with the size
  */
-size_t ldns_edns_get_size(const ldns_edns_option *edns);
+LDNS_API size_t ldns_edns_get_size(const ldns_edns_option *edns);
 
 /**
  * returns the option code of the EDNS data.
  * \param[in] *edns the EDNS struct to read from
  * \return uint16_t with the size
  */
-ldns_edns_option_code ldns_edns_get_code(const ldns_edns_option *edns);
+LDNS_API ldns_edns_option_code ldns_edns_get_code(const ldns_edns_option *edns);
 
 /**
  * returns the EDNS option data.
  * \param[in] *edns the EDNS option to read from
  * \return uint8_t* pointer to the EDNS option's data
  */
-uint8_t *ldns_edns_get_data(const ldns_edns_option *edns);
+LDNS_API uint8_t *ldns_edns_get_data(const ldns_edns_option *edns);
 
 /**
  * extract the RFC 8914 extended error code value.
@@ -150,7 +150,7 @@ uint8_t *ldns_edns_get_data(const ldns_edns_option *edns);
  * \param[inout] *ede_code pointer to an uint16_t in which to store the extended error code
  * \return LDNS_STATUS_OK or an ldns_status message with the error (LDNS_STATUS_NOT_EDE or LDNS_STATUS_EDE_OPTION_MALFORMED)
  */
-ldns_status ldns_edns_ede_get_code(const ldns_edns_option *edns, uint16_t *ede_code);
+LDNS_API ldns_status ldns_edns_ede_get_code(const ldns_edns_option *edns, uint16_t *ede_code);
 
 /**
  * extract the optional RFC 8914 extended error code text.
@@ -158,14 +158,14 @@ ldns_status ldns_edns_ede_get_code(const ldns_edns_option *edns, uint16_t *ede_c
  * \param[inout] **ede_text pointer to a char* in which to store the extended error text; allocated buffer must be freed by the caller, assigns NULL if no text was provided in the EDNS option
  * \return LDNS_STATUS_OK or an ldns_status message with the error (LDNS_STATUS_NOT_EDE or LDNS_STATUS_EDE_OPTION_MALFORMED)
  */
-ldns_status ldns_edns_ede_get_text(const ldns_edns_option* edns, char **ede_text);
+LDNS_API ldns_status ldns_edns_ede_get_text(const ldns_edns_option* edns, char **ede_text);
 
 /**
  * serialise the EDNS option into wireformat.
  * \param[in] *edns the EDNS option to read from
  * \return ldns_buffer* the buffer containing the data
  */
-ldns_buffer *ldns_edns_get_wireformat_buffer(const ldns_edns_option *edns);
+LDNS_API ldns_buffer *ldns_edns_get_wireformat_buffer(const ldns_edns_option *edns);
 
 /* Constructors and destructors*/
 
@@ -177,7 +177,7 @@ ldns_buffer *ldns_edns_get_wireformat_buffer(const ldns_edns_option *edns);
  * \param[in] data pointer to the buffer to be assigned
  * \return the new EDNS structure or NULL on failure
  */
-ldns_edns_option *ldns_edns_new(ldns_edns_option_code code, size_t size, void *data);
+LDNS_API ldns_edns_option *ldns_edns_new(ldns_edns_option_code code, size_t size, void *data);
 
 /**
  * allocates a new EDNS structure and fills it. This function *DOES* copy
@@ -187,42 +187,42 @@ ldns_edns_option *ldns_edns_new(ldns_edns_option_code code, size_t size, void *d
  * \param[in] data pointer to the buffer to be assigned
  * \return the new EDNS structure or NULL on failure
  */
-ldns_edns_option *ldns_edns_new_from_data(ldns_edns_option_code code, size_t size, const void *data);
+LDNS_API ldns_edns_option *ldns_edns_new_from_data(ldns_edns_option_code code, size_t size, const void *data);
 
 /**
  * clone an EDNS option
  * \param[in] edns the EDNS option
  * \return the new EDNS structure
  */
-ldns_edns_option *ldns_edns_clone(ldns_edns_option *edns);
+LDNS_API ldns_edns_option *ldns_edns_clone(ldns_edns_option *edns);
 
 /**
  * free the EDNS option. Use deep_free if the _data member is allocated.
  * \param[in] edns the EDNS option to free
  */
-void ldns_edns_deep_free(ldns_edns_option *edns);
-void ldns_edns_free(ldns_edns_option *edns);
+LDNS_API void ldns_edns_deep_free(ldns_edns_option *edns);
+LDNS_API void ldns_edns_free(ldns_edns_option *edns);
 
 /**
  * allocates space for a new list of EDNS options
  * \return the new EDNS option list or NULL on failure
  */
-ldns_edns_option_list* ldns_edns_option_list_new(void);
+LDNS_API ldns_edns_option_list* ldns_edns_option_list_new(void);
 
 /**
  * clone the EDNS options list and it's contents
  * \param[in] options_list  the EDNS options_list to read from
  * \return the new EDNS option list
  */
-ldns_edns_option_list *ldns_edns_option_list_clone(ldns_edns_option_list *options_list);
+LDNS_API ldns_edns_option_list *ldns_edns_option_list_clone(ldns_edns_option_list *options_list);
 
 /**
  * free the EDNS option list. Use deep_free to free the options options
  * in the list as well.
  * \param[in] options_list the EDNS option to free
  */
-void ldns_edns_option_list_free(ldns_edns_option_list *options_list);
-void ldns_edns_option_list_deep_free(ldns_edns_option_list *options_list);
+LDNS_API void ldns_edns_option_list_free(ldns_edns_option_list *options_list);
+LDNS_API void ldns_edns_option_list_deep_free(ldns_edns_option_list *options_list);
 
 /* edns_option_list functions */
 
@@ -231,7 +231,7 @@ void ldns_edns_option_list_deep_free(ldns_edns_option_list *options_list);
  * \param[in] options_list  the EDNS options_list to read from
  * \return the number of EDNS options
  */
-size_t ldns_edns_option_list_get_count(const ldns_edns_option_list *options_list);
+LDNS_API size_t ldns_edns_option_list_get_count(const ldns_edns_option_list *options_list);
 
 /**
  * returns the EDNS option as the specified index in the list of EDNS options.
@@ -239,7 +239,7 @@ size_t ldns_edns_option_list_get_count(const ldns_edns_option_list *options_list
  * \param[in] index         the location of the EDNS option to get in the list
  * \return the EDNS option located at the index or NULL on failure
  */
-ldns_edns_option* ldns_edns_option_list_get_option(const ldns_edns_option_list *options_list,
+LDNS_API ldns_edns_option* ldns_edns_option_list_get_option(const ldns_edns_option_list *options_list,
 	size_t index);
 
 
@@ -248,7 +248,7 @@ ldns_edns_option* ldns_edns_option_list_get_option(const ldns_edns_option_list *
  * \param[in] options_list  the EDNS options_list to read from
  * \return the total size of the options combined
  */
-size_t ldns_edns_option_list_get_options_size(const ldns_edns_option_list *options_list);
+LDNS_API size_t ldns_edns_option_list_get_options_size(const ldns_edns_option_list *options_list);
 
 /**
  * adds an EDNS option to the list of options at the specified index. Also
@@ -258,7 +258,7 @@ size_t ldns_edns_option_list_get_options_size(const ldns_edns_option_list *optio
  * \param[in] index         the index in the list where to set the option
  * \return the EDNS option previously located at the index
  */
-ldns_edns_option *ldns_edns_option_list_set_option(ldns_edns_option_list *options_list,
+LDNS_API ldns_edns_option *ldns_edns_option_list_set_option(ldns_edns_option_list *options_list,
 	ldns_edns_option *option, size_t index);
 
 /**
@@ -267,7 +267,7 @@ ldns_edns_option *ldns_edns_option_list_set_option(ldns_edns_option_list *option
  * \param[in] option        the (non-NULL) EDNS option to add to the list
  * \return true on success and false of failure
  */
-bool ldns_edns_option_list_push(ldns_edns_option_list *options_list,
+LDNS_API bool ldns_edns_option_list_push(ldns_edns_option_list *options_list,
 	ldns_edns_option *option);
 
 /**
@@ -275,14 +275,14 @@ bool ldns_edns_option_list_push(ldns_edns_option_list *options_list,
  * \param[in] options_list  the EDNS options_list to add to
  * \return the EDNS option at the end of the list, or NULL on failure
  */
-ldns_edns_option* ldns_edns_option_list_pop(ldns_edns_option_list *options_list);
+LDNS_API ldns_edns_option* ldns_edns_option_list_pop(ldns_edns_option_list *options_list);
 
 /**
  * serializes all the EDNS options into a single wireformat buffer
  * \param[in] option_list  the EDNS options_list to combine into one wireformat
  * \return the filled buffer or NULL on failure
  */
-ldns_buffer *ldns_edns_option_list2wireformat_buffer(const ldns_edns_option_list *option_list);
+LDNS_API ldns_buffer *ldns_edns_option_list2wireformat_buffer(const ldns_edns_option_list *option_list);
 
 #ifdef __cplusplus
 }

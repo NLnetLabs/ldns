@@ -59,7 +59,7 @@ extern "C" {
  * \returns Pointer to the first RRsig ldns_rr found, or NULL if it is
  * not present
  */
-ldns_rr *ldns_dnssec_get_rrsig_for_name_and_type(const ldns_rdf *name,
+LDNS_API ldns_rr *ldns_dnssec_get_rrsig_for_name_and_type(const ldns_rdf *name,
 									    const ldns_rr_type type,
 									    const ldns_rr_list *rrs);
 
@@ -72,7 +72,7 @@ ldns_rr *ldns_dnssec_get_rrsig_for_name_and_type(const ldns_rdf *name,
  * \return The DNSKEY that corresponds to the given RRSIG, or NULL if it was
  *         not found.
  */
-ldns_rr *ldns_dnssec_get_dnskey_for_rrsig(const ldns_rr *rrsig, const ldns_rr_list *rrs);
+LDNS_API ldns_rr *ldns_dnssec_get_dnskey_for_rrsig(const ldns_rr *rrsig, const ldns_rr_list *rrs);
 
 /**
  * Returns the rdata field that contains the bitmap of the covered types of
@@ -81,7 +81,7 @@ ldns_rr *ldns_dnssec_get_dnskey_for_rrsig(const ldns_rr *rrsig, const ldns_rr_li
  * \param[in] nsec The nsec to get the covered type bitmap of
  * \return An ldns_rdf containing the bitmap, or NULL on error
  */
-ldns_rdf *ldns_nsec_get_bitmap(const ldns_rr *nsec);
+LDNS_API ldns_rdf *ldns_nsec_get_bitmap(const ldns_rr *nsec);
 
 
 #define LDNS_NSEC3_MAX_ITERATIONS 65535
@@ -89,7 +89,7 @@ ldns_rdf *ldns_nsec_get_bitmap(const ldns_rr *nsec);
 /**
  * Returns the dname of the closest (provable) encloser
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_dnssec_nsec3_closest_encloser(const ldns_rdf *qname,
 							ldns_rr_type qtype,
 							const ldns_rr_list *nsec3s);
@@ -97,19 +97,19 @@ ldns_dnssec_nsec3_closest_encloser(const ldns_rdf *qname,
 /**
  * Checks whether the packet contains rrsigs
  */
-bool
+LDNS_API bool
 ldns_dnssec_pkt_has_rrsigs(const ldns_pkt *pkt);
 
 /**
  * Returns a ldns_rr_list containing the signatures covering the given name
  * and type
  */
-ldns_rr_list *ldns_dnssec_pkt_get_rrsigs_for_name_and_type(const ldns_pkt *pkt, const ldns_rdf *name, ldns_rr_type type);
+LDNS_API ldns_rr_list *ldns_dnssec_pkt_get_rrsigs_for_name_and_type(const ldns_pkt *pkt, const ldns_rdf *name, ldns_rr_type type);
 
 /**
  * Returns a ldns_rr_list containing the signatures covering the given type
  */
-ldns_rr_list *ldns_dnssec_pkt_get_rrsigs_for_type(const ldns_pkt *pkt, ldns_rr_type type);
+LDNS_API ldns_rr_list *ldns_dnssec_pkt_get_rrsigs_for_type(const ldns_pkt *pkt, ldns_rr_type type);
 
 /** 
  * calculates a keytag of a key for use in DNSSEC.
@@ -117,7 +117,7 @@ ldns_rr_list *ldns_dnssec_pkt_get_rrsigs_for_type(const ldns_pkt *pkt, ldns_rr_t
  * \param[in] key the key as an RR to use for the calc.
  * \return the keytag
  */
-uint16_t ldns_calc_keytag(const ldns_rr *key);
+LDNS_API uint16_t ldns_calc_keytag(const ldns_rr *key);
 
 /**
  * Calculates keytag of DNSSEC key, operates on wireformat rdata.
@@ -125,7 +125,7 @@ uint16_t ldns_calc_keytag(const ldns_rr *key);
  * \param[in] keysize length of key data.
  * \return the keytag
  */
-uint16_t ldns_calc_keytag_raw(const uint8_t* key, size_t keysize);
+LDNS_API uint16_t ldns_calc_keytag_raw(const uint8_t* key, size_t keysize);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -134,14 +134,14 @@ uint16_t ldns_calc_keytag_raw(const uint8_t* key, size_t keysize);
  * \param[in] key the key to convert
  * \return a DSA * structure with the key material
  */
-DSA *ldns_key_buf2dsa(const ldns_buffer *key);
+LDNS_API DSA *ldns_key_buf2dsa(const ldns_buffer *key);
 /**
  * Like ldns_key_buf2dsa, but uses raw buffer.
  * \param[in] key the uncompressed wireformat of the key.
  * \param[in] len length of key data
  * \return a DSA * structure with the key material
  */
-DSA *ldns_key_buf2dsa_raw(const unsigned char* key, size_t len);
+LDNS_API DSA *ldns_key_buf2dsa_raw(const unsigned char* key, size_t len);
 
 /**
  * Utility function to calculate hash using generic EVP_MD pointer.
@@ -151,7 +151,7 @@ DSA *ldns_key_buf2dsa_raw(const unsigned char* key, size_t len);
  * \param[in] md the message digest to use.
  * \return true if worked, false on failure.
  */
-int ldns_digest_evp(const unsigned char* data, unsigned int len, 
+LDNS_API int ldns_digest_evp(const unsigned char* data, unsigned int len, 
 	unsigned char* dest, const EVP_MD* md);
 
 /**
@@ -161,7 +161,7 @@ int ldns_digest_evp(const unsigned char* data, unsigned int len,
  * \param[in] keylen length of the key data
  * \return the key or NULL on error.
  */
-EVP_PKEY* ldns_gost2pkey_raw(const unsigned char* key, size_t keylen);
+LDNS_API EVP_PKEY* ldns_gost2pkey_raw(const unsigned char* key, size_t keylen);
 
 /**
  * Converts a holding buffer with key material to EVP PKEY in openssl.
@@ -171,7 +171,7 @@ EVP_PKEY* ldns_gost2pkey_raw(const unsigned char* key, size_t keylen);
  * \param[in] algo precise algorithm to initialize ECC group values.
  * \return the key or NULL on error.
  */
-EVP_PKEY* ldns_ecdsa2pkey_raw(const unsigned char* key, size_t keylen, uint8_t algo);
+LDNS_API EVP_PKEY* ldns_ecdsa2pkey_raw(const unsigned char* key, size_t keylen, uint8_t algo);
 
 /**
  * Converts a holding buffer with key material to EVP PKEY in openssl.
@@ -180,7 +180,7 @@ EVP_PKEY* ldns_ecdsa2pkey_raw(const unsigned char* key, size_t keylen, uint8_t a
  * \param[in] keylen length of the key data
  * \return the key or NULL on error.
  */
-EVP_PKEY* ldns_ed255192pkey_raw(const unsigned char* key, size_t keylen);
+LDNS_API EVP_PKEY* ldns_ed255192pkey_raw(const unsigned char* key, size_t keylen);
 
 /**
  * Converts a holding buffer with key material to EVP PKEY in openssl.
@@ -189,7 +189,7 @@ EVP_PKEY* ldns_ed255192pkey_raw(const unsigned char* key, size_t keylen);
  * \param[in] keylen length of the key data
  * \return the key or NULL on error.
  */
-EVP_PKEY* ldns_ed4482pkey_raw(const unsigned char* key, size_t keylen);
+LDNS_API EVP_PKEY* ldns_ed4482pkey_raw(const unsigned char* key, size_t keylen);
 
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
@@ -200,7 +200,7 @@ EVP_PKEY* ldns_ed4482pkey_raw(const unsigned char* key, size_t keylen);
  * \param[in] key the key to convert
  * \return a RSA * structure with the key material
  */
-RSA *ldns_key_buf2rsa(const ldns_buffer *key);
+LDNS_API RSA *ldns_key_buf2rsa(const ldns_buffer *key);
 
 /**
  * Like ldns_key_buf2rsa, but uses raw buffer.
@@ -208,7 +208,7 @@ RSA *ldns_key_buf2rsa(const ldns_buffer *key);
  * \param[in] len length of key data
  * \return a RSA * structure with the key material
  */
-RSA *ldns_key_buf2rsa_raw(const unsigned char* key, size_t len);
+LDNS_API RSA *ldns_key_buf2rsa_raw(const unsigned char* key, size_t len);
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
 /** 
@@ -219,12 +219,12 @@ RSA *ldns_key_buf2rsa_raw(const unsigned char* key, size_t len);
  *
  * \return ldns_rr* a new rr pointer to a DS
  */
-ldns_rr *ldns_key_rr2ds(const ldns_rr *key, ldns_hash h);
+LDNS_API ldns_rr *ldns_key_rr2ds(const ldns_rr *key, ldns_hash h);
 
 /**
  * Create the type bitmap for an NSEC(3) record
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_dnssec_create_nsec_bitmap(ldns_rr_type rr_type_list[],
 						 size_t size,
 						 ldns_rr_type nsec_type);
@@ -236,13 +236,13 @@ ldns_dnssec_create_nsec_bitmap(ldns_rr_type rr_type_list[],
  * \param[in] type the type to test for
  * \return int 1 if the type was found, 0 otherwise.
  */
-int
+LDNS_API int
 ldns_dnssec_rrsets_contains_type(const ldns_dnssec_rrsets *rrsets, ldns_rr_type type);
 
 /**
  * Creates NSEC
  */
-ldns_rr *
+LDNS_API ldns_rr *
 ldns_dnssec_create_nsec(const ldns_dnssec_name *from,
 				    const ldns_dnssec_name *to,
 				    ldns_rr_type nsec_type);
@@ -251,7 +251,7 @@ ldns_dnssec_create_nsec(const ldns_dnssec_name *from,
 /**
  * Creates NSEC3
  */
-ldns_rr *
+LDNS_API ldns_rr *
 ldns_dnssec_create_nsec3(const ldns_dnssec_name *from,
 					const ldns_dnssec_name *to,
 					const ldns_rdf *zone_name,
@@ -268,7 +268,7 @@ ldns_dnssec_create_nsec3(const ldns_dnssec_name *from,
  * \param[in] rrs all rrs from the zone, to find all RR types of cur_owner in
  * \return a ldns_rr with the nsec record in it
  */
-ldns_rr * ldns_create_nsec(ldns_rdf *cur_owner, ldns_rdf *next_owner, ldns_rr_list *rrs);
+LDNS_API ldns_rr * ldns_create_nsec(ldns_rdf *cur_owner, ldns_rdf *next_owner, ldns_rr_list *rrs);
 
 /**
  * Calculates the hashed name using the given parameters
@@ -279,7 +279,7 @@ ldns_rr * ldns_create_nsec(ldns_rdf *cur_owner, ldns_rdf *next_owner, ldns_rr_li
  * \param[in] salt The salt to use
  * \return The hashed owner name rdf, without the domain name
  */
-ldns_rdf *ldns_nsec3_hash_name(const ldns_rdf *name, uint8_t algorithm, uint16_t iterations, uint8_t salt_length, const uint8_t *salt);
+LDNS_API ldns_rdf *ldns_nsec3_hash_name(const ldns_rdf *name, uint8_t algorithm, uint16_t iterations, uint8_t salt_length, const uint8_t *salt);
 
 /**
  * Sets all the NSEC3 options. The rr to set them in must be initialized with _new() and
@@ -291,7 +291,7 @@ ldns_rdf *ldns_nsec3_hash_name(const ldns_rdf *name, uint8_t algorithm, uint16_t
  * \param[in] salt_length The length of the salt in bytes 
  * \param[in] salt The salt bytes
  */
-void ldns_nsec3_add_param_rdfs(ldns_rr *rr,
+LDNS_API void ldns_nsec3_add_param_rdfs(ldns_rr *rr,
 						 uint8_t algorithm,
 						 uint8_t flags,
 						 uint16_t iterations,
@@ -300,7 +300,7 @@ void ldns_nsec3_add_param_rdfs(ldns_rr *rr,
 
 /* this will NOT return the NSEC3  completed, you will have to run the
    finalize function on the rrlist later! */
-ldns_rr *
+LDNS_API ldns_rr *
 ldns_create_nsec3(const ldns_rdf *cur_owner,
                   const ldns_rdf *cur_zone,
                   const ldns_rr_list *rrs,
@@ -316,12 +316,12 @@ ldns_create_nsec3(const ldns_rdf *cur_owner,
  * \param[in] *nsec3_rr The RR to read from
  * \return The algorithm identifier, or 0 on error
  */
-uint8_t ldns_nsec3_algorithm(const ldns_rr *nsec3_rr);
+LDNS_API uint8_t ldns_nsec3_algorithm(const ldns_rr *nsec3_rr);
 
 /**
  * Returns flags field
  */
-uint8_t
+LDNS_API uint8_t
 ldns_nsec3_flags(const ldns_rr *nsec3_rr);
 
 /**
@@ -329,49 +329,49 @@ ldns_nsec3_flags(const ldns_rr *nsec3_rr);
  * \param[in] *nsec3_rr The RR to read from
  * \return true if the RR has type NSEC3 and the opt-out bit has been set, false otherwise
  */
-bool ldns_nsec3_optout(const ldns_rr *nsec3_rr);
+LDNS_API bool ldns_nsec3_optout(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the number of hash iterations used in the given NSEC3 RR
  * \param[in] *nsec3_rr The RR to read from
  * \return The number of iterations
  */
-uint16_t ldns_nsec3_iterations(const ldns_rr *nsec3_rr);
+LDNS_API uint16_t ldns_nsec3_iterations(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the salt used in the given NSEC3 RR
  * \param[in] *nsec3_rr The RR to read from
  * \return The salt rdf, or NULL on error
  */
-ldns_rdf *ldns_nsec3_salt(const ldns_rr *nsec3_rr);
+LDNS_API ldns_rdf *ldns_nsec3_salt(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the length of the salt used in the given NSEC3 RR
  * \param[in] *nsec3_rr The RR to read from
  * \return The length of the salt in bytes
  */
-uint8_t ldns_nsec3_salt_length(const ldns_rr *nsec3_rr);
+LDNS_API uint8_t ldns_nsec3_salt_length(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the salt bytes used in the given NSEC3 RR
  * \param[in] *nsec3_rr The RR to read from
  * \return The salt in bytes, this is alloc'ed, so you need to free it
  */
-uint8_t *ldns_nsec3_salt_data(const ldns_rr *nsec3_rr);
+LDNS_API uint8_t *ldns_nsec3_salt_data(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the first label of the next ownername in the NSEC3 chain (ie. without the domain)
  * \param[in] nsec3_rr The RR to read from
  * \return The first label of the next owner name in the NSEC3 chain, or NULL on error 
  */
-ldns_rdf *ldns_nsec3_next_owner(const ldns_rr *nsec3_rr);
+LDNS_API ldns_rdf *ldns_nsec3_next_owner(const ldns_rr *nsec3_rr);
 
 /**
  * Returns the bitmap specifying the covered types of the given NSEC3 RR
  * \param[in] *nsec3_rr The RR to read from
  * \return The covered type bitmap rdf
  */
-ldns_rdf *ldns_nsec3_bitmap(const ldns_rr *nsec3_rr);
+LDNS_API ldns_rdf *ldns_nsec3_bitmap(const ldns_rr *nsec3_rr);
 
 /**
  * Calculates the hashed name using the parameters of the given NSEC3 RR
@@ -379,7 +379,7 @@ ldns_rdf *ldns_nsec3_bitmap(const ldns_rr *nsec3_rr);
  * \param[in] *name The owner name to calculate the hash for 
  * \return The hashed owner name rdf, without the domain name
  */
-ldns_rdf *ldns_nsec3_hash_name_frm_nsec3(const ldns_rr *nsec, const ldns_rdf *name);
+LDNS_API ldns_rdf *ldns_nsec3_hash_name_frm_nsec3(const ldns_rr *nsec, const ldns_rdf *name);
 
 /**
  * Check if RR type t is enumerated and set in the RR type bitmap rdf.
@@ -387,7 +387,7 @@ ldns_rdf *ldns_nsec3_hash_name_frm_nsec3(const ldns_rr *nsec, const ldns_rdf *na
  * \param[in] type the type to check for
  * \return true when t is found and set, otherwise return false
  */
-bool ldns_nsec_bitmap_covers_type(const ldns_rdf* bitmap, ldns_rr_type type);
+LDNS_API bool ldns_nsec_bitmap_covers_type(const ldns_rdf* bitmap, ldns_rr_type type);
 
 /**
  * Checks if RR type t is enumerated in the type bitmap rdf and sets the bit.
@@ -396,7 +396,7 @@ bool ldns_nsec_bitmap_covers_type(const ldns_rdf* bitmap, ldns_rr_type type);
  * \return LDNS_STATUS_OK on success. LDNS_STATUS_TYPE_NOT_IN_BITMAP is 
  *         returned when the bitmap does not contain the bit to set.
  */
-ldns_status ldns_nsec_bitmap_set_type(ldns_rdf* bitmap, ldns_rr_type type);
+LDNS_API ldns_status ldns_nsec_bitmap_set_type(ldns_rdf* bitmap, ldns_rr_type type);
 
 /**
  * Checks if RR type t is enumerated in the type bitmap rdf and clears the bit.
@@ -405,7 +405,7 @@ ldns_status ldns_nsec_bitmap_set_type(ldns_rdf* bitmap, ldns_rr_type type);
  * \return LDNS_STATUS_OK on success. LDNS_STATUS_TYPE_NOT_IN_BITMAP is 
  *         returned when the bitmap does not contain the bit to clear.
  */
-ldns_status ldns_nsec_bitmap_clear_type(ldns_rdf* bitmap, ldns_rr_type type);
+LDNS_API ldns_status ldns_nsec_bitmap_clear_type(ldns_rdf* bitmap, ldns_rr_type type);
 
 /**
  * Checks coverage of NSEC(3) RR name span
@@ -417,7 +417,7 @@ ldns_status ldns_nsec_bitmap_clear_type(ldns_rdf* bitmap, ldns_rr_type type);
  * \param[in] name The owner dname to check, if the nsec record is a NSEC3 record, this should be the hashed name
  * \return true if the NSEC RR covers the owner name
  */
-bool ldns_nsec_covers_name(const ldns_rr *nsec, const ldns_rdf *name);
+LDNS_API bool ldns_nsec_covers_name(const ldns_rr *nsec, const ldns_rdf *name);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -431,7 +431,7 @@ bool ldns_nsec_covers_name(const ldns_rr *nsec, const ldns_rdf *name);
  * \return status 
  * 
  */
-ldns_status ldns_pkt_verify(const ldns_pkt *p, ldns_rr_type t, const ldns_rdf *o, const ldns_rr_list *k, const ldns_rr_list *s, ldns_rr_list *good_keys);
+LDNS_API ldns_status ldns_pkt_verify(const ldns_pkt *p, ldns_rr_type t, const ldns_rdf *o, const ldns_rr_list *k, const ldns_rr_list *s, ldns_rr_list *good_keys);
 
 /**
  * verify a packet 
@@ -445,26 +445,26 @@ ldns_status ldns_pkt_verify(const ldns_pkt *p, ldns_rr_type t, const ldns_rdf *o
  * \return status 
  * 
  */
-ldns_status ldns_pkt_verify_time(const ldns_pkt *p, ldns_rr_type t, const ldns_rdf *o, const ldns_rr_list *k, const ldns_rr_list *s, time_t check_time, ldns_rr_list *good_keys);
+LDNS_API ldns_status ldns_pkt_verify_time(const ldns_pkt *p, ldns_rr_type t, const ldns_rdf *o, const ldns_rr_list *k, const ldns_rr_list *s, time_t check_time, ldns_rr_list *good_keys);
 
 #endif
 
 /**
  * chains nsec3 list
  */
-ldns_status
+LDNS_API ldns_status
 ldns_dnssec_chain_nsec3_list(ldns_rr_list *nsec3_rrs);
 
 /**
  * compare for nsec3 sort
  */
-int
+LDNS_API int
 qsort_rr_compare_nsec3(const void *a, const void *b);
 
 /**
  * sort nsec3 list
  */
-void
+LDNS_API void
 ldns_rr_list_sort_nsec3(ldns_rr_list *unsorted);
 
 /** 
@@ -474,7 +474,7 @@ ldns_rr_list_sort_nsec3(ldns_rr_list *unsorted);
  * \param[in] n Optional argument (unused)
  * \return LDNS_SIGNATURE_LEAVE_ADD_NEW
  */
-int ldns_dnssec_default_add_to_signatures(ldns_rr *sig, void *n);
+LDNS_API int ldns_dnssec_default_add_to_signatures(ldns_rr *sig, void *n);
 /** 
  * Default callback function to always leave present signatures, and
  * add no new ones for the keys of these signatures
@@ -482,7 +482,7 @@ int ldns_dnssec_default_add_to_signatures(ldns_rr *sig, void *n);
  * \param[in] n Optional argument (unused)
  * \return LDNS_SIGNATURE_LEAVE_NO_ADD
  */
-int ldns_dnssec_default_leave_signatures(ldns_rr *sig, void *n);
+LDNS_API int ldns_dnssec_default_leave_signatures(ldns_rr *sig, void *n);
 /** 
  * Default callback function to always remove present signatures, but
  * add no new ones
@@ -490,7 +490,7 @@ int ldns_dnssec_default_leave_signatures(ldns_rr *sig, void *n);
  * \param[in] n Optional argument (unused)
  * \return LDNS_SIGNATURE_REMOVE_NO_ADD
  */
-int ldns_dnssec_default_delete_signatures(ldns_rr *sig, void *n);
+LDNS_API int ldns_dnssec_default_delete_signatures(ldns_rr *sig, void *n);
 /** 
  * Default callback function to always leave present signatures, and
  * add new ones
@@ -498,7 +498,7 @@ int ldns_dnssec_default_delete_signatures(ldns_rr *sig, void *n);
  * \param[in] n Optional argument (unused)
  * \return LDNS_SIGNATURE_REMOVE_ADD_NEW
  */
-int ldns_dnssec_default_replace_signatures(ldns_rr *sig, void *n);
+LDNS_API int ldns_dnssec_default_replace_signatures(ldns_rr *sig, void *n);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -509,7 +509,7 @@ int ldns_dnssec_default_replace_signatures(ldns_rr *sig, void *n);
  * \param[in] sig_len The length of the signature
  * \return a new rdf with the signature
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_convert_dsa_rrsig_asn12rdf(const ldns_buffer *sig,
 						  const long sig_len);
 
@@ -521,7 +521,7 @@ ldns_convert_dsa_rrsig_asn12rdf(const ldns_buffer *sig,
  * \param[in] sig_rdf The signature rdf to convert
  * \return LDNS_STATUS_OK on success, error code otherwise
  */
-ldns_status
+LDNS_API ldns_status
 ldns_convert_dsa_rrsig_rdf2asn1(ldns_buffer *target_buffer,
 						  const ldns_rdf *sig_rdf);
 
@@ -539,7 +539,7 @@ ldns_convert_dsa_rrsig_rdf2asn1(ldns_buffer *target_buffer,
  * 		size divided by 8.
  * \return a new rdf with the signature
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_convert_ecdsa_rrsig_asn1len2rdf(const ldns_buffer *sig,
 	const long sig_len, int num_bytes);
 
@@ -552,7 +552,7 @@ ldns_convert_ecdsa_rrsig_asn1len2rdf(const ldns_buffer *sig,
  * \param[in] sig_rdf The signature rdf to convert
  * \return LDNS_STATUS_OK on success, error code otherwise
  */
-ldns_status
+LDNS_API ldns_status
 ldns_convert_ecdsa_rrsig_rdf2asn1(ldns_buffer *target_buffer,
         const ldns_rdf *sig_rdf);
 

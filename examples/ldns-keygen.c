@@ -148,6 +148,14 @@ main(int argc, char *argv[])
 			ksk = true;
 			break;
 		case 'r':
+#ifdef _WIN32
+			if (strcmp(optarg, "/dev/random") == 0 ||
+			    strcmp(optarg, "/dev/urandom") == 0 ||
+			    strcmp(optarg, "/dev/zero") == 0) {
+				random = NULL;
+				break;
+			}
+#endif
 			random = fopen(optarg, "r");
 			if (!random) {
 				fprintf(stderr, "Cannot open random file %s: %s\n", optarg, strerror(errno));
@@ -281,6 +289,7 @@ main(int argc, char *argv[])
 		break;
 	}
 
+#ifndef _WIN32
 	if (!random) {
 		random = fopen("/dev/random", "r");
 		if (!random) {
@@ -288,9 +297,12 @@ main(int argc, char *argv[])
 			exit(EXIT_FAILURE);
 		}
 	}
+#endif
 
 	(void)ldns_init_random(random, (unsigned int) bits/8);
-	fclose(random);
+	if (random) {
+		fclose(random);
+	}
 
 	/* create an rdf from the domain name */
 	domain = ldns_dname_new_frm_str(argv[0]);

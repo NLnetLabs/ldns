@@ -87,17 +87,17 @@ typedef ldns_sha512_CTX ldns_sha384_CTX;
 
 
 /*** SHA-256/384/512 Function Prototypes ******************************/
-void ldns_sha256_init(ldns_sha256_CTX *);
-void ldns_sha256_update(ldns_sha256_CTX*, const uint8_t*, size_t);
-void ldns_sha256_final(uint8_t[LDNS_SHA256_DIGEST_LENGTH], ldns_sha256_CTX*);
+LDNS_API void ldns_sha256_init(ldns_sha256_CTX *);
+LDNS_API void ldns_sha256_update(ldns_sha256_CTX*, const uint8_t*, size_t);
+LDNS_API void ldns_sha256_final(uint8_t[LDNS_SHA256_DIGEST_LENGTH], ldns_sha256_CTX*);
 
-void ldns_sha384_init(ldns_sha384_CTX*);
-void ldns_sha384_update(ldns_sha384_CTX*, const uint8_t*, size_t);
-void ldns_sha384_final(uint8_t[LDNS_SHA384_DIGEST_LENGTH], ldns_sha384_CTX*);
+LDNS_API void ldns_sha384_init(ldns_sha384_CTX*);
+LDNS_API void ldns_sha384_update(ldns_sha384_CTX*, const uint8_t*, size_t);
+LDNS_API void ldns_sha384_final(uint8_t[LDNS_SHA384_DIGEST_LENGTH], ldns_sha384_CTX*);
 
-void ldns_sha512_init(ldns_sha512_CTX*);
-void ldns_sha512_update(ldns_sha512_CTX*, const uint8_t*, size_t);
-void ldns_sha512_final(uint8_t[LDNS_SHA512_DIGEST_LENGTH], ldns_sha512_CTX*);
+LDNS_API void ldns_sha512_init(ldns_sha512_CTX*);
+LDNS_API void ldns_sha512_update(ldns_sha512_CTX*, const uint8_t*, size_t);
+LDNS_API void ldns_sha512_final(uint8_t[LDNS_SHA512_DIGEST_LENGTH], ldns_sha512_CTX*);
 
 /**
  * Convenience function to digest a fixed block of data at once.
@@ -109,7 +109,7 @@ void ldns_sha512_final(uint8_t[LDNS_SHA512_DIGEST_LENGTH], ldns_sha512_CTX*);
  *             available
  * \return the SHA1 digest of the given data
  */
-unsigned char *ldns_sha256(const unsigned char *data, unsigned int data_len, unsigned char *digest);
+LDNS_API unsigned char *ldns_sha256(const unsigned char *data, unsigned int data_len, unsigned char *digest);
 
 /**
  * Convenience function to digest a fixed block of data at once.
@@ -121,7 +121,7 @@ unsigned char *ldns_sha256(const unsigned char *data, unsigned int data_len, uns
  *             available
  * \return the SHA1 digest of the given data
  */
-unsigned char *ldns_sha384(const unsigned char *data, unsigned int data_len, unsigned char *digest);
+LDNS_API unsigned char *ldns_sha384(const unsigned char *data, unsigned int data_len, unsigned char *digest);
 
 /**
  * Convenience function to digest a fixed block of data at once.
@@ -133,7 +133,7 @@ unsigned char *ldns_sha384(const unsigned char *data, unsigned int data_len, uns
  *             available
  * \return the SHA1 digest of the given data
  */
-unsigned char *ldns_sha512(const unsigned char *data, unsigned int data_len, unsigned char *digest);
+LDNS_API unsigned char *ldns_sha512(const unsigned char *data, unsigned int data_len, unsigned char *digest);
 
 #ifdef	__cplusplus
 }

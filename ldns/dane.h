@@ -126,7 +126,7 @@ typedef enum ldns_enum_dane_transport ldns_dane_transport;
  * \param[in] transport The transport for which the name should be created.
  * \return LDNS_STATUS_OK on success or an error code otherwise.
  */
-ldns_status ldns_dane_create_tlsa_owner(ldns_rdf** tlsa_owner,
+LDNS_API ldns_status ldns_dane_create_tlsa_owner(ldns_rdf** tlsa_owner,
 		const ldns_rdf* name, uint16_t port,
 		ldns_dane_transport transport);
 
@@ -143,7 +143,7 @@ ldns_status ldns_dane_create_tlsa_owner(ldns_rdf** tlsa_owner,
  *            of the selected data
  * \return LDNS_STATUS_OK on success or an error code otherwise.
  */
-ldns_status ldns_dane_cert2rdf(ldns_rdf** rdf, X509* cert,
+LDNS_API ldns_status ldns_dane_cert2rdf(ldns_rdf** rdf, X509* cert,
 		ldns_tlsa_selector      selector,
 		ldns_tlsa_matching_type matching_type);
 
@@ -176,7 +176,7 @@ ldns_status ldns_dane_cert2rdf(ldns_rdf** rdf, X509* cert,
  *
  * \return LDNS_STATUS_OK on success or an error code otherwise.
  */
-ldns_status ldns_dane_select_certificate(X509** selected_cert,
+LDNS_API ldns_status ldns_dane_select_certificate(X509** selected_cert,
 		X509* cert, STACK_OF(X509)* extra_certs,
 		X509_STORE* pkix_validation_store,
 		ldns_tlsa_certificate_usage cert_usage, int index);
@@ -194,7 +194,7 @@ ldns_status ldns_dane_select_certificate(X509** selected_cert,
  *
  * \return LDNS_STATUS_OK on success or an error code otherwise.
  */
-ldns_status ldns_dane_create_tlsa_rr(ldns_rr** tlsa,
+LDNS_API ldns_status ldns_dane_create_tlsa_rr(ldns_rr** tlsa,
 		ldns_tlsa_certificate_usage certificate_usage,
 		ldns_tlsa_selector          selector,
 		ldns_tlsa_matching_type     matching_type,
@@ -239,7 +239,7 @@ ldns_status ldns_dane_create_tlsa_rr(ldns_rr** tlsa,
  *         LDNS_STATUS_DANE_PKIX_DID_NOT_VALIDATE when TLSA matched,
  *         but the PKIX validation failed, or other ldns_status errors.
  */
-ldns_status ldns_dane_verify_rr(const ldns_rr* tlsa_rr,
+LDNS_API ldns_status ldns_dane_verify_rr(const ldns_rr* tlsa_rr,
 		X509* cert, STACK_OF(X509)* extra_certs,
 		X509_STORE* pkix_validation_store);
 
@@ -276,7 +276,7 @@ ldns_status ldns_dane_verify_rr(const ldns_rr* tlsa_rr,
  *         LDNS_STATUS_DANE_TLSA_DID_NOT_MATCH when none of the TLSA's matched,
  *         or other ldns_status errors.
  */
-ldns_status ldns_dane_verify(const ldns_rr_list* tlsas,
+LDNS_API ldns_status ldns_dane_verify(const ldns_rr_list* tlsas,
 		X509* cert, STACK_OF(X509)* extra_certs,
 		X509_STORE* pkix_validation_store);
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */

@@ -14,6 +14,9 @@
 
 #include <ldns/ldns.h>
 #include <strings.h>
+#ifdef _WIN32
+#include <iphlpapi.h>
+#endif
 
 /* Access function for reading
  * and setting the different Resolver
@@ -963,6 +966,104 @@ ldns_resolver_new_frm_fp_l(ldns_resolver **res, FILE *fp, int *line_nr)
 	}
 }
 
+#ifdef _WIN32
+static ldns_status
+ldns_resolver_new_frm_win32(ldns_resolver **res)
+{
+	ldns_resolver *r;
+	ULONG buf_len = 16384;
+	PIP_ADAPTER_ADDRESSES addrs = NULL;
+	PIP_ADAPTER_ADDRESSES adapter;
+	ULONG ret;
+	int attempts;
+
+	r = ldns_resolver_new();
+	if (!r) {
+		return LDNS_STATUS_MEM_ERR;
+	}
+
+	for (attempts = 0; attempts < 3; attempts++) {
+		addrs = (PIP_ADAPTER_ADDRESSES)LDNS_XMALLOC(uint8_t, buf_len);
+		if (!addrs) {
+			ldns_resolver_deep_free(r);
+			return LDNS_STATUS_MEM_ERR;
+		}
+		ret = GetAdaptersAddresses(
+			AF_UNSPEC,
+			GAA_FLAG_SKIP_UNICAST | GAA_FLAG_SKIP_ANYCAST |
+			GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_FRIENDLY_NAME,
+			NULL,
+			addrs,
+			&buf_len);
+		if (ret == ERROR_BUFFER_OVERFLOW) {
+			LDNS_FREE(addrs);
+			addrs = NULL;
+			continue;
+		}
+		break;
+	}
+
+	if (ret != ERROR_SUCCESS || !addrs) {
+		LDNS_FREE(addrs);
+		ldns_resolver_deep_free(r);
+		return LDNS_STATUS_ERR;
+	}
+
+	for (adapter = addrs; adapter != NULL; adapter = adapter->Next) {
+		PIP_ADAPTER_DNS_SERVER_ADDRESS dns;
+		if (adapter->OperStatus != IfOperStatusUp) {
+			continue;
+		}
+		for (dns = adapter->FirstDnsServerAddress; dns != NULL; dns = dns->Next) {
+			struct sockaddr *sa = dns->Address.lpSockaddr;
+			ldns_rdf *tmp = NULL;
+			if (!sa) {
+				continue;
+			}
+			if (sa->sa_family == AF_INET) {
+				struct sockaddr_in *sin = (struct sockaddr_in *)sa;
+				tmp = ldns_rdf_new_frm_data(LDNS_RDF_TYPE_A, 4, &sin->sin_addr);
+			} else if (sa->sa_family == AF_INET6) {
+				struct sockaddr_in6 *sin6 = (struct sockaddr_in6 *)sa;
+				/* Skip Windows' site-local fec0:0:0:ffff::* dummy DNS addresses */
+				static const uint8_t fec0_prefix[8] = {
+					0xfe, 0xc0, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff
+				};
+				if (memcmp(&sin6->sin6_addr, fec0_prefix, sizeof(fec0_prefix)) == 0) {
+					continue;
+				}
+				tmp = ldns_rdf_new_frm_data(LDNS_RDF_TYPE_AAAA, 16, &sin6->sin6_addr);
+			}
+			if (tmp) {
+				(void)ldns_resolver_push_nameserver(r, tmp);
+				ldns_rdf_deep_free(tmp);
+			}
+		}
+		if (adapter->DnsSuffix && adapter->DnsSuffix[0] != L'\0') {
+			char suffix[256];
+			int n = WideCharToMultiByte(CP_UTF8, 0, adapter->DnsSuffix, -1,
+				suffix, (int)sizeof(suffix), NULL, NULL);
+			if (n > 1) {
+				ldns_rdf *dname = ldns_dname_new_frm_str(suffix);
+				if (dname) {
+					ldns_resolver_push_searchlist(r, dname);
+					ldns_rdf_deep_free(dname);
+				}
+			}
+		}
+	}
+
+	LDNS_FREE(addrs);
+
+	if (res) {
+		*res = r;
+		return LDNS_STATUS_OK;
+	}
+	ldns_resolver_deep_free(r);
+	return LDNS_STATUS_NULL;
+}
+#endif
+
 ldns_status
 ldns_resolver_new_frm_file(ldns_resolver **res, const char *filename)
 {
@@ -971,8 +1072,11 @@ ldns_resolver_new_frm_file(ldns_resolver **res, const char *filename)
 	ldns_status s;
 
 	if (!filename) {
+#ifdef _WIN32
+		return ldns_resolver_new_frm_win32(res);
+#else
 		fp = fopen(LDNS_RESOLV_CONF, "r");
-
+#endif
 	} else {
 		fp = fopen(filename, "r");
 	}

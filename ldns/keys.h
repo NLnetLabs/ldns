@@ -32,7 +32,7 @@
 extern "C" {
 #endif
 
-extern ldns_lookup_table ldns_signing_algorithms[];
+extern LDNS_API ldns_lookup_table ldns_signing_algorithms[];
 
 #define LDNS_KEY_ZONE_KEY 0x0100   /* rfc 4034 */
 #define LDNS_KEY_SEP_KEY 0x0001    /* rfc 4034 */
@@ -181,13 +181,13 @@ typedef struct ldns_struct_key_list ldns_key_list;
  * Creates a new empty key list
  * \return a new ldns_key_list structure pointer
  */
-ldns_key_list *ldns_key_list_new(void);
+LDNS_API ldns_key_list *ldns_key_list_new(void);
 
 /** 
  * Creates a new empty key structure
  * \return a new ldns_key * structure
  */
-ldns_key *ldns_key_new(void);
+LDNS_API ldns_key *ldns_key_new(void);
 
 /**
  * Creates a new key based on the algorithm
@@ -196,7 +196,7 @@ ldns_key *ldns_key_new(void);
  * \param[in] size the number of bytes for the keysize
  * \return a new ldns_key structure with the key
  */
-ldns_key *ldns_key_new_frm_algorithm(ldns_signing_algorithm a, uint16_t size);
+LDNS_API ldns_key *ldns_key_new_frm_algorithm(ldns_signing_algorithm a, uint16_t size);
 
 /**
  * Creates a new priv key based on the 
@@ -208,7 +208,7 @@ ldns_key *ldns_key_new_frm_algorithm(ldns_signing_algorithm a, uint16_t size);
  * \param[in] fp the file pointer to use
  * \return an error or LDNS_STATUS_OK
  */
-ldns_status ldns_key_new_frm_fp(ldns_key **k, FILE *fp);
+LDNS_API ldns_status ldns_key_new_frm_fp(ldns_key **k, FILE *fp);
 
 /**
  * Creates a new private key based on the 
@@ -221,7 +221,7 @@ ldns_status ldns_key_new_frm_fp(ldns_key **k, FILE *fp);
  * \param[in] line_nr pointer to an integer containing the current line number (for debugging purposes)
  * \return an error or LDNS_STATUS_OK
  */
-ldns_status ldns_key_new_frm_fp_l(ldns_key **k, FILE *fp, int *line_nr);
+LDNS_API ldns_status ldns_key_new_frm_fp_l(ldns_key **k, FILE *fp, int *line_nr);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -234,7 +234,7 @@ ldns_status ldns_key_new_frm_fp_l(ldns_key **k, FILE *fp, int *line_nr);
  * \param[in] a the algorithm to set for this key
  * \return an error or LDNS_STATUS_OK
  */
-ldns_status ldns_key_new_frm_engine(ldns_key **key, ENGINE *e, char *key_id, ldns_algorithm a);
+LDNS_API ldns_status ldns_key_new_frm_engine(ldns_key **key, ENGINE *e, char *key_id, ldns_algorithm a);
 
 
 /**
@@ -243,7 +243,7 @@ ldns_status ldns_key_new_frm_engine(ldns_key **key, ENGINE *e, char *key_id, ldn
  * \param[in] fp the file to parse
  * \return NULL on failure otherwise a RSA structure
  */
-RSA *ldns_key_new_frm_fp_rsa(FILE *fp);
+LDNS_API RSA *ldns_key_new_frm_fp_rsa(FILE *fp);
 
 /**
  * frm_fp helper function. This function parses the
@@ -252,7 +252,7 @@ RSA *ldns_key_new_frm_fp_rsa(FILE *fp);
  * \param[in] line_nr pointer to an integer containing the current line number (for debugging purposes)
  * \return NULL on failure otherwise a RSA structure
  */
-RSA *ldns_key_new_frm_fp_rsa_l(FILE *fp, int *line_nr);
+LDNS_API RSA *ldns_key_new_frm_fp_rsa_l(FILE *fp, int *line_nr);
 
 
 # if LDNS_BUILD_CONFIG_USE_DSA
@@ -262,7 +262,7 @@ RSA *ldns_key_new_frm_fp_rsa_l(FILE *fp, int *line_nr);
  * \param[in] fp the file to parse
  * \return NULL on failure otherwise a RSA structure
  */
-DSA *ldns_key_new_frm_fp_dsa(FILE *fp);
+LDNS_API DSA *ldns_key_new_frm_fp_dsa(FILE *fp);
 
 /**
  * frm_fp helper function. This function parses the
@@ -271,7 +271,7 @@ DSA *ldns_key_new_frm_fp_dsa(FILE *fp);
  * \param[in] line_nr pointer to an integer containing the current line number (for debugging purposes)
  * \return NULL on failure otherwise a RSA structure
  */
-DSA *ldns_key_new_frm_fp_dsa_l(FILE *fp, int *line_nr);
+LDNS_API DSA *ldns_key_new_frm_fp_dsa_l(FILE *fp, int *line_nr);
 # endif /* LDNS_BUILD_CONFIG_USE_DSA */
 
 /**
@@ -282,7 +282,7 @@ DSA *ldns_key_new_frm_fp_dsa_l(FILE *fp, int *line_nr);
  * \param[out] hmac_size the number of bits in the resulting buffer
  * \return NULL on failure otherwise a newly allocated char buffer
  */
-unsigned char *ldns_key_new_frm_fp_hmac(FILE *fp, size_t *hmac_size);
+LDNS_API unsigned char *ldns_key_new_frm_fp_hmac(FILE *fp, size_t *hmac_size);
 
 /**
  * frm_fp helper function. This function parses the
@@ -293,7 +293,7 @@ unsigned char *ldns_key_new_frm_fp_hmac(FILE *fp, size_t *hmac_size);
  * \param[out] hmac_size the number of bits in the resulting buffer
  * \return NULL on failure otherwise a newly allocated char buffer
  */
-unsigned char *ldns_key_new_frm_fp_hmac_l(FILE *fp, int *line_nr, size_t *hmac_size);
+LDNS_API unsigned char *ldns_key_new_frm_fp_hmac_l(FILE *fp, int *line_nr, size_t *hmac_size);
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
 /* access write functions */
@@ -302,7 +302,7 @@ unsigned char *ldns_key_new_frm_fp_hmac_l(FILE *fp, int *line_nr, size_t *hmac_s
  * \param[in] k the key
  * \param[in] l the algorithm
  */
-void ldns_key_set_algorithm(ldns_key *k, ldns_signing_algorithm l);
+LDNS_API void ldns_key_set_algorithm(ldns_key *k, ldns_signing_algorithm l);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -310,7 +310,7 @@ void ldns_key_set_algorithm(ldns_key *k, ldns_signing_algorithm l);
  * \param[in] k the key
  * \param[in] e the evp key
  */
-void ldns_key_set_evp_key(ldns_key *k, EVP_PKEY *e);
+LDNS_API void ldns_key_set_evp_key(ldns_key *k, EVP_PKEY *e);
 
 /**
  * Set the key's rsa data.
@@ -318,7 +318,7 @@ void ldns_key_set_evp_key(ldns_key *k, EVP_PKEY *e);
  * \param[in] k the key
  * \param[in] r the rsa data
  */
-void ldns_key_set_rsa_key(ldns_key *k, RSA *r);
+LDNS_API void ldns_key_set_rsa_key(ldns_key *k, RSA *r);
 
 # if LDNS_BUILD_CONFIG_USE_DSA
 /**
@@ -327,7 +327,7 @@ void ldns_key_set_rsa_key(ldns_key *k, RSA *r);
  * \param[in] k the key
  * \param[in] d the dsa data
  */
-void ldns_key_set_dsa_key(ldns_key *k, DSA *d);
+LDNS_API void ldns_key_set_dsa_key(ldns_key *k, DSA *d);
 # endif /* LDNS_BUILD_CONFIG_USE_DSA */
 
 /**
@@ -336,7 +336,7 @@ void ldns_key_set_dsa_key(ldns_key *k, DSA *d);
  * \param[in] k the key
  * \param[in] r the rsa data
  */
-void ldns_key_assign_rsa_key(ldns_key *k, RSA *r);
+LDNS_API void ldns_key_assign_rsa_key(ldns_key *k, RSA *r);
 
 # if LDNS_BUILD_CONFIG_USE_DSA
 /**
@@ -345,7 +345,7 @@ void ldns_key_assign_rsa_key(ldns_key *k, RSA *r);
  * \param[in] k the key
  * \param[in] d the dsa data
  */
-void ldns_key_assign_dsa_key(ldns_key *k, DSA *d);
+LDNS_API void ldns_key_assign_dsa_key(ldns_key *k, DSA *d);
 # endif /* LDNS_BUILD_CONFIG_USE_DSA */
 
 /** 
@@ -353,10 +353,10 @@ void ldns_key_assign_dsa_key(ldns_key *k, DSA *d);
  * Only available if GOST is compiled into the library and openssl.
  * \return the gost id for EVP_CTX creation.
  */
-int ldns_key_EVP_load_gost_id(void);
+LDNS_API int ldns_key_EVP_load_gost_id(void);
 
 /** Release the engine reference held for the GOST engine. */
-void ldns_key_EVP_unload_gost(void);
+LDNS_API void ldns_key_EVP_unload_gost(void);
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
 /**
@@ -364,7 +364,7 @@ void ldns_key_EVP_unload_gost(void);
  * \param[in] k the key
  * \param[in] hmac the raw key data
  */
-void ldns_key_set_hmac_key(ldns_key *k, unsigned char *hmac);
+LDNS_API void ldns_key_set_hmac_key(ldns_key *k, unsigned char *hmac);
 
 /**
  * Set the key id data. This is used if the key points to
@@ -376,56 +376,56 @@ void ldns_key_set_hmac_key(ldns_key *k, unsigned char *hmac);
  * \param[in] key the key
  * \param[in] external_key key id data
  */
-void ldns_key_set_external_key(ldns_key *key, void *external_key);
+LDNS_API void ldns_key_set_external_key(ldns_key *key, void *external_key);
 
 /**
  * Set the key's hmac size
  * \param[in] k the key
  * \param[in] hmac_size the size of the hmac data
  */
-void ldns_key_set_hmac_size(ldns_key *k, size_t hmac_size);
+LDNS_API void ldns_key_set_hmac_size(ldns_key *k, size_t hmac_size);
 /**
  * Set the key's original ttl
  * \param[in] k the key
  * \param[in] t the ttl
  */
-void ldns_key_set_origttl(ldns_key *k, uint32_t t);
+LDNS_API void ldns_key_set_origttl(ldns_key *k, uint32_t t);
 /**
  * Set the key's inception date (seconds after epoch)
  * \param[in] k the key
  * \param[in] i the inception
  */
-void ldns_key_set_inception(ldns_key *k, uint32_t i);
+LDNS_API void ldns_key_set_inception(ldns_key *k, uint32_t i);
 /**
  * Set the key's expiration date (seconds after epoch)
  * \param[in] k the key
  * \param[in] e the expiration
  */
-void ldns_key_set_expiration(ldns_key *k, uint32_t e);
+LDNS_API void ldns_key_set_expiration(ldns_key *k, uint32_t e);
 /**
  * Set the key's pubkey owner
  * \param[in] k the key
  * \param[in] r the owner
  */
-void ldns_key_set_pubkey_owner(ldns_key *k, ldns_rdf *r);
+LDNS_API void ldns_key_set_pubkey_owner(ldns_key *k, ldns_rdf *r);
 /**
  * Set the key's key tag
  * \param[in] k the key
  * \param[in] tag the keytag
  */
-void ldns_key_set_keytag(ldns_key *k, uint16_t tag);
+LDNS_API void ldns_key_set_keytag(ldns_key *k, uint16_t tag);
 /**
  * Set the key's flags
  * \param[in] k the key
  * \param[in] flags the flags
  */
-void ldns_key_set_flags(ldns_key *k, uint16_t flags);
+LDNS_API void ldns_key_set_flags(ldns_key *k, uint16_t flags);
 /**
  * Set the keylist's key count to count
  * \param[in] key the key
  * \param[in] count the count
  */
-void ldns_key_list_set_key_count(ldns_key_list *key, size_t count);
+LDNS_API void ldns_key_list_set_key_count(ldns_key_list *key, size_t count);
 
 /**     
  * pushes a key to a keylist
@@ -433,14 +433,14 @@ void ldns_key_list_set_key_count(ldns_key_list *key, size_t count);
  * \param[in] key the key to push 
  * \return false on error, otherwise true
  */      
-bool ldns_key_list_push_key(ldns_key_list *key_list, ldns_key *key);
+LDNS_API bool ldns_key_list_push_key(ldns_key_list *key_list, ldns_key *key);
 
 /**
  * returns the number of keys in the key list
  * \param[in] key_list the key_list
  * \return the numbers of keys in the list
  */
-size_t ldns_key_list_key_count(const ldns_key_list *key_list);
+LDNS_API size_t ldns_key_list_key_count(const ldns_key_list *key_list);
 
 /**
  * returns a pointer to the key in the list at the given position
@@ -448,7 +448,7 @@ size_t ldns_key_list_key_count(const ldns_key_list *key_list);
  * \param[in] nr the position in the list
  * \return the key
  */
-ldns_key *ldns_key_list_key(const ldns_key_list *key, size_t nr);
+LDNS_API ldns_key *ldns_key_list_key(const ldns_key_list *key, size_t nr);
 
 #if LDNS_BUILD_CONFIG_HAVE_SSL
 /**
@@ -456,19 +456,19 @@ ldns_key *ldns_key_list_key(const ldns_key_list *key, size_t nr);
  * \param[in] k the key to look in
  * \return the RSA * structure in the key
  */
-RSA *ldns_key_rsa_key(const ldns_key *k);
+LDNS_API RSA *ldns_key_rsa_key(const ldns_key *k);
 /**
  * returns the (openssl) EVP struct contained in the key
  * \param[in] k the key to look in
  * \return the RSA * structure in the key
  */
-EVP_PKEY *ldns_key_evp_key(const ldns_key *k);
+LDNS_API EVP_PKEY *ldns_key_evp_key(const ldns_key *k);
 
 # if LDNS_BUILD_CONFIG_USE_DSA
 /**
  * returns the (openssl) DSA struct contained in the key
  */
-DSA *ldns_key_dsa_key(const ldns_key *k);
+LDNS_API DSA *ldns_key_dsa_key(const ldns_key *k);
 # endif /* LDNS_BUILD_CONFIG_USE_DSA */
 #endif /* LDNS_BUILD_CONFIG_HAVE_SSL */
 
@@ -477,73 +477,73 @@ DSA *ldns_key_dsa_key(const ldns_key *k);
  * \param[in] k the key
  * \return the algorithm
  */
-ldns_signing_algorithm ldns_key_algorithm(const ldns_key *k);
+LDNS_API ldns_signing_algorithm ldns_key_algorithm(const ldns_key *k);
 /**
  * set the use flag
  * \param[in] k the key
  * \param[in] v the boolean value to set the _use field to
  */
-void ldns_key_set_use(ldns_key *k, bool v);
+LDNS_API void ldns_key_set_use(ldns_key *k, bool v);
 /**
  * return the use flag
  * \param[in] k the key
  * \return the boolean value of the _use field
  */
-bool ldns_key_use(const ldns_key *k);
+LDNS_API bool ldns_key_use(const ldns_key *k);
 /**
  * return the hmac key data
  * \param[in] k the key
  * \return the hmac key data
  */
-unsigned char *ldns_key_hmac_key(const ldns_key *k);
+LDNS_API unsigned char *ldns_key_hmac_key(const ldns_key *k);
 /**
  * return the key id key data
  * \param[in] k the key
  * \return the key id data
  */
-void *ldns_key_external_key(const ldns_key *k);
+LDNS_API void *ldns_key_external_key(const ldns_key *k);
 /**
  * return the hmac key size
  * \param[in] k the key
  * \return the hmac key size
  */
-size_t ldns_key_hmac_size(const ldns_key *k);
+LDNS_API size_t ldns_key_hmac_size(const ldns_key *k);
 /**
  * return the original ttl of the key
  * \param[in] k the key
  * \return the original ttl
  */
-uint32_t ldns_key_origttl(const ldns_key *k);
+LDNS_API uint32_t ldns_key_origttl(const ldns_key *k);
 /**
  * return the key's inception date
  * \param[in] k the key
  * \return the inception date
  */
-uint32_t ldns_key_inception(const ldns_key *k);
+LDNS_API uint32_t ldns_key_inception(const ldns_key *k);
 /**
  * return the key's expiration date
  * \param[in] k the key
  * \return the expiration date
  */
-uint32_t ldns_key_expiration(const ldns_key *k);
+LDNS_API uint32_t ldns_key_expiration(const ldns_key *k);
 /**
  * return the keytag
  * \param[in] k the key
  * \return the keytag
  */
-uint16_t ldns_key_keytag(const ldns_key *k);
+LDNS_API uint16_t ldns_key_keytag(const ldns_key *k);
 /**
  * return the public key's owner
  * \param[in] k the key
  * \return the owner
  */
-ldns_rdf *ldns_key_pubkey_owner(const ldns_key *k);
+LDNS_API ldns_rdf *ldns_key_pubkey_owner(const ldns_key *k);
 /**
  * Set the 'use' flag for all keys in the list
  * \param[in] keys The key_list
  * \param[in] v The value to set the use flags to
  */
-void
+LDNS_API void
 ldns_key_list_set_use(ldns_key_list *keys, bool v);
 
 /**
@@ -551,14 +551,14 @@ ldns_key_list_set_use(ldns_key_list *keys, bool v);
  * \param[in] k the key
  * \return the flag
  */
-uint16_t ldns_key_flags(const ldns_key *k);
+LDNS_API uint16_t ldns_key_flags(const ldns_key *k);
 
 /**     
  * pops the last rr from a keylist
  * \param[in] key_list the rr_list to pop from
  * \return NULL if nothing to pop. Otherwise the popped RR
  */
-ldns_key *ldns_key_list_pop_key(ldns_key_list *key_list);
+LDNS_API ldns_key *ldns_key_list_pop_key(ldns_key_list *key_list);
 
 /** 
  * converts a ldns_key to a public key rr
@@ -569,7 +569,7 @@ ldns_key *ldns_key_list_pop_key(ldns_key_list *key_list);
  * \param[in] k the ldns_key to convert
  * \return ldns_rr representation of the key
  */
-ldns_rr *ldns_key2rr(const ldns_key *k);
+LDNS_API ldns_rr *ldns_key2rr(const ldns_key *k);
 
 /**
  * print a private key to the file output
@@ -577,14 +577,14 @@ ldns_rr *ldns_key2rr(const ldns_key *k);
  * \param[in] output the FILE descriptor where to print to
  * \param[in] k the ldns_key to print
  */
-void ldns_key_print(FILE *output, const ldns_key *k);
+LDNS_API void ldns_key_print(FILE *output, const ldns_key *k);
 
 /**
  * frees a key structure, but not its internal data structures
  *
  * \param[in] key the key object to free
  */
-void ldns_key_free(ldns_key *key);
+LDNS_API void ldns_key_free(ldns_key *key);
 
 /**
  * frees a key structure and all its internal data structures, except
@@ -592,20 +592,20 @@ void ldns_key_free(ldns_key *key);
  *
  * \param[in] key the key object to free
  */
-void ldns_key_deep_free(ldns_key *key);
+LDNS_API void ldns_key_deep_free(ldns_key *key);
 
 /**
  * Frees a key list structure
  * \param[in] key_list the key list object to free
  */
-void ldns_key_list_free(ldns_key_list *key_list);
+LDNS_API void ldns_key_list_free(ldns_key_list *key_list);
 
 /**
  * Instantiates a DNSKEY or DS RR from file.
  * \param[in] filename the file to read the record from
  * \return the corresponding RR, or NULL if the parsing failed
  */
-ldns_rr * ldns_read_anchor_file(const char *filename);
+LDNS_API ldns_rr * ldns_read_anchor_file(const char *filename);
 
 /**
  * Returns the 'default base name' for key files;
@@ -617,21 +617,21 @@ ldns_rr * ldns_read_anchor_file(const char *filename);
  * \param[in] key the key to get the file name from
  * \returns A string containing the file base name
  */
-char *ldns_key_get_file_base_name(const ldns_key *key);
+LDNS_API char *ldns_key_get_file_base_name(const ldns_key *key);
 
 /**
  * See if a key algorithm is supported
  * \param[in] algo the signing algorithm number.
  * \returns true if supported.
  */
-int ldns_key_algo_supported(int algo);
+LDNS_API int ldns_key_algo_supported(int algo);
 
 /**
  * Get signing algorithm by name.  Comparison is case insensitive.
  * \param[in] name string with the name.
  * \returns 0 on parse failure or the algorithm number.
  */
-ldns_signing_algorithm ldns_get_signing_algorithm_by_name(const char* name);
+LDNS_API ldns_signing_algorithm ldns_get_signing_algorithm_by_name(const char* name);
 
 #ifdef __cplusplus
 }

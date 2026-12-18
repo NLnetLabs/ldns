@@ -54,7 +54,7 @@ extern "C" {
  * \param[in] rd2 the rightside
  * \return a new rdf with leftside/rightside
  */
-ldns_rdf *ldns_dname_cat_clone(const ldns_rdf *rd1, const ldns_rdf *rd2);
+LDNS_API ldns_rdf *ldns_dname_cat_clone(const ldns_rdf *rd1, const ldns_rdf *rd2);
 
 /**
  * concatenates rd2 after rd1 (rd2 is copied, rd1 is modified)
@@ -62,7 +62,7 @@ ldns_rdf *ldns_dname_cat_clone(const ldns_rdf *rd1, const ldns_rdf *rd2);
  * \param[in] rd2 the rightside
  * \return LDNS_STATUS_OK on success
  */
-ldns_status 	ldns_dname_cat(ldns_rdf *rd1, const ldns_rdf *rd2);
+LDNS_API ldns_status 	ldns_dname_cat(ldns_rdf *rd1, const ldns_rdf *rd2);
 
 /**
  * Returns a clone of the given dname with the labels
@@ -70,7 +70,7 @@ ldns_status 	ldns_dname_cat(ldns_rdf *rd1, const ldns_rdf *rd2);
  * \param[in] d the dname to reverse
  * \return clone of the dname with the labels reversed.
  */
-ldns_rdf *ldns_dname_reverse(const ldns_rdf *d);
+LDNS_API ldns_rdf *ldns_dname_reverse(const ldns_rdf *d);
 
 /**
  * Clones the given dname from the nth label on
@@ -81,7 +81,7 @@ ldns_rdf *ldns_dname_reverse(const ldns_rdf *d);
  *         or NULL if either d was NULL, not a dname, or if n >=
  *         label_count
  */
-ldns_rdf *
+LDNS_API ldns_rdf *
 ldns_dname_clone_from(const ldns_rdf *d, uint16_t n);
 
 /**
@@ -91,21 +91,21 @@ ldns_dname_clone_from(const ldns_rdf *d, uint16_t n);
  * \param[in] d the dname to chop
  * \return the remaining dname
  */
-ldns_rdf *ldns_dname_left_chop(const ldns_rdf *d);
+LDNS_API ldns_rdf *ldns_dname_left_chop(const ldns_rdf *d);
 
 /**
  * count the number of labels inside a LDNS_RDF_DNAME type rdf.
  * \param[in] *r the rdf
  * \return the number of labels
  */
-uint8_t  ldns_dname_label_count(const ldns_rdf *r);
+LDNS_API uint8_t  ldns_dname_label_count(const ldns_rdf *r);
 
 /**
  * creates a new dname rdf from a string.
  * \param[in] str string to use
  * \return ldns_rdf* or NULL in case of an error
  */
-ldns_rdf *ldns_dname_new_frm_str(const char *str);
+LDNS_API ldns_rdf *ldns_dname_new_frm_str(const char *str);
 
 /**
  * Create a new dname rdf from a string. The data pointer
@@ -115,7 +115,7 @@ ldns_rdf *ldns_dname_new_frm_str(const char *str);
  *
  * \return ldns_rdf*
  */
-ldns_rdf *ldns_dname_new(uint16_t s, void *data);
+LDNS_API ldns_rdf *ldns_dname_new(uint16_t s, void *data);
 
 /**
  * Create a new dname rdf from data (the data is copied)
@@ -124,14 +124,14 @@ ldns_rdf *ldns_dname_new(uint16_t s, void *data);
  *
  * \return ldns_rdf*
  */
-ldns_rdf *ldns_dname_new_frm_data(uint16_t size, const void *data);
+LDNS_API ldns_rdf *ldns_dname_new_frm_data(uint16_t size, const void *data);
 
 /**
  * Put a dname into canonical fmt - ie. lowercase it
  * \param[in] rdf the dname to lowercase
  * \return void
  */
-void ldns_dname2canonical(const ldns_rdf *rdf);
+LDNS_API void ldns_dname2canonical(const ldns_rdf *rdf);
 
 /**
  * test whether the name sub falls under parent (i.e. is a subdomain
@@ -141,7 +141,7 @@ void ldns_dname2canonical(const ldns_rdf *rdf);
  * \param[in] parent the parent's name
  * \return true if sub falls under parent, otherwise false
  */
-bool ldns_dname_is_subdomain(const ldns_rdf *sub, const ldns_rdf *parent);
+LDNS_API bool ldns_dname_is_subdomain(const ldns_rdf *sub, const ldns_rdf *parent);
 
 /**
  * Compares the two dname rdf's according to the algorithm for ordering
@@ -150,8 +150,8 @@ bool ldns_dname_is_subdomain(const ldns_rdf *sub, const ldns_rdf *parent);
  * \param[in] dname2 Second dname rdf to compare
  * \return -1 if dname1 comes before dname2, 1 if dname1 comes after dname2, and 0 if they are equal.
  */
-int ldns_dname_compare(const ldns_rdf *dname1, const ldns_rdf *dname2);
-int ldns_dname_compare_v(const void *, const void *);
+LDNS_API int ldns_dname_compare(const ldns_rdf *dname1, const ldns_rdf *dname2);
+LDNS_API int ldns_dname_compare_v(const void *, const void *);
 
 /**
  * Checks whether the dname matches the given wildcard
@@ -162,7 +162,7 @@ int ldns_dname_compare_v(const void *, const void *);
  *         0 If the wildcard does not match, or if it is not a wildcard and
  *           the names are not the same
  */
-int ldns_dname_match_wildcard(const ldns_rdf *dname, const ldns_rdf *wildcard);
+LDNS_API int ldns_dname_match_wildcard(const ldns_rdf *dname, const ldns_rdf *wildcard);
 
 /**
  * check if middle lays in the interval defined by prev and next
@@ -172,21 +172,21 @@ int ldns_dname_match_wildcard(const ldns_rdf *dname, const ldns_rdf *wildcard);
  * \param[in] next the next dname
  * return 0 on error or unknown, -1 when middle is in the interval, +1 when not
  */
-int ldns_dname_interval(const ldns_rdf *prev, const ldns_rdf *middle, const ldns_rdf *next);
+LDNS_API int ldns_dname_interval(const ldns_rdf *prev, const ldns_rdf *middle, const ldns_rdf *next);
 
 /**
  * Checks whether the given dname string is absolute (i.e. ends with a '.')
  * \param[in] *dname_str a string representing the dname
  * \return true or false
  */
-bool ldns_dname_str_absolute(const char *dname_str);
+LDNS_API bool ldns_dname_str_absolute(const char *dname_str);
 
 /**
  * Checks whether the given dname is absolute (i.e. ends with a '.')
  * \param[in] *dname a rdf representing the dname
  * \return true or false
  */
-bool ldns_dname_absolute(const ldns_rdf *dname);
+LDNS_API bool ldns_dname_absolute(const ldns_rdf *dname);
 
 /**
  * look inside the rdf and if it is an LDNS_RDF_TYPE_DNAME
@@ -196,14 +196,14 @@ bool ldns_dname_absolute(const ldns_rdf *dname);
  * \param[in] labelpos return the label with this number
  * \return a ldns_rdf* with the label as name or NULL on error
  */
-ldns_rdf * ldns_dname_label(const ldns_rdf *rdf, uint8_t labelpos);
+LDNS_API ldns_rdf * ldns_dname_label(const ldns_rdf *rdf, uint8_t labelpos);
 
 /**
  * Check if dname is a wildcard, starts with *.
  * \param[in] dname: the rdf to look in
  * \return true if a wildcard, false if not.
  */
-int ldns_dname_is_wildcard(const ldns_rdf* dname);
+LDNS_API int ldns_dname_is_wildcard(const ldns_rdf* dname);
 
 #ifdef __cplusplus
 }

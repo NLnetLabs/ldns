@@ -1783,8 +1783,8 @@ ldns_dnssec_zone_verify_zonemd(ldns_dnssec_zone *zone)
 	ldns_dnssec_rrs *rrs;
 	ldns_rr *soa_rr;
 	ldns_status st;
-	uint8_t simple_sha384[LDNS_SHA384_DIGEST_LENGTH];
-	uint8_t simple_sha512[LDNS_SHA512_DIGEST_LENGTH];
+	uint8_t simple_sha384[LDNS_SHA384_DIGEST_LENGTH] = {0};
+	uint8_t simple_sha512[LDNS_SHA512_DIGEST_LENGTH] = {0};
 	size_t valid_zonemds;
 
 	if (!zone)
@@ -1874,7 +1874,8 @@ ldns_dnssec_zone_verify_zonemd(ldns_dnssec_zone *zone)
 				ldns_rdf2native_int8(ldns_rr_rdf(rrs->rr, 1)))
 			continue;
 
-		if (ZONEMD_HASH_SHA384
+		if (zd.simple_sha384
+		&&  ZONEMD_HASH_SHA384
 				== ldns_rdf2native_int8(ldns_rr_rdf(rrs->rr,2))
 		&&  LDNS_SHA384_DIGEST_LENGTH
 				== ldns_rdf_size(ldns_rr_rdf(rrs->rr, 3))
@@ -1884,7 +1885,8 @@ ldns_dnssec_zone_verify_zonemd(ldns_dnssec_zone *zone)
 
 			valid_zonemds += 1;
 
-		if (ZONEMD_HASH_SHA512
+		if (zd.simple_sha512
+		&&  ZONEMD_HASH_SHA512
 				== ldns_rdf2native_int8(ldns_rr_rdf(rrs->rr,2))
 		&&  LDNS_SHA512_DIGEST_LENGTH
 				== ldns_rdf_size(ldns_rr_rdf(rrs->rr, 3))

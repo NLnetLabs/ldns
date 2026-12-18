@@ -40,6 +40,7 @@
 #ifndef LDNS_DURATION_H
 #define LDNS_DURATION_H
 
+#include <ldns/common.h>
 #include <stdint.h>
 #include <time.h>
 
@@ -64,7 +65,7 @@ struct ldns_duration_struct
  * \return ldns_duration_type* created duration
  *
  */
-ldns_duration_type* ldns_duration_create(void);
+LDNS_API ldns_duration_type* ldns_duration_create(void);
 
 /**
  * Compare durations.
@@ -73,7 +74,7 @@ ldns_duration_type* ldns_duration_create(void);
  * \return int 0 if equal, -1 if d1 < d2, 1 if d2 < d1
  *
  */
-int ldns_duration_compare(const ldns_duration_type* d1, const ldns_duration_type* d2);
+LDNS_API int ldns_duration_compare(const ldns_duration_type* d1, const ldns_duration_type* d2);
 
 /**
  * Create a duration from string.
@@ -81,7 +82,7 @@ int ldns_duration_compare(const ldns_duration_type* d1, const ldns_duration_type
  * \return ldns_duration_type* created duration
  *
  */
-ldns_duration_type* ldns_duration_create_from_string(const char* str);
+LDNS_API ldns_duration_type* ldns_duration_create_from_string(const char* str);
 
 /**
  * Convert a duration to a string.
@@ -89,7 +90,7 @@ ldns_duration_type* ldns_duration_create_from_string(const char* str);
  * \return char* string-format duration
  *
  */
-char* ldns_duration2string(const ldns_duration_type* duration);
+LDNS_API char* ldns_duration2string(const ldns_duration_type* duration);
 
 /**
  * Convert a duration to a time.
@@ -97,13 +98,13 @@ char* ldns_duration2string(const ldns_duration_type* duration);
  * \return time_t time-format duration
  *
  */
-time_t ldns_duration2time(const ldns_duration_type* duration);
+LDNS_API time_t ldns_duration2time(const ldns_duration_type* duration);
 
 /**
  * Clean up duration.
  * \param[in] duration duration to be cleaned up
  *
  */
-void ldns_duration_cleanup(ldns_duration_type* duration);
+LDNS_API void ldns_duration_cleanup(ldns_duration_type* duration);
 
 #endif /* LDNS_DURATION_H */

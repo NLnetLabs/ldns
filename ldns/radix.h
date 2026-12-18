@@ -99,21 +99,21 @@ struct ldns_radix_t {
  * @return: new radix tree.
  *
  */
-ldns_radix_t* ldns_radix_create(void);
+LDNS_API ldns_radix_t* ldns_radix_create(void);
 
 /**
  * Initialize radix tree.
  * @param tree: uninitialized radix tree.
  *
  */
-void ldns_radix_init(ldns_radix_t* tree);
+LDNS_API void ldns_radix_init(ldns_radix_t* tree);
 
 /**
  * Free the radix tree.
  * @param tree: radix tree.
  *
  */
-void ldns_radix_free(ldns_radix_t* tree);
+LDNS_API void ldns_radix_free(ldns_radix_t* tree);
 
 /**
  * Insert data into the tree.
@@ -124,7 +124,7 @@ void ldns_radix_free(ldns_radix_t* tree);
  * @return: status.
  *
  */
-ldns_status ldns_radix_insert(ldns_radix_t* tree, uint8_t* key,
+LDNS_API ldns_status ldns_radix_insert(ldns_radix_t* tree, uint8_t* key,
 	radix_strlen_t len, void* data);
 
 /**
@@ -135,7 +135,7 @@ ldns_status ldns_radix_insert(ldns_radix_t* tree, uint8_t* key,
  * @return: unlinked data or NULL if not present.
  *
  */
-void* ldns_radix_delete(ldns_radix_t* tree, const uint8_t* key, radix_strlen_t len);
+LDNS_API void* ldns_radix_delete(ldns_radix_t* tree, const uint8_t* key, radix_strlen_t len);
 
 /**
  * Search data in the tree.
@@ -145,7 +145,7 @@ void* ldns_radix_delete(ldns_radix_t* tree, const uint8_t* key, radix_strlen_t l
  * @return: the radix node or NULL if not found.
  *
  */
-ldns_radix_node_t* ldns_radix_search(ldns_radix_t* tree, const uint8_t* key,
+LDNS_API ldns_radix_node_t* ldns_radix_search(ldns_radix_t* tree, const uint8_t* key,
 	radix_strlen_t len);
 
 /**
@@ -159,7 +159,7 @@ ldns_radix_node_t* ldns_radix_search(ldns_radix_t* tree, const uint8_t* key,
  * @return 1 if exact match, 0 otherwise.
  *
  */
-int ldns_radix_find_less_equal(ldns_radix_t* tree, const uint8_t* key,
+LDNS_API int ldns_radix_find_less_equal(ldns_radix_t* tree, const uint8_t* key,
 	radix_strlen_t len, ldns_radix_node_t** result);
 
 /**
@@ -168,7 +168,7 @@ int ldns_radix_find_less_equal(ldns_radix_t* tree, const uint8_t* key,
  * @return: the radix node with the first element.
  *
  */
-ldns_radix_node_t* ldns_radix_first(const ldns_radix_t* tree);
+LDNS_API ldns_radix_node_t* ldns_radix_first(const ldns_radix_t* tree);
 
 /**
  * Get the last element in the tree.
@@ -176,7 +176,7 @@ ldns_radix_node_t* ldns_radix_first(const ldns_radix_t* tree);
  * @return: the radix node with the last element.
  *
  */
-ldns_radix_node_t* ldns_radix_last(const ldns_radix_t* tree);
+LDNS_API ldns_radix_node_t* ldns_radix_last(const ldns_radix_t* tree);
 
 /**
  * Next element.
@@ -184,7 +184,7 @@ ldns_radix_node_t* ldns_radix_last(const ldns_radix_t* tree);
  * @return: node with next element.
  *
  */
-ldns_radix_node_t* ldns_radix_next(ldns_radix_node_t* node);
+LDNS_API ldns_radix_node_t* ldns_radix_next(ldns_radix_node_t* node);
 
 /**
  * Previous element.
@@ -192,7 +192,7 @@ ldns_radix_node_t* ldns_radix_next(ldns_radix_node_t* node);
  * @return: node with previous element.
  *
  */
-ldns_radix_node_t* ldns_radix_prev(ldns_radix_node_t* node);
+LDNS_API ldns_radix_node_t* ldns_radix_prev(ldns_radix_node_t* node);
 
 /**
  * Split radix tree intwo.
@@ -202,7 +202,7 @@ ldns_radix_node_t* ldns_radix_prev(ldns_radix_node_t* node);
  * @return: status.
  *
  */
-ldns_status ldns_radix_split(ldns_radix_t* tree1, size_t num,
+LDNS_API ldns_status ldns_radix_split(ldns_radix_t* tree1, size_t num,
 	ldns_radix_t** tree2);
 
 /**
@@ -212,7 +212,7 @@ ldns_status ldns_radix_split(ldns_radix_t* tree1, size_t num,
  * @return: status.
  *
  */
-ldns_status ldns_radix_join(ldns_radix_t* tree1, ldns_radix_t* tree2);
+LDNS_API ldns_status ldns_radix_join(ldns_radix_t* tree1, ldns_radix_t* tree2);
 
 /**
  * Call function for all nodes in the tree, such that leaf nodes are
@@ -222,7 +222,7 @@ ldns_status ldns_radix_join(ldns_radix_t* tree1, ldns_radix_t* tree2);
  * @param arg: user argument.
  *
  */
-void ldns_radix_traverse_postorder(ldns_radix_node_t* node,
+LDNS_API void ldns_radix_traverse_postorder(ldns_radix_node_t* node,
         void (*func)(ldns_radix_node_t*, void*), void* arg);
 
 /**
@@ -231,7 +231,7 @@ void ldns_radix_traverse_postorder(ldns_radix_node_t* node,
  * @param tree: tree.
  *
  */
-void ldns_radix_printf(FILE* fd, const ldns_radix_t* tree);
+LDNS_API void ldns_radix_printf(FILE* fd, const ldns_radix_t* tree);
 
 #ifdef __cplusplus
 }

@@ -187,7 +187,7 @@ typedef struct ldns_struct_lookup_table ldns_lookup_table;
  * \param[in] name what to search for
  * \return the item found
  */
-ldns_lookup_table *ldns_lookup_by_name(ldns_lookup_table table[],
+LDNS_API ldns_lookup_table *ldns_lookup_by_name(ldns_lookup_table table[],
                                        const char *name);
 
 /**
@@ -196,7 +196,7 @@ ldns_lookup_table *ldns_lookup_by_name(ldns_lookup_table table[],
  * \param[in] id what to search for
  * \return the item found
  */
-ldns_lookup_table *ldns_lookup_by_id(ldns_lookup_table table[], int id);
+LDNS_API ldns_lookup_table *ldns_lookup_by_id(ldns_lookup_table table[], int id);
 
 /**
  * Returns the value of the specified bit
@@ -206,7 +206,7 @@ ldns_lookup_table *ldns_lookup_by_id(ldns_lookup_table table[], int id);
  * \param[in] index to the wanted bit
  * \return 
  */
-int ldns_get_bit(uint8_t bits[], size_t index);
+LDNS_API int ldns_get_bit(uint8_t bits[], size_t index);
 
 
 /**
@@ -217,7 +217,7 @@ int ldns_get_bit(uint8_t bits[], size_t index);
  * \param[in] index to the wanted bit
  * \return 1 or 0 depending no the bit state
  */
-int ldns_get_bit_r(uint8_t bits[], size_t index);
+LDNS_API int ldns_get_bit_r(uint8_t bits[], size_t index);
 
 /**
  * sets the specified bit in the specified byte to
@@ -229,7 +229,7 @@ int ldns_get_bit_r(uint8_t bits[], size_t index);
  * \param[in] value whether to set the bit to 1 or 0
  * \return 1 or 0 depending no the bit state
  */
-void ldns_set_bit(uint8_t *byte, int bit_nr, bool value);
+LDNS_API void ldns_set_bit(uint8_t *byte, int bit_nr, bool value);
 
 /**
  * Returns the value of a to the power of b
@@ -257,14 +257,14 @@ ldns_power(long a, long b) {
  * \param[in] ch the hex char to convert
  * \return the converted decimal value
  */
-int ldns_hexdigit_to_int(char ch);
+LDNS_API int ldns_hexdigit_to_int(char ch);
 
 /**
  * Returns the char (hex) representation of the given int
  * \param[in] ch the int to convert
  * \return the converted hex char
  */
-char ldns_int_to_hexdigit(int ch);
+LDNS_API char ldns_int_to_hexdigit(int ch);
 
 /**
  * Converts a hex string to binary data
@@ -275,14 +275,14 @@ char ldns_int_to_hexdigit(int ch);
  * This string should not contain spaces
  * \return The number of bytes of converted data, or -1 if one of the arguments * is NULL, or -2 if the string length is not an even number
  */
-int
+LDNS_API int
 ldns_hexstring_to_data(uint8_t *data, const char *str);
 
 /**
  * Show the internal library version
  * \return a string with the version in it
  */
-const char * ldns_version(void);
+LDNS_API const char * ldns_version(void);
 
 /**
  * Convert TM to seconds since epoch (midnight, January 1st, 1970).
@@ -290,9 +290,9 @@ const char * ldns_version(void);
  * \param[in] tm a struct tm* with the date
  * \return the seconds since epoch
  */
-time_t ldns_mktime_from_utc(const struct tm *tm);
+LDNS_API time_t ldns_mktime_from_utc(const struct tm *tm);
 
-time_t mktime_from_utc(const struct tm *tm);
+LDNS_API time_t mktime_from_utc(const struct tm *tm);
 
 /**
  * The function interprets time as the number of seconds since epoch
@@ -308,7 +308,7 @@ time_t mktime_from_utc(const struct tm *tm);
  * \param[out] result the struct with the broken-out time information
  * \return result on success or NULL on error
  */
-struct tm * ldns_serial_arithmetics_gmtime_r(int32_t time, time_t now, struct tm *result);
+LDNS_API struct tm * ldns_serial_arithmetics_gmtime_r(int32_t time, time_t now, struct tm *result);
 
 /* previously used wrong spelling */
 #define ldns_serial_arithmitics_gmtime_r ldns_serial_arithmetics_gmtime_r
@@ -332,14 +332,14 @@ struct tm * ldns_serial_arithmetics_gmtime_r(int32_t time, time_t now, struct tm
  *            only the minimal amount is taken (usually 4 bytes)
  * \return 0 if seeding succeeds, 1 if it fails
  */
-int ldns_init_random(FILE *fd, unsigned int size);
+LDNS_API int ldns_init_random(FILE *fd, unsigned int size);
 
 /**
  * Get random number.
  * \return random number.
  *
  */
-uint16_t ldns_get_random(void);
+LDNS_API uint16_t ldns_get_random(void);
 
 /**
  * Encode data as BubbleBabble
@@ -348,7 +348,7 @@ uint16_t ldns_get_random(void);
  * \param[in] len size the number of bytes of data
  * \return a string of BubbleBabble
  */
-char *ldns_bubblebabble(uint8_t *data, size_t len);
+LDNS_API char *ldns_bubblebabble(uint8_t *data, size_t len);
 
 
 INLINE time_t ldns_time(time_t *t) { return time(t); }
@@ -368,18 +368,18 @@ INLINE size_t ldns_b32_ntop_calculate_size_no_padding(size_t src_data_length)
 	return ((src_data_length + 3) * 8 / 5) - 4;
 }
 
-int ldns_b32_ntop(const uint8_t* src_data, size_t src_data_length,
+LDNS_API int ldns_b32_ntop(const uint8_t* src_data, size_t src_data_length,
 	     char* target_text_buffer, size_t target_text_buffer_size);
 
-int ldns_b32_ntop_extended_hex(const uint8_t* src_data, size_t src_data_length,
+LDNS_API int ldns_b32_ntop_extended_hex(const uint8_t* src_data, size_t src_data_length,
 	     char* target_text_buffer, size_t target_text_buffer_size);
 
 #if ! LDNS_BUILD_CONFIG_HAVE_B32_NTOP
 
-int b32_ntop(const uint8_t* src_data, size_t src_data_length,
+LDNS_API int b32_ntop(const uint8_t* src_data, size_t src_data_length,
 	     char* target_text_buffer, size_t target_text_buffer_size);
 
-int b32_ntop_extended_hex(const uint8_t* src_data, size_t src_data_length,
+LDNS_API int b32_ntop_extended_hex(const uint8_t* src_data, size_t src_data_length,
 	     char* target_text_buffer, size_t target_text_buffer_size);
 
 #endif /* ! LDNS_BUILD_CONFIG_HAVE_B32_NTOP */
@@ -394,18 +394,18 @@ INLINE size_t ldns_b32_pton_calculate_size(size_t src_text_length)
 	return src_text_length * 5 / 8;
 }
 
-int ldns_b32_pton(const char* src_text, size_t src_text_length,
+LDNS_API int ldns_b32_pton(const char* src_text, size_t src_text_length,
 	       	uint8_t* target_data_buffer, size_t target_data_buffer_size);
 
-int ldns_b32_pton_extended_hex(const char* src_text, size_t src_text_length,
+LDNS_API int ldns_b32_pton_extended_hex(const char* src_text, size_t src_text_length,
 		uint8_t* target_data_buffer, size_t target_data_buffer_size);
 
 #if ! LDNS_BUILD_CONFIG_HAVE_B32_PTON
 
-int b32_pton(const char* src_text, size_t src_text_length,
+LDNS_API int b32_pton(const char* src_text, size_t src_text_length,
 	       	uint8_t* target_data_buffer, size_t target_data_buffer_size);
 
-int b32_pton_extended_hex(const char* src_text, size_t src_text_length,
+LDNS_API int b32_pton_extended_hex(const char* src_text, size_t src_text_length,
 		uint8_t* target_data_buffer, size_t target_data_buffer_size);
 
 #endif /* ! LDNS_BUILD_CONFIG_HAVE_B32_PTON */
