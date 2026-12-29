@@ -2049,8 +2049,11 @@ show_match_names(char *name)
 int
 handle_ether_packet(const u_char *data, struct pcap_pkthdr cur_hdr, match_counters *count, match_expression *match_expr, match_counters *uniques, match_id unique_ids[], size_t unique_id_count)
 {
+	struct ether_header eth_hdr;
 	struct ether_header *eptr;
+	struct ip ip_hdr;
 	struct ip *iptr;
+	struct ip6_hdr ip6_buf;
 	struct ip6_hdr *ip6_hdr;
 	int ip_hdr_size;
 	uint8_t protocol;
@@ -2075,7 +2078,11 @@ printf("timeval: %u ; %u\n", cur_hdr.ts.tv_sec, cur_hdr.ts.tv_usec);
 	ldns_status status;
 	
 	/* lets start with the ether header... */
-	eptr = (struct ether_header *) data;
+	if (len < ETHER_HEADER_LENGTH) {
+		return 1;
+	}
+	memcpy(&eth_hdr, data, sizeof(eth_hdr));
+	eptr = &eth_hdr;
 	/* Do a couple of checks to see what packet type we have..*/
 	if (ntohs (eptr->ether_type) == ETHERTYPE_IP)
 	{
@@ -2086,7 +2093,11 @@ printf("timeval: %u ; %u\n", cur_hdr.ts.tv_sec, cur_hdr.ts.tv_usec);
 		}
 
 		data_offset = ETHER_HEADER_LENGTH;
-		iptr = (struct ip *) (data + data_offset);
+		if (len < data_offset + sizeof(ip_hdr)) {
+			return 1;
+		}
+		memcpy(&ip_hdr, data + data_offset, sizeof(ip_hdr));
+		iptr = &ip_hdr;
 		/*
 		printf("IP_OFF: %u (%04x) %04x %04x (%d) (%d)\n", iptr->ip_off, iptr->ip_off, IP_MF, IP_DF, iptr->ip_off & 0x4000, iptr->ip_off & 0x2000);
 		*/
@@ -2098,7 +2109,7 @@ printf("timeval: %u ; %u\n", cur_hdr.ts.tv_sec, cur_hdr.ts.tv_usec);
 			/*printf("First Frag id %u len\n", ip_id, ip_len);*/
 			fragment_p->ip_id = ip_id;
 			memset(fragment_p->data, 0, 65535);
-			memcpy(fragment_p->data, iptr, ip_len);
+			memcpy(fragment_p->data, data + data_offset, ip_len);
 			fragment_p->cur_len = ip_len + 20;
 /*
 				for (ip_len = 0; ip_len < fragment_p->cur_len; ip_len++) {
@@ -2141,7 +2152,8 @@ printf("timeval: %u ; %u\n", cur_hdr.ts.tv_sec, cur_hdr.ts.tv_usec);
 				/*printf("add fragment to current id %u len %u offset %u\n", ip_id, ip_len, ip_f_offset);*/
 				memcpy(fragment_p->data + ip_f_offset + 20, data+data_offset+20, ip_len - 20);
 				fragment_p->cur_len = fragment_p->cur_len + ip_len - 20;
-				iptr = (struct ip *) fragment_p->data;
+				memcpy(&ip_hdr, fragment_p->data, sizeof(ip_hdr));
+				iptr = &ip_hdr;
 				newdata = malloc(fragment_p->cur_len + data_offset);
 				if (!newdata) {
 					printf("Malloc failed, out of mem?\n");
@@ -2321,7 +2333,11 @@ printf("timeval: %u ; %u\n", cur_hdr.ts.tv_sec, cur_hdr.ts.tv_usec);
 		/* copied from ipv4, move this to function? */
 
 		data_offset = ETHER_HEADER_LENGTH;
-		ip6_hdr = (struct ip6_hdr *) (data + data_offset);
+		if (len < data_offset + sizeof(ip6_buf)) {
+			return 1;
+		}
+		memcpy(&ip6_buf, data + data_offset, sizeof(ip6_buf));
+		ip6_hdr = &ip6_buf;
 
 		newdata = data;
 		
